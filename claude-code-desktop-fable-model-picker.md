@@ -1,0 +1,20 @@
+# Claude Code Desktop：任务卡可选手动指定模型（含 Fable）
+
+- Source: [@dotey](https://x.com/dotey) ([status/2112649429371040028](https://x.com/dotey/status/2112649429371040028)), 2026-10-20
+- Related: `claude-fable-advisor-opus-loop.md`（Fable 出方案 + Opus 执行闭环）
+- Captured for: local Workbuddy / Loci archive
+
+## 一句话
+
+Claude Code Desktop 开新任务卡时，现在可以点选模型；以前新任务会默认挂上 Fable，贵到不敢随便开卡。
+
+## 要点
+
+- 痛点：用 Fable 当顾问/方案模型时，Desktop 里每开一张新任务卡也会带上 Fable，成本高，作者不敢随便开卡。
+- 变化：任务卡界面多了模型选择项，可按任务改用更便宜或更合适的模型，而不必整张卡都绑 Fable。
+- 对工作流的意义：和「Fable 出方案、Opus/便宜模型执行」搭配时，可以在 Desktop 里更敢拆多张任务卡，把贵模型只留给需要顾问的那几张。
+
+## 本地归档备注
+
+- 关键词：Claude Code Desktop, Fable, 任务卡片, 模型选择, Token 成本
+- 帖文含截图（原文内嵌图片）
