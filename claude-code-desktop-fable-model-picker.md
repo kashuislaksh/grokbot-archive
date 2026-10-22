@@ -18,3 +18,7 @@ Claude Code Desktop 开新任务卡时，现在可以点选模型；以前新任
 
 - 关键词：Claude Code Desktop, Fable, 任务卡片, 模型选择, Token 成本
 - 帖文含截图（原文内嵌图片）
+
+## 后续补充（2026-10-22 云端执行）
+
+- [@dotey](https://x.com/dotey) ([status/2113067847429632059](https://x.com/dotey/status/2113067847429632059))：部分任务可走云端，前提是项目已在 GitHub 且连上 GitHub connector；并行更易，工具不如本地全。详见 `claude-code-desktop-cloud-tasks-github.md`。
