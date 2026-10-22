@@ -28,3 +28,15 @@
 ## 关键词
 
 TTS, 有声书, 多音字, Agent, Kaldi, 音素, Gemini TTS, 发音验收
+
+## 备选 Agent 流水线（goldengrape，同线程）
+
+在 Kaldi 音素验收之外，[@goldengrape](https://x.com/goldengrape) ([status/2113097040486166973](https://x.com/goldengrape/status/2113097040486166973)) 给出可整段交给 Agent 的步骤：
+
+1. 让 AI 标出易读错字词（甚至全部多音字）
+2. 换成常见同音字
+3. TTS 生成后，切出标记位置前后 2–3 秒
+4. 对标记段人工听审（或升级为 Kaldi 音素判定）
+5. 读错则回退 **edge-tts** 生成并拼接；作者称给定单读音文字时 edge-tts 几乎不读错，可作回退
+
+补充：罕见字/罕用法（如穴位名「攒竹穴」）即使用 Gemini TTS/flash 也可能错；flash 多音字正确率一般弱于非 flash。

@@ -41,3 +41,13 @@
 
 - 适合放入 Loci / Workbuddy 的「Agent 工作流 / 视频制作」类笔记
 - 关键词：baocut, explainer-video, Opus, 科普视频, 讲解片, Skill, 事实表, 贯穿主体
+
+## 后续补充（2026-10-22 成片工具链）
+
+- [@dotey](https://x.com/dotey) ([status/2113177269808017726](https://x.com/dotey/status/2113177269808017726)) 答「影片基于什么做的」：
+  - **DeepResearch** 搜集资料
+  - **Opus 5.5** 跑模型
+  - 挂上 [baocut skill](https://github.com/JimLiu/baocut/blob/main/skills/baocut/SKILL.md)
+  - **Gemini TTS** 配音
+  - **baocut CLI**（以及 baocut App 内置工具）做剪辑/成片
+- 与本文「explainer-video + Opus」同一条线：资料检索 → 强模型 + skill → TTS → baocut 出片。
