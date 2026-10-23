@@ -56,6 +56,17 @@
 
 与上文闭环合用：Fable 出方案 + Advisor 验收；Opus 调度；便宜模型干杂活。
 
+## 后续补充（2026-10-08：Fable 当 Tech Lead + SubAgent Opus）
+
+- [@dotey](https://x.com/dotey) ([status/2108072320317145306](https://x.com/dotey/status/2108072320317145306))（引用上文 210243 闭环帖）
+- 用法：任务发给 **Fable**，由它安排 **SubAgent（Opus）** 执行；Fable 负责分析、编排与验收。
+- 大部分时间 Fable 在等 SubAgent → 空闲时可继续派活，不必等上一个做完；几个会话常开，想到就丢指令。
+- 角色感：Fable ≈ Tech Lead（派活 + 验收）。
+- 上下文：已不限制 1M；设最大上下文 300K：`/autocompact 300k`（并去掉 `CLAUDE_CODE_DISABLE_1M_CONTEXT`）。
+- 成本：比只用 Opus 5.5 更费，但更省心；作者希望价格下降。
+
+与「Fable 方案 → Opus 执行 → Advisor 验收」同一条线：这里是 Fable 主动编排多个 SubAgent，而不是人逐条派 Opus。
+
 ## 本地归档备注
 
 - 适合放入 Loci / Workbuddy 的「Agent 工作流」类笔记

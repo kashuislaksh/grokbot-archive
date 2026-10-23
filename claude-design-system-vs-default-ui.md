@@ -27,3 +27,8 @@
 ## 关键词
 
 Claude Design, 设计系统, Design System, shadcn/ui, AI 默认 UI, 审美疲劳, Adobe 设计系统, 前端提示词
+
+## 相关笔记
+
+- `claude-design-export-html-local.md`：Design 出满意稿后导出 HTML，本地 Claude Code 维护以省 Token
+- `baocut-design-and-design-system-sessions.md`：baocut 会话内嵌 Design / Design System

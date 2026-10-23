@@ -71,3 +71,7 @@ AI 审查：每条意见改或写理由关掉；互审不超过 3 轮
 
 - 适合 Loci / Workbuddy「Agent 工作流 / 代码审查」笔记
 - 关键词：Claude Code, Swiss cheese, code review, AI 审 AI, feature flag, CLAUDE.md, /code-review
+
+## 归档备忘
+
+- 2026-10-22 OneTab 导出复查：主帖已在本文，无需新建。
