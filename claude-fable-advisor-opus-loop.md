@@ -76,3 +76,7 @@
 
 - [@dotey](https://x.com/dotey) ([status/2112649429371040028](https://x.com/dotey/status/2112649429371040028))：Claude Code Desktop 开任务卡时可选手动指定模型；以前新任务也会挂 Fable，用不起所以不敢随便开卡。详见 `claude-code-desktop-fable-model-picker.md`。
 
+
+## 后续体验（2026-10-26）
+
+- [@dotey](https://x.com/dotey) 答 [@richardchang](https://x.com/richardchang)（[status/2114573471485178060](https://x.com/dotey/status/2114573471485178060)）：一般不需要 Fable，Opus 5.5 已够好；用了 Fable 没感觉更好，额度反而消耗更快。可与主帖「Fable 出方案 + Opus 执行」对照——强 Opus 单模时顾问层可省。

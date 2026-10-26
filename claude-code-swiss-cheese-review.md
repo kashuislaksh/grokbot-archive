@@ -75,3 +75,7 @@ AI 审查：每条意见改或写理由关掉；互审不超过 3 轮
 ## 归档备忘
 
 - 2026-10-22 OneTab 导出复查：主帖已在本文，无需新建。
+
+## 后续（2026-10-26）
+
+- Addy Osmani 发 X Article「How the Claude Code team does code review」([status/2114604912520921136](https://x.com/addyosmani/status/2114604912520921136) → article)；[@dotey](https://x.com/dotey) FYI 回链自有讲解视频 ([status/2114615121523933414](https://x.com/dotey/status/2114615121523933414)，视频同源自 10-17 文稿帖)。机制与本文瑞士奶酪叠层一致，无需另建笔记。
