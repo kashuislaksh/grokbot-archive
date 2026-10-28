@@ -1,0 +1,36 @@
+# 多 Loop / Agent Manager：从 IC 到「管一堆 Agent」
+
+- Source: [@dotey](https://x.com/dotey)
+  - 主帖 ([status/2115162837844889943](https://x.com/dotey/status/2115162837844889943))，引用质疑帖 [@YanyuRensheng](https://x.com/YanyuRensheng/status/2114889715723948077)
+  - 跟帖 KPI ([status/2115175958768488768](https://x.com/dotey/status/2115175958768488768))
+- Captured for: local Workbuddy / Loci archive
+- Date: 2026-10-28（约 03:24 / 04:17 SGT）
+- Confidence: 作者实践观点，非产品公告
+
+## 一句话
+
+宝玉认为多 loop、多 Agent 自执行自验证会成趋势：人从 IC 变成 Manager of Agents——拆任务、对齐、验收、合并、背锅；注意力稀缺 + Agent 异步耗时 → 必须并行开多个任务。好的 Agent 管理者应用知识库 / Skill / 优化 AGENTS.md 当「培养 Agent」的 KPI。
+
+## 为何是趋势
+
+- 日常交给 Agent 的任务常半小时甚至更久；单线程干等低效。
+- 应同时开多个任务：人持续分派与验证结果。
+- 「就算要摸鱼老板也不让闲」——最终每人被迫多 loop；现在还不需要则珍惜摸鱼窗口。
+
+## 对质疑的回应（摘要）
+
+1. Agent 已有纠错能力，配好工具可做大量验证（含视频剪辑抽帧多模态分析）。
+2. 有验收标准与检验工具即可不知疲倦自我修正。
+3. 与预期不一致无法避免 → 人工介入调整；好 Manager 不会等到 deadline 才看进度——前期 Plan/文档/原型对齐，中间设小里程碑。
+4. Agent 犯错成本低（小时级 vs 人周级），多数只需小改而非推倒重来；频繁介入、耗注意力会是常态——这是当 Manager 的代价。
+
+## 跟帖：Agent 管理者的「培养」指标
+
+> 管理人的经理在执行/交付/建设团队之外还有「培养人」；管理 agent 的经理有没有相应评价指标？
+
+答：好的 Agent 管理者应沉淀知识库和 Skill，优化 **AGENTS.md**，从而大幅提升 Agent 理解项目、执行特定任务的效率。
+
+## 本地归档备注
+
+- 关键词：multi-loop, Agent Manager, IC, AGENTS.md, Skill, 验收, 异步
+- 相关：`manus-ai-native-org-transformation.md`（组织侧并发 Session）

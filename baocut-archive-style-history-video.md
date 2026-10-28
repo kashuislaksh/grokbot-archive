@@ -4,6 +4,7 @@
   - Skill 与提示示例 ([status/2114375050971296135](https://x.com/dotey/status/2114375050971296135))
   - 成片：宋美龄 1943 国会演讲 ([status/2114469269823992179](https://x.com/dotey/status/2114469269823992179))
   - 制作注与通用提示词 ([status/2114472846252535829](https://x.com/dotey/status/2114472846252535829))
+  - 张爱玲 1969 Radcliffe ([status/2114907009350774901](https://x.com/dotey/status/2114907009350774901))
 - Skill: [baocut/SKILL.md](https://github.com/JimLiu/baocut/blob/main/skills/baocut/SKILL.md)（需装 BaoCut App 做转录与对齐翻译）
 - Captured for: local Workbuddy / Loci archive
 - Date: 2026-10-25
@@ -37,5 +38,31 @@
 
 ## 本地归档备注
 
-- 关键词：baocut, 历史视频, 档案馆风格, 双语字幕, Opus 5.5, Gemini TTS, 宋美龄
+- 关键词：baocut, 历史视频, 档案馆风格, 双语字幕, Opus 5.5, Gemini TTS, 宋美龄, 张爱玲, Radcliffe
 - 与 explainer-video 分工：本条偏「原声演讲 + 纪录片排版」；explainer 偏「讲清一个概念的科普片」
+
+## 更新 2026-10-27：张爱玲 1969 Radcliffe 讲座视频
+
+- Source: [@dotey](https://x.com/dotey/status/2114907009350774901)（约 10:28 SGT）；Skill/提示前例见 [status/2114375050971296135](https://x.com/dotey/status/2114375050971296135)
+- Skill/App: [JimLiu/baocut](https://github.com/JimLiu/baocut)
+
+哈佛图书馆录音；约 1969 年英语谈中国翻译；含主持与问答约 **72 分钟**；中英字幕；约 **10** 章；前约 **3 分钟**背景导言。探索音频→档案馆风视频的形态。
+
+### 章节时间戳（据 note_tweet）
+
+| 时间 | 内容 |
+|------|------|
+| 00:00 | 背景导言 |
+| 03:05 | 主持 |
+| 05:28 | 严复、林纾 |
+| 11:44 | 五四 |
+| 16:28 | 毛姆 |
+| 23:02 | 译进来的西方 |
+| 34:05 | 排外科举直译 |
+| 37:35 | 中国文学走向西方 |
+| 42:57 | Q：读者文摘 |
+| 48:30 | Q：红楼梦 |
+| 1:05:35 | Q：汉字拼音 |
+
+关键词追加：张爱玲, Radcliffe, 1969, 翻译, 哈佛录音
+
