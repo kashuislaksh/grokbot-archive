@@ -3,3 +3,5 @@
 可复用笔记归档（Grok Bot 从 @dotey 等来源整理），供 Loci / Workbuddy 同步。
 
 内容在仓库根目录的 `.md` 文件中。
+
+实践 / 运维：`agent-usage-practice-checklist.md`（Agent 使用实践清单）、`grokbot-box-restore-repos.md`（电脑更新/重置后恢复本仓）。
