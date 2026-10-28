@@ -34,3 +34,10 @@
 
 - 关键词：multi-loop, Agent Manager, IC, AGENTS.md, Skill, 验收, 异步
 - 相关：`manus-ai-native-org-transformation.md`（组织侧并发 Session）
+
+## 更新 2026-10-28：Stephan 多 Agent 管理经验（宝玉转发）
+
+- Source: [@dotey](https://x.com/dotey/status/2115275551208284204) RT [@Stephan_Talk](https://x.com/Stephan_Talk/status/2115275382303953140)（引用宝玉多 loop 主帖）
+- **粒度**：别切太细（几分钟级会晕）；任务偏**小时级**最舒服；设计阶段多花时间对齐文档再放跑；单任务勿拖到天级（易跑歪，曾有几天任务最终全回滚）。
+- **验收**：绿测用例≠质量；要从设计出发做端到端验证。推荐 pstack 元 skill：`/create-verification-skill`、`/create-formal-verification-skill`（及对应维护元 skill）。
+- **节奏**：异步通知 → 做完当前检查点再切；勿一有完成就切。窗口极限约 **3–4**。

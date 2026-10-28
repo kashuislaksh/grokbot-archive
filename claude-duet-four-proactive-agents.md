@@ -31,3 +31,10 @@ Anthropic 研究预览版 Claude Duet：会主动找你的云端助理（底层 
 ## 关键词
 
 Claude Duet, Grok Bot, Muse, Dots, 主动式助理, Opus 5.5, 云端电脑
+
+## 更新 2026-10-28：Waitlist 通过 → 一次免费重置；移动端可查 Duet
+
+- Source: [@dotey](https://x.com/dotey/status/2115254551078904086)（引用用户重置截图帖），申请入口跟帖 [status/2115254871536611530](https://x.com/dotey/status/2115254871536611530)
+- Waitlist 申请被接受后可获**一次免费重置**；可在 **Claude Code 手机 App** 检查是否已能用 Duet。
+- 申请页：https://claude.com/product/claude-duet
+- 作者本人仍在等通过。

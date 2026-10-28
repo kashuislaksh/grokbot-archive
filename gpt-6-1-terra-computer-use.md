@@ -20,3 +20,9 @@ GPT-6.1 Terra 是 OpenAI 产品线中档（比 GPT-6.1 Sol、GPT-6 Astra 便宜�
 ## 本地归档备注
 
 - 关键词：OpenAI, GPT-6.1 Terra, Computer Use, Codex, ChatGPT Work, API 定价, Agents' Last Exam
+
+## 更新 2026-10-28：个人体感 + LlamaParse 文档解析榜
+
+- Source: [@dotey](https://x.com/dotey/status/2115252134769729617)，引用 [@jerryjliu0](https://x.com/jerryjliu0/status/2115246437764350161)（LlamaIndex / LlamaParse）
+- 宝玉：没用在编程；比 Sol **更耐用、更快**；翻译/写作挺不错。
+- Jerry：Terra 作文档解析 frontier 基线——表格解析突出（总榜约第 5，高于 6 Sol，低于 Opus 5.5 / Astra）；内容忠实度与阅读顺序尚可；版面/图表/格式偏弱；约 **1¢/页**，适合表多页，可与专用 OCR（如 LlamaParse）搭配。
