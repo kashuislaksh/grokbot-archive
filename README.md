@@ -5,3 +5,5 @@
 内容在仓库根目录的 `.md` 文件中。
 
 实践 / 运维：`agent-usage-practice-checklist.md`（Agent 使用实践清单）、`grokbot-box-restore-repos.md`（电脑更新/重置后恢复本仓）。
+
+字幕 / 长视频：`transcripts/`（私有仓可放全文；当前含 Margot *The prompting playbook*）。
