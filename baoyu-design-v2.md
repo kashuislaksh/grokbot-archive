@@ -1,0 +1,53 @@
+# baoyu-design v2：本地跑 Claude Design / Slides / Dashboard（不绑 Artifacts）
+
+- Source: [@dotey](https://x.com/dotey/status/2115667965328977920)（2026-10-29 ≈12:52 SGT）及同线程跟帖
+- Repo: [JimLiu/baoyu-design](https://github.com/jimliu/baoyu-design)（MIT）
+- Captured for: local Workbuddy / Loci archive
+- Date: 2026-10-29
+
+## 一句话
+
+把 Claude Design、Claude Slides、Claude Dashboard（及 Design System）完整移植成可装进任意本地 Agent 的 Skill，体验接近官网 Artifacts，但不再依赖 Claude Artifacts；任意模型都能跑，推荐 Opus 5.5。
+
+## 发布要点（宝玉原帖）
+
+- v2 覆盖：Claude Design、Claude Slides、Claude Dashboard；与原版几乎一致，**暂无评论功能**。
+- 可跑在 Cursor / Claude Code / Codex 等任意 Agent、任意模型。
+- 完全开源；演示视频见原帖。
+
+## 仓库里的 Skills
+
+| Skill | 产物 | 本地编辑器 |
+|---|---|---|
+| `baoyu-design` | 自包含 HTML（mockup / 原型 / wireframe / landing / deck）到 `designs/<project>/` | Agent 浏览器预览，点选改 |
+| `claude-slides` | `deck.json` + 每页 HTML | 演示、改字、拖拽；导出 PDF / HTML / **可编辑 PPTX** |
+| `claude-design` | `canvas.json` + `.dc.html` artboard | 画布并排、播原型；导出 HTML / PDF / PNG |
+| `claude-design-system` | tokens、品牌 README、组件预览、字体与资源 | 编辑色板/字体/组件；可被 decks/canvases 安装 |
+| `claude-dashboard` | CSV/TSV/JSON 数据集 + 图表页 | 实时图表、Sources 追溯到行 |
+
+安装（README）：`npx skills add JimLiu/baoyu-design`（可 `-g` 或 `--agent cursor|claude-code|codex`）。编辑器依赖 Node 20+（Dashboard 要 22+）。
+
+## 线程演示与能力细节
+
+1. [Dashboard 本地效果](https://x.com/dotey/status/2115668443156332916) → skill 文档：[claude-dashboard/SKILL.md](https://github.com/JimLiu/baoyu-design/blob/main/skills/claude-dashboard/SKILL.md)
+2. [Claude Slides 跑在 Codex](https://x.com/dotey/status/2115669385801064608)：内置编辑器可改；可导出可编辑 PPTX。
+3. [Design System skill](https://x.com/dotey/status/2115670025680130113)：导入设计系统，保持风格一致（回应「太 Claude 默认风」：换设计系统即可）。
+4. [本地 Claude Design](https://x.com/dotey/status/2115671624280420856)：与项目文件同目录，免 Artifacts↔本地互导；内置编辑器与 Agent 双向同步；导出 PDF / HTML / PNG；可多屏尺寸预览。
+
+## 作者答疑（同日）
+
+- 效果取决于模型，**推荐 Opus 5.5**（[status/2115679023560876535](https://x.com/dotey/status/2115679023560876535)）。
+- 默认 Claude 风：换设计系统；评论里演示站「一点影子都没有」（[status/2115679166104227853](https://x.com/dotey/status/2115679166104227853)）。
+- 国产模型跑 Slides：可试 **GLM**（[status/2115707199632597158](https://x.com/dotey/status/2115707199632597158)）；另回「国产模型还好」。
+- 评论功能：Agent 没接口不好办，后续再想办法（[status/2115688427949576450](https://x.com/dotey/status/2115688427949576450)）。
+- 配合 Opus 5.5 本地跑 Design 效果最佳（回 [@xDinoDeer](https://x.com/dotey/status/2115672476558725392)）。
+
+## 与既有笔记关系
+
+- 省 Token 的「网站出稿→本地 HTML」路径见 `claude-design-export-html-local.md`；本条是 Skill 化、多 Artifact 类型、任意 Agent 的正式开源方案。
+- 设计系统对抗默认 AI 风见 `claude-design-system-vs-default-ui.md`。
+- BaoCut 里更早的 Design 集成见 `baocut-design-and-design-system-sessions.md`（产品内嵌）；本仓是独立 Skill 包。
+
+## 关键词
+
+baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Agent Skill, Opus 5.5, Codex, PPTX, Artifacts

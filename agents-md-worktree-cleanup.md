@@ -24,3 +24,10 @@ AGENTS.md, git worktree, Claude Code, Codex, 磁盘清理, BaoCut
 ## 追加 2026-10-28 夜：推广到所有「干完活不收拾」的地方
 
 网友 [@randy102488](https://x.com/randy102488/status/2115452572052140481)：临时文件、测试分支、后台进程等都可写成 AGENTS.md 收尾规则，比事后手动清理靠谱；宝玉回「对，很多类似的事情都可以」（[status/2115461953946861974](https://x.com/dotey/status/2115461953946861974)）。
+
+## 追加 2026-10-29 上午：并行一多还是绕不开 worktree
+
+- Source: [@dotey](https://x.com/dotey/status/2115618084044349828)（≈09:33 SGT），引用 [@whileGreatHair](https://x.com/whileGreatHair/status/2115604264177500358)「请不要使用 worktree」
+- 宝玉：以前也想能不用就不用；但并行任务一多、又要不互相干扰，还是绕不开。
+- 云端并行替代不了本机：环境不全、很多功能验不了；云端成本也高。
+- 与上文「用完必须清」不矛盾：该用时用，收尾仍按 AGENTS.md 删干净。
