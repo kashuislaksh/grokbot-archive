@@ -59,3 +59,8 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 - 提示词来源思路：用 REA 逆向前端代码，提示词则让模型“做一个同样好的 skill”而非直接逆向，见 `rea-reverse-engineer-anything.md`。[来源](https://x.com/dotey/status/2115808563406708826)
 - 宣传视频其实是 Manus 做的（也做了 baocut 版本，最终选 Manus 版）。[来源](https://x.com/dotey/status/2115805163554263475)
 - DSH 已支持 skill。[来源](https://x.com/dotey/status/2115803534260097359)
+
+## 追加（2026-10-30 下午 SGT）：v2.1 评论功能 + 命名说明
+
+- **v2.1 评论**：可在设计页、slides 上标记元素并添加评论；Agent 可读评论并可回复；评论与项目数据一并保存，成为项目数据资产的一部分。补上了 v2 发布时明确缺失的评论能力。[来源](https://x.com/dotey/status/2116060639533969759) · 仓库仍为 [JimLiu/baoyu-design](https://github.com/jimliu/baoyu-design)
+- **命名争议**：有人质疑「完整移植 Claude Design… 却叫 baoyu-design」。宝玉答：只是因为取 Claude Design 名字就会被下架，仅此而已。[kafkaup](https://x.com/kafkaup/status/2116069440379068466) · [回复](https://x.com/dotey/status/2116071588412248253)
