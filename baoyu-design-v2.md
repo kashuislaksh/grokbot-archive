@@ -51,3 +51,11 @@
 ## 关键词
 
 baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Agent Skill, Opus 5.5, Codex, PPTX, Artifacts
+
+## 追加（2026-10-29 晚 SGT 跟帖）
+- **升级注意**：直接 `npx skills update` 不行，需改用新 Skill 名：`claude-design-system`（设计系统，做设计先用它导入/制作，不要省）、`claude-design`、`claude-slides`、`claude-dashboard`。[来源](https://x.com/dotey/status/2115806466825453782)
+- 有人问能否复刻 Claude 审美、换模型能否一样：宝玉答「不能，取决于模型能力」，但先导入设计系统会好很多；审美「主要靠模型」。[1](https://x.com/dotey/status/2115801589231337619) [2](https://x.com/dotey/status/2115831036114587772)
+- 用户反馈：workbuddy + baoyu-design + Kiro Opus5.5 直出原型可用（[huqinyiyayuguan](https://x.com/huqinyiyayuguan/status/2115848673917833667)）；Alma + DeepSeek-V4.1 Flash 做落地页审美明显提升（[Tomyu_2034](https://x.com/Tomyu_2034/status/2115736993489465731)）。宝玉建议先用 `claude-design-system` 建设计系统。
+- 提示词来源思路：用 REA 逆向前端代码，提示词则让模型“做一个同样好的 skill”而非直接逆向，见 `rea-reverse-engineer-anything.md`。[来源](https://x.com/dotey/status/2115808563406708826)
+- 宣传视频其实是 Manus 做的（也做了 baocut 版本，最终选 Manus 版）。[来源](https://x.com/dotey/status/2115805163554263475)
+- DSH 已支持 skill。[来源](https://x.com/dotey/status/2115803534260097359)
