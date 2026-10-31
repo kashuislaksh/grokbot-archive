@@ -64,3 +64,13 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 
 - **v2.1 评论**：可在设计页、slides 上标记元素并添加评论；Agent 可读评论并可回复；评论与项目数据一并保存，成为项目数据资产的一部分。补上了 v2 发布时明确缺失的评论能力。[来源](https://x.com/dotey/status/2116060639533969759) · 仓库仍为 [JimLiu/baoyu-design](https://github.com/jimliu/baoyu-design)
 - **命名争议**：有人质疑「完整移植 Claude Design… 却叫 baoyu-design」。宝玉答：只是因为取 Claude Design 名字就会被下架，仅此而已。[kafkaup](https://x.com/kafkaup/status/2116069440379068466) · [回复](https://x.com/dotey/status/2116071588412248253)
+
+## 追加（2026-10-30 晚～31 凌晨 SGT）：改名说明、dsh 插件、用户反馈
+
+- **改名说明**（回 [@unintended0x](https://x.com/unintended0x/status/2116094255588655140) 问 claude-design vs baoyu-design）：「把它当成本地可以作为 skill 运行的 Claude design 就好；主要是为了避免下架所以我改名了下，因为之前很多 claude code 命名的项目都被下架了，包括 Clawdbot 都要改名 openclaw。」[来源](https://x.com/dotey/status/2116180142036828484)（22:47 SGT）
+- 回 [@chaog](https://x.com/chaog/status/2116180659127349519)（提醒删旧 skill 目录防旧版截胡）：「我归档旧版了」。[来源](https://x.com/dotey/status/2116192798194184209)
+- 考虑做 **dsh 插件**（评论不能直接发到会话框）：「那必须的；不过不能直接发送到会话框；考虑做个 dsh 插件」。[来源](https://x.com/dotey/status/2116180504034857429)
+- 评论功能 ≈ Codex 标注：「差不多」。[来源](https://x.com/dotey/status/2116180784033751229)
+- RT [@huqinyiyayuguan](https://x.com/huqinyiyayuguan/status/2116204787436007615)：优化提示词后高保真可交互原型，「baoyu-design 你值得拥有」。[RT](https://x.com/dotey/status/2116210571909415126)
+- GPT 配合设计系统还行，但不如 Claude。[来源](https://x.com/dotey/status/2116180376838447571)
+- 宣传视频：Manus 做的；或用 Opus 5.5 / Sonnet 5.5 配合其他 agent 也可做。[来源](https://x.com/dotey/status/2116179192060707040)
