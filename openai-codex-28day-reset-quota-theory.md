@@ -19,3 +19,7 @@
 ## 关键词
 
 Codex, 用量, 28 天重置, Pro 额度, OpenAI
+
+## 追加（2026-10-31）
+- Tibo Day 26：移动端可轻松切换多个 ChatGPT 账号（桌面端即将支持）；「接下来两天会是重置……攒着……随你怎么用」。宝玉：「Tibo 终于熬完他的 28 天了，最后两天送重置卡」。[宝玉](https://x.com/dotey/status/2116409662635692138) · [Tibo](https://x.com/thsottiaux/status/2116405414921384099) · [OpenAI 多账号帮助页](https://help.openai.com/en/articles/20001068-using-multiple-chatgpt-accounts-on-web-and-mobile)
+- 被问今天何时重置：「今天不会重置，明天送两张充值卡，如果我没理解错的话」。[来源](https://x.com/dotey/status/2116427453011013980)

@@ -39,3 +39,6 @@ Manus 一手分享「用 Manus 改造 Manus」的 AI Native 组织改造：基�
 
 - 关键词：Manus, AI Native, Agent, Agents.md, Session, 组织改造, hidecloud
 - 微信原文若打开后有出入，以原文为准并回补本笔记
+
+## 追加（2026-10-31）：作者英文版帖
+- 宝玉推荐关注作者 [@hidecloud](https://x.com/hidecloud/status/2116201052437717175) 并转发其英文长帖：「一年前工程师读我的需求、理解意图再写代码；现在我们的工程师常同时跑 10–20 个请求；9 月我发现我的 Slack 消息被一字不改当成了工程师的 prompt。」——即「用 Manus 重建 Manus」英文版（附 2 分钟视频）。[推荐](https://x.com/dotey/status/2116364406871441755) · [RT](https://x.com/dotey/status/2116364443021873393)

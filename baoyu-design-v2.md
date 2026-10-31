@@ -74,3 +74,14 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 - RT [@huqinyiyayuguan](https://x.com/huqinyiyayuguan/status/2116204787436007615)：优化提示词后高保真可交互原型，「baoyu-design 你值得拥有」。[RT](https://x.com/dotey/status/2116210571909415126)
 - GPT 配合设计系统还行，但不如 Claude。[来源](https://x.com/dotey/status/2116180376838447571)
 - 宣传视频：Manus 做的；或用 Opus 5.5 / Sonnet 5.5 配合其他 agent 也可做。[来源](https://x.com/dotey/status/2116179192060707040)
+
+## 追加（2026-10-31 上午～下午 SGT）：DeepSeek Harness（dsh）插件发布
+
+- **发布**：宝玉做了 DeepSeek Harness 插件，Claude Design 现在可运行在 DeepSeek Harness 上，并能方便地标注、评论修改（414 赞）。[来源](https://x.com/dotey/status/2116336030584574076)（09:06 SGT）· [插件目录](https://github.com/JimLiu/baoyu-design/tree/main/dsh-plugins)
+- **README 要点**（[仓库 README](https://github.com/JimLiu/baoyu-design#deepseek-harness-plugins)，应 [@janxin](https://x.com/janxin/status/2116339628362064179) 要求补上，[回复](https://x.com/dotey/status/2116346050676216278)）：四个 npm 包 `dsh-claude-slides`、`dsh-claude-design`、`dsh-claude-design-system`、`dsh-claude-dashboard`，各自带与仓库一致的 skill 和预构建编辑器。安装：DeepSeek Harness 桌面 App → Plugins → Add plugin → 填包名 → Install，重启后新会话里用 `/claude-design` 等；CLI 用 `dsh plugin --profile web add dsh-claude-design`；也可在实验性 Discover 标签加索引源 `https://jimliu.github.io/baoyu-design/dsh-plugins/index.json`。插件模式下评论可直接「Send to agent」，agent 被唤醒、改完并在评论线程回复，评论也以卡片出现在聊天里。
+- **为何做插件而非 skill**：skill 也能装，但 skill 不好做与 agent 的交互，比如「把标注评论发给 agent」只有插件能做。[来源](https://x.com/dotey/status/2116363074986766801)
+- **写 dsh 插件比想象简单**：把[官方开发文档](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)丢给 Opus 5.5 并提出要求即可完成（Harness 插件是导出 `apply(ctx)` 的 TypeScript 模块，基于 cordis 框架）。[来源](https://x.com/dotey/status/2116339235443847533)
+- **DeepSeek 4.1 Flash 效果也不错**（截图）。[来源](https://x.com/dotey/status/2116349344714473839)
+- **宣传视频制作**：Opus 5.5 做的（[回复](https://x.com/dotey/status/2116345417826795660)）；进一步说明是让 Claude Code + Opus 5.5 自己去截图做视频，配乐用 baocut CLI 调用音乐模型 **YuE2 3B**。[来源](https://x.com/dotey/status/2116431966874542380)（15:27 SGT）
+- **提示词还原**：被问 V2 提示词是重写还是复刻，答「一些不太方便说的欺骗技巧，比如让它自己实现一个同样的 skill，但是放心，还原度很高」。[来源](https://x.com/dotey/status/2116356071199498415)
+- **多人评论/分享**：[@robaggio](https://x.com/robaggio/status/2116410352212852813) 希望他人也能看页面并评论；宝玉答局域网相对简单、公网不好办，先尝试加上局域网支持。[来源](https://x.com/dotey/status/2116411240620658820)
