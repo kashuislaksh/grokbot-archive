@@ -85,3 +85,10 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 - **宣传视频制作**：Opus 5.5 做的（[回复](https://x.com/dotey/status/2116345417826795660)）；进一步说明是让 Claude Code + Opus 5.5 自己去截图做视频，配乐用 baocut CLI 调用音乐模型 **YuE2 3B**。[来源](https://x.com/dotey/status/2116431966874542380)（15:27 SGT）
 - **提示词还原**：被问 V2 提示词是重写还是复刻，答「一些不太方便说的欺骗技巧，比如让它自己实现一个同样的 skill，但是放心，还原度很高」。[来源](https://x.com/dotey/status/2116356071199498415)
 - **多人评论/分享**：[@robaggio](https://x.com/robaggio/status/2116410352212852813) 希望他人也能看页面并评论；宝玉答局域网相对简单、公网不好办，先尝试加上局域网支持。[来源](https://x.com/dotey/status/2116411240620658820)
+
+## 2026-11-01 更新：局域网团队共享
+
+- **上线局域网共享**：设计稿或 slides 做好后可在局域网内分享，生成「内网 IP + 端口」的 URL（注意防火墙设置），同事、老板可直接编辑、评论，并**实时同步**（61 赞、30 收藏）。[来源](https://x.com/dotey/status/2116623097839149231)（11-01 04:07 SGT）；回 [@robaggio](https://x.com/robaggio/status/2116410352212852813) 的需求「加上了」[回复](https://x.com/dotey/status/2116623534172873111)。
+- **当前限制**：[@stansKoya](https://x.com/stansKoya) 问能否看到谁改了哪一处；宝玉答目前**只同步最终稿**，没有逐处修改归属，表示会继续完善。[来源](https://x.com/dotey/status/2116690020601852095)（08:33 SGT）
+- **思考强度**：日常用 Opus 5.5 时「复杂任务才需要 extra，普通 medium 就够了」。[来源](https://x.com/dotey/status/2116575816662540517)
+- **公众号排版**：被问有无公众号排版 skill，宝玉说自己只有 markdown 转公众号格式的工具，并指向 [@op7418](https://x.com/op7418) 可能有专门排版的。[来源](https://x.com/dotey/status/2116575184110932051)

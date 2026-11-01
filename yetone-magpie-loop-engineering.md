@@ -33,3 +33,13 @@
 ## 关键词
 
 Loop Engineering, /loop, Magpie, yetone, Claude Code, Opus 5.5, Jev, Discord, 开源维护自动化
+
+
+## 2026-10-31 更新：Claude Code Provider 改用 TUI
+
+yetone [宣布](https://x.com/yetone/status/2116525328390823955)（宝玉 [转发](https://x.com/dotey/status/2116576592843661319)）：Magpie 的 Claude Code Provider 从 `claude -p` 改为**直接驱动 Claude Code TUI**（可配置切回旧方案）。
+
+- **动机**：有人发现在 5 小时窗口下 `claude -p` 比 TUI **多耗约 2 倍 token**；虽然 Claude 已取消 5h 窗口，但担心 Anthropic 未来仍区别对待。
+- **收益**：额度消耗与直接用 TUI 完全一致；第三方调用与用户手动用 TUI 外观一致，几乎没有被识别为第三方使用而封号的风险。
+- **代价**：实现工作量大，streaming 难以完美实现，yetone 起初并不情愿。
+- 参考 Claude Code 仓库相关 issue 评论（未读）：https://github.com/anthropics/claude-code/issues/97074#issuecomment-6426128541
