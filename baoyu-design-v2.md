@@ -92,3 +92,7 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 - **当前限制**：[@stansKoya](https://x.com/stansKoya) 问能否看到谁改了哪一处；宝玉答目前**只同步最终稿**，没有逐处修改归属，表示会继续完善。[来源](https://x.com/dotey/status/2116690020601852095)（08:33 SGT）
 - **思考强度**：日常用 Opus 5.5 时「复杂任务才需要 extra，普通 medium 就够了」。[来源](https://x.com/dotey/status/2116575816662540517)
 - **公众号排版**：被问有无公众号排版 skill，宝玉说自己只有 markdown 转公众号格式的工具，并指向 [@op7418](https://x.com/op7418) 可能有专门排版的。[来源](https://x.com/dotey/status/2116575184110932051)
+
+## 追加（2026-11-01 晚 SGT）：v2.6 解决多人同时编辑覆盖
+- 11-01 早些时候宝玉承认局域网共享多人改同一页是"后存直接覆盖"。同日 17:00 SGT 前后回复 [@LaoK01249](https://x.com/LaoK01249/status/2116802808565629027)：**v2.6 刚发布**，应已解决覆盖问题，支持**版本回滚、查看谁修改、自动 merge**。[来源](https://x.com/dotey/status/2116817667784843388)
+- 回 [@JackHuang47](https://x.com/JackHuang47/status/2116808688149401649)（建议与 playground 技能配合做页面标注）：**当前版本已支持实时修改和多人协作**。[来源](https://x.com/dotey/status/2116817466030747721)
