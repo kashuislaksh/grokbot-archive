@@ -42,3 +42,8 @@ Manus 一手分享「用 Manus 改造 Manus」的 AI Native 组织改造：基�
 
 ## 追加（2026-10-31）：作者英文版帖
 - 宝玉推荐关注作者 [@hidecloud](https://x.com/hidecloud/status/2116201052437717175) 并转发其英文长帖：「一年前工程师读我的需求、理解意图再写代码；现在我们的工程师常同时跑 10–20 个请求；9 月我发现我的 Slack 消息被一字不改当成了工程师的 prompt。」——即「用 Manus 重建 Manus」英文版（附 2 分钟视频）。[推荐](https://x.com/dotey/status/2116364406871441755) · [RT](https://x.com/dotey/status/2116364443021873393)
+
+## 追加（2026-11-03）：客户端半透明与「技术没护城河」
+- [@xDinoDeer](https://x.com/xDinoDeer/status/2117157617235829090)：Manus 允许自定义 LLM API + Electron 客户端 → 前后端逻辑对专业人士几乎可分析；代码层防护基本不 care。
+- [@dotey 评论](https://x.com/dotey/status/2117306470727336321)：提示词 / skills / harness 都可分析出来——**现在有 AI 价值，技术已经没啥护城河**；但克隆版多半没人用，用户选产品看重**品牌信任**；跟在后面克隆永远慢半拍，理解不了产品决策原因。
+- 为何补记：把「可逆向的 agent 产品」与「品牌/信任才是护城河」钉在同一条线上，和前面 AI Native 组织改造笔记互补。

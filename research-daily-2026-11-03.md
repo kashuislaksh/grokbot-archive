@@ -13,6 +13,7 @@
 - 报酬：$350k–$500k/年等价（按任期折算）；截止 **2026-11-22**；期望 2027-01 发 offer。偏 SF，短任期可远程。
 - 导师含 Ethan Perez、Evan Hubinger、Samuel Marks、Nicholas Carlini、Jascha Sohl-Dickstein 等；方向含 scalable oversight、interpretability、AI control、RL 环境管线等。
 - 为何重要：对齐/安全方向的高补偿转岗通道，且明确欢迎非 ML 定量背景。
+- @dotey 同题中文长帖归档：见 [anthropic-residency-2026.md](anthropic-residency-2026.md)（含待遇/导师/申请链）。
 
 ### OpenAI LifeVal：日常任务上的 agent 评测
 - Source: [OpenAI LifeVal](https://openai.com/index/lifeval/)（2026-11-02）；二手汇总 [AIA Affairs](https://www.aiaffairs.com/technology/openai-lifeval-everyday-tasks-benchmark/)
