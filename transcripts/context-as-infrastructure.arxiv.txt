@@ -1,0 +1,894 @@
+                                         Context as Infrastructure: Knowledge Compilation for Retrieval
+                                                        in Agentic Systems with Harnesses
+                                                    Zhichang Yu1                        Baining Cao2                    Sbaaoui Idriss1                                Qi Wang1
+                                                zhichang.yu@infiniflow.ai        71295902003@stu.ecnu.edu.cn      idriss.sbaaoui@infiniflow.ai                   qi.wang@infiniflow.ai
+
+
+                                                   Gangqiang Xu1                          Ling Qin1                      Xiaoling Jin1                                  An Liu1
+                                               gangqiang.xu@infiniflow.ai            ling.qin@infiniflow.ai          xiaoling.jin@infiniflow.ai                    an.liu@infiniflow.ai
+
+
+                                                    Shaohao Cai1                      Xiaoyang Bao1                     Shengle Chen1                           Changchang Ding1
+                                                shaohao.cai@infiniflow.ai         xiaoyang.bao@infiniflow.ai       shengle.chen@infiniflow.ai               changchang.ding@infiniflow.ai
+arXiv:2610.41172v1 [cs.IR] 30 Oct 2026
+
+
+
+
+                                                    Pengfei Zhu1                       Jingxiang Xu1                      Yifeng Mao1                                   Lu Liu1
+                                                pengfei.zhu@infiniflow.ai          jingxiang.xu@infiniflow.ai        yifeng.mao@infiniflow.ai                      lu.liu@infiniflow.ai
+
+
+                                                                                           Hai Jin1                    Yingfeng Zhang1
+                                                                                      hai.jin@infiniflow.ai      yingfeng.zhang@infiniflow.ai
+
+
+                                         Abstract                                                                model the smallest sufficient set; the two together form what we
+                                         Retrieval-augmented generation is becoming agentic. A search har-       call an agent-native database: a store that hands the agent compiled,
+                                         ness writes queries, reads what it finds, reformulates, and decides     governed context instead of a ranked list of passages.
+                                         when to stop, and this shift has largely solved the accuracy problem:
+                                         a harness whose only retrieval tools are BM25 and grep, with Mini-      1     Introduction
+                                         Max M3 as the answering model, answers 85% of BrowseComp-Plus           Retrieval-augmented generation (RAG) was introduced to ground
+                                         and reaches 91% on the multi-hop FRAMES benchmark—two bench-            language models in external knowledge [17], but its center of grav-
+                                         marks whose figures are not comparable—in our runs, without any         ity has moved. In a modern agentic system, retrieval is no longer a
+                                         compiled index and without any vector index. What the shift ex-         single query-to-embedding-to-similarity call. It is a loop in which
+                                         poses is a context problem. An undisciplined loop repeats the same      an LLM writes lexical queries, reads snippets, reformulates, and
+                                         queries, rereads the same documents, and fills the window with          decides when the collected evidence suffices [18, 29, 32]. We call the
+                                         passages that are never used; the process consumes tokens but does      component that owns this loop the search harness, and its rise has
+                                         not become an answer. We argue that the missing layer is knowl-         changed what a retrieval layer is for: once the harness can grep a
+                                         edge compilation: a configurable ingestion pipeline in which LLMs       corpus and read what it finds, the classical objectives of the retrieval
+                                         enrich source documents with context that no chunk contains on its      layer—better chunking, better embeddings, higher Recall@𝑘—stop
+                                         own—navigation hierarchies whose leaves are atomic claims with          being the binding constraint. We build accordingly. This paper con-
+                                         verbatim evidence, entity graphs, timelines, mind maps, ontologies,     tains no vector index and no dense-retrieval leg, and the reason is
+                                         wikis, and memory. Compilation is not a better retriever, and it        empirical rather than aesthetic: adding a dense leg lowered accu-
+                                         does not need to be: under a competent harness, structural artifacts    racy in our runs, in the same direction as the reports of the teams
+                                         gave no detectable accuracy gain on FRAMES, and a PageIndex-            cited below. A harness already performs the semantic step—the
+                                         style outline degraded at FRAMES scale. Compilation is a supply         agent rewrites the query, reads what it finds, and states what is
+                                         layer. A navigation tree whose leaves are claim–evidence pairs—the      still missing—so a dense leg adds no signal the loop lacks; it adds
+                                         mechanism whose effect we can measure here—cuts total query             a second ranking that competes with the lexical anchor the agent
+                                         tokens by 91% when the evidence suffices and adds 1.9% when it          already trusts, at the price of a second index to build and refresh.
+                                         does not, for a 38% average reduction; the asymmetry implies a 2%       BM25 and grep are what a harness needs, and every measurement
+                                         break-even sufficiency rate and a measured rate near 43%. A deci-       here is taken with them. In our own runs a harness with only BM25,
+                                         sion gate cuts latency from 140 s to 30 s, although the token saving    grep, and MiniMax M3 answers 85% of BrowseComp-Plus correctly
+                                         of substitution is bought with retrieval rounds and carries a latency   and reaches 91% on the multi-hop FRAMES benchmark—two bench-
+                                         cost of its own. Ontology, graph, wiki, timeline, mind-map, and         marks whose figures are not comparable—without any compiled
+                                         memory artifacts pay off in deployment—governance, cross-source         index, and others report the same saturation [5, 9].
+                                         integration, onboarding, temporal orientation, continuity—where         1 InfiniFlow Inc., Shanghai, China
+                                         accuracy benchmarks cannot see them. We describe RAGFlow’s              2 East China Normal University, Shanghai, China
+
+                                         compilation pipeline and retrieval harness, which turns the loop        RAGFlow project: the system described in this paper is implemented in the open-source
+                                                                                                                 RAGFlow project, https://github.com/infiniflow/ragflow.
+                                         into five disciplined stations and keeps the context entering the
+                                                                                                                               Context as Infrastructure
+
+
+   The first claim of this paper is easy to state and hard to internalize:   2 Related Work
+retrieval is a harness problem before it is an index problem.
+                                                                             2.1 From RAG to the Search Harness
+The index determines what can be found; the harness determines
+whether finding becomes an answer. A better index cannot fix a               Classical RAG conditioned generation on passages from a sparse or
+loop that never discards a bad query, reads without a budget, or             dense retriever [10, 14, 17]; its limits on multi-hop questions moti-
+keeps a passage because it was expensive to fetch.                           vated iterative retrieval [27], self-reflection [2], and adaptive control
+   The harness solves accuracy. It does not solve the process of             over when to retrieve [11]. The harness turn goes further: the agent
+answering. An agentic loop is a search procedure with a language             owns search. ReAct interleaves reasoning and tool calls [32]; en-
+model inside it, and a procedure without discipline degenerates into         terprise AgenticRAG decomposed retrieval into SEARCH, FIND,
+blind exploration: it rewrites the same keywords, rereads the same           and OPEN and showed that BM25 improves inside the loop [29];
+document, piles dozens of marginal passages into the context, and            Direct Corpus Interaction reduced retrieval to terminal tools—grep,
+finally bets on the model’s patience for an answer. Every turn costs         file reads, shell commands—and outperformed dense, sparse, and
+tokens, and every irrelevant passage competes with the relevant              reranking baselines on BrowseComp-Plus and multi-hop QA [18].
+one for attention [19].                                                      “Is Grep All You Need?” reached a similar conclusion [5], a preregis-
+   This paper argues that the layer missing from this picture is             tered comparison found exact search approaching an LLM-compiled
+knowledge compilation: a configurable ingestion pipeline that uses           wiki [1], and tuned BM25 with a capable agent reaches 83.1% on the
+LLMs to enrich source documents with context that is not present             same benchmark [9]. SIRA enriches the index with LLM-generated
+in any chunk on its own—navigation trees whose leaves are atomic             evidence vocabulary so that iterative search collapses into one lexi-
+claims with verbatim evidence, entity relations, timelines, mind             cal call [31]. We accept this literature’s finding rather than dispute
+maps, ontology labels, synthesized articles, and durable memory.             it: if lexical search inside a harness is sufficient for accuracy, then
+Compilation happens once, upstream of queries, and produces typed            any additional compilation layer must justify itself on a different
+artifacts rather than a single index; retrieval then consumes those          axis, and this paper asks which axis, and for which artifact. The
+artifacts instead of raw text. Compilation is the supply side, the           position on the vector index follows from the same evidence: inside
+harness is the control side, and the tools are the interface between         a search harness a dense leg is not a neutral addition, and in our
+them (Figure 1).                                                             runs it lowered accuracy, which is the direction these reports find.
+   The marginal value has moved from finding to supplying, and               We therefore run no dense-retrieval leg anywhere in this paper.
+the centrality of compilation does not depend on beating search
+at recall—it does not. Under a competent harness we find that                2.2    The Compilation Family
+structural artifacts—RAPTOR-style summary trees, PageIndex-style             Knowledge compilation, named after the LLM-wiki pattern [13]—an
+outlines, LLM wikis, and entity–relation graphs—produce no de-               LLM compiling a corpus into a maintained, linked artifact that can
+tectable accuracy gain on FRAMES, and that a PageIndex-style                 be read instead of retrieved—is used here in a broader sense, defined
+table-of-contents index can become a negative asset at FRAMES                in Section 3. The name also has a formal tradition, in which a logical
+scale. Structure is not additional evidence; what compilation pro-           knowledge base is compiled into a target language on which queries
+vides is better context, smaller, provenance-bound, and sufficient           are tractable [3]; that is not our usage. Four families dominate pre-
+for the question at hand.                                                    compilation. The first is navigation trees: summary trees that
+   Two consequences organize the rest of the paper. First, compi-            recursively cluster and summarize chunks, as in RAPTOR [25],
+lation is the subject and the harness is the discipline that makes           and tables of contents that parse headings into an outline, as
+it usable: we define knowledge compilation as the ingestion-time             in PageIndex [28]. Wikis rewrite the corpus into maintained arti-
+supply of context, give a taxonomy of artifacts with the ledger on           cles [13, 23]. Knowledge graphs extract entities and relations, for
+which each should be evaluated, and report a negative result with            global summarization [4] or for structured reasoning [30, 33].
+a mechanism—structural compilation does not improve accuracy                    A separate line reduces context at query time. LLMLingua com-
+under a competent harness, and a PageIndex outline becomes a                 presses prompts token-by-token or phrase-by-phrase [12], and lost-
+liability beyond a scale we identify. Second, the mechanism we can           in-the-middle studies show that models underuse material in long
+measure is claim–evidence compilation: we specify it, give three             contexts [19]. Compilation is corpus-level and query-independent:
+serving modes, and derive a cost model with a 2% break-even suffi-           the compression is paid once, reused, and keeps a pointer to the ex-
+ciency rate, a 43% implied FRAMES rate, an amortization rule, and            act source span. Evidence-centric QA has long paired answers with
+the latency price of substitution.                                           supporting spans, and citation evaluation requires both correctness
+                                                                             and attribution [6, 20]. We move that discipline from the answer
+   Scope. Our quantitative claims concern English text corpora,              to the index: every claim is stored with the verbatim evidence that
+BM25/grep harnesses, and question answering. The deployment                  supports it.
+claims about ontologies, graphs, wikis, timelines, mind maps, and               Prior compilation work asks: does the artifact retrieve better? We
+memory are reported on a separate ledger with named metrics and              ask: given that the harness retrieves, what should the model read, and
+instrumentation (Table 2); they are not benchmark accuracies and             where does the artifact create value? The first question yields null
+we do not present them as controlled effects. Section 8.8 states the         or negative accuracy results for structure in our study; the second
+conditions under which we expect the quantitative conclusions to             yields a large cost effect for evidence and a set of deployment effects
+reverse.                                                                     for the other artifacts.
+Context as Infrastructure
+
+
+3 Knowledge Compilation as an Ingestion Layer                            emits entities and relations; an Ontology template adds classes,
+                                                                         properties, and constraints; a Wiki template synthesizes articles; a
+3.1 Definition
+                                                                         Timeline template orders extracted events; a Mind-map template
+We define knowledge compilation as a query-independent transfor-         lays out a document’s entities as a navigation graph; a Memory
+mation                                                                   template extracts durable facts from session logs. Templates share
+                  𝜅 : D −→ A = {𝑎 1, . . . , 𝑎𝑚 },                 (1)   the parser, validator, and registry, so a corpus can carry several ar-
+where D is a corpus and each artifact 𝑎 𝑗 is a typed, versioned          tifacts at once and a deployment can switch between them without
+function of source documents that preserves a lineage link to the        re-ingesting: a legal collection may compile a claim-leaf tree for
+exact spans from which it was derived. The name follows the LLM-         citation and an ontology for privilege rules, a support collection a
+wiki usage of compiling a corpus into a maintained artifact [13];        claim-leaf tree plus session memory.
+our definition covers the whole family of semantic enrichment
+operations, of which the wiki is one template. Compilation may be        3.3    Artifacts and the Ledger on Which They Are
+deterministic (parsing, chunking), model-based (claims, summaries,              Judged
+entities, ontology labels), or both. In the Tree template the artifact
+                                                                         Table 1 lists the artifacts we have implemented, what each adds
+is one navigation tree: internal nodes organize, and the leaves are
+                                                                         at ingestion, how retrieval uses it, and what our FRAMES study
+claim–evidence pairs.
+                                                                         shows. The last two columns are deliberately separate: a benchmark
+                                                                         measures accuracy and token cost on a fixed question distribution,
+3.2     The Pipeline
+                                                                         while a deployment measures whether a domain expert can find,
+Chunking is a retrieval necessity, not a semantic goal. Tra-             trust, and govern an answer. The two rows whose claim leaves
+ditional RAG treats chunk quality as a primary determinant of            are removed need a warning: they are carriers without payload,
+retrieval quality; that is true for naive RAG, where one lookup          a reader can browse them and a maintainer can scope a change
+must return an answer-bearing passage and the boundary decides           with them, but they contribute no evidence of their own, so their
+what can be found. We open the pipeline with this point because it       deployment value is organizational rather than evidential and must
+fixes the scope of everything that follows: compilation is a supply      not be read as an independent reason to ship them.
+layer that enriches what the harness has already located, not a
+new retrieval geometry, so none of our results depend on a special       3.4    Context Quality and Channel Separation
+chunking strategy, and the comparison in Section 8 holds the chun-
+                                                                         The value of compilation is twofold: it lowers the number of tokens
+ker fixed on both arms. The chunk is a unit of recall, not a unit
+                                                                         needed to convey a fact, and it raises the quality of the context that
+of meaning: the impossible tuning problem in which every corpus
+                                                                         carries it.
+needs its own chunk size does not survive the harness.
+                                                                            The last dimension depends on a strict rule: raw and derived
+    The pipeline has six stages, each replaceable.
+                                                                         channels are separate. Derived artifacts are read-only, typed, and
+ (1) Parse. Convert PDF, Office, HTML, Markdown, tables, and             never written back into the source, so a model reading a claim
+     logs into a canonical representation that preserves headings,       can fall back to the original text and an auditor can see that the
+     lists, tables, and page anchors.                                    claim is a derived object, not the document. This prevents the
+ (2) Chunk. Produce chunks at natural boundaries. The chunker is         most common failure of LLM-maintained corpora—a generated
+     configurable; the baseline harness can see the same chunks, so      summary becoming the “source” for the next generation—and it is
+     compilation is not confounded with chunking, and no template        a precondition for using compilation in regulated settings.
+     requires a chunk size of its own.
+ (3) Enrich. A model reads each chunk in document context and            3.5    What Compilation Is Not
+     emits one or more artifacts: atomic claims with evidence,
+                                                                         Compilation is not a replacement for search: it does not choose the
+     summary labels, entities and relations, events and dates, on-
+                                                                         query, rank candidates, or decide when the loop stops, and it is not
+     tology labels, or a synthesized article. The extractor here is
+                                                                         a claim that structure improves recall—our own measurements say
+     glm-4-flash.
+                                                                         otherwise. And it is not free, which is why Section 4.4 derives when
+ (4) Validate. Check evidence spans against the source, entity types
+                                                                         it pays.
+     against the ontology, dates against the document, and schema
+     against the template. Invalid units are dropped, not repaired
+                                                                         4     Claim–Evidence Pairs: A Measured
+     by the model.
+ (5) Assemble. Cluster claims into a carrier tree, resolve entities            Mechanism
+     into a graph, order events into a timeline, or link articles into   We now specify the mechanism we can measure: a navigation tree
+     a wiki.                                                             whose leaves are claim–evidence pairs, built by claim–evidence
+ (6) Register. Store each artifact with its source version, offsets,     compilation.
+     extractor version, validation status, and access-control labels,
+     which is what makes fallback, citation, audit, and incremental      4.1    Principle: Compile Evidence, Not Prose
+     update possible.                                                    If compilation cannot add facts, it should not paraphrase them. The
+The stages form a template. A Tree template emits claim–evidence         unit we compile is a claim–evidence pair
+pairs and clusters them into a navigation tree; a Graph template                                   𝑢 = ⟨𝑐, 𝑒, 𝑠, 𝜏⟩,                        (2)
+                                                                                                                                                                                                    Context as Infrastructure
+
+
+
+        Retrieval harness (query time)                                                                                                                                                                       CONTROL
+
+
+                                 Tool gating                                                         Evidence prefetch                                                          Evidence gate
+
+
+
+                        Tool loop (parallel, budgeted)                                              Fallback composition                                              Citation binding + cost attribution
+
+
+
+                                                                                                                tool calls and candidates; never conclusions
+
+
+        Tools (interface)                                                                                                                                                                                   CONTRACT
+
+                     Regex locate (form)                                   Claim recall (lexical)                         Navigate + drill (topic)                             Graph explore (relations)
+
+
+
+                                              Metadata scope                                        Anchored deep read                                          Zero-hit diagnostics
+
+                                                                                                                read-only artifacts: typed, versioned, with lineage
+
+
+        Knowledge compilation (index time)                                                                                                                                                                    SUPPLY
+
+                      Navigation tree
+                                                                          Entity–relation graph                            Timeline / mind map                                         PageIndex
+                   leaves: claim–evidence
+
+
+                                             Session memory                                              LLM wiki                                                Ontology templates
+
+
+
+                                                                                                                ingest: enrich, validate, assemble
+
+        Raw corpus           independent channel; derived text is never written back
+
+
+        PDF · Word · Markdown · tables · agent sessions · databases · APIs · web
+
+
+
+
+Figure 1: Context as infrastructure. Knowledge compilation is the supply side: an ingestion pipeline that enriches raw documents
+into typed context artifacts. The harness is the control side: it decides which artifact, if any, enters the window and when the
+loop stops. Tools are the contract between them. Arrows show the flow of context, not control. The navigation tree (highlighted),
+whose leaves are claim–evidence pairs, is the mechanism measured in this paper; the ontology artifact (highlighted) is the one
+whose value is primarily commercial rather than benchmark-visible.
+
+Table 1: Compilation artifacts, the context they add at ingestion, and the ledger on which each is evaluated. FRAMES results
+are from the controlled harness in Section 8; deployment value is assessed with the metrics and instrumentation in Table 2,
+not with benchmark accuracy. The two carrier-only rows remove the claim–evidence leaves, so their deployment value is
+organizational only—they arrange content, they do not add evidence.
+
+     Artifact                          Added at ingestion                                             Query-time use                                 FRAMES result                 Deployment value
+     Navigation tree                   Atomic claims with verbatim spans as                           Prefetch leaves; substitution;                 acc. neutral;                 Token cost; audit; organization
+     (claim–evidence leaves)           leaves; cluster labels above them                              drill down                                     tokens −38%
+     Navigation tree,                  Recursive summary nodes; claim–evidence                        Orientation; coarse-to-fine                    acc. neutral                  Corpus overview; incremental
+     RAPTOR summary                    leaves removed                                                 browsing                                                                     maintenance; organization only,
+     nodes (claims removed)                                                                                                                                                        no evidence value
+     Navigation tree,                  Heading hierarchy; claim–evidence leaves                       Route to a document or                         acc. neutral to               Human navigation; document
+     PageIndex outline nodes           removed                                                        section; drill down                            negative                      QA; organization only, no
+     (claims removed)                                                                                                                                                              evidence value
+     Entity–relation graph             Entities, aliases, relations; no communities                   PageRank chunks; fetch                         acc. neutral                  Related-source discovery;
+                                                                                                      claim–evidence                                                               compliance
+     Ontology                          Classes, properties, constraints, mappings                     Typed retrieval; query                         not measured                  Vocabulary control; integration;
+                                                                                                      expansion; validation                                                        governance
+     LLM wiki                          Synthesized, linked articles                                   Background reading;                            acc. neutral                  Onboarding; documentation
+                                                                                                      synthesis
+     Timeline                          Events and dates organized for context                         Temporal orientation                           not measured                  Audit trails; briefing; navigation
+     Mind map                          Document entities laid out as a navigation                     Concept orientation; browsing                  not measured                  Briefing; navigation
+                                       graph
+     Session memory                    Durable facts extracted from session logs                      Personal and session recall                    not measured                  Continuity; support
+
+
+
+where 𝑐 is a normalized claim, 𝑒 is a verbatim evidence span that                                                   span is copied exactly from the source, and a claim without a locat-
+supports 𝑐, 𝑠 identifies the source chunk and character offsets, and                                                able span is not stored, which separates the representation from a
+𝜏 records validity metadata such as document time. The evidence                                                     summary: every compiled unit can be checked, cited, and audited.
+                                                                                                                    The representation is lossy in prose and lossless in provenance, and
+Context as Infrastructure
+
+
+
+Listing 1: The Tree template used for all FRAMES experi-                   E2: Evidence substitution (default). The harness searches raw text
+ments. Parser and chunker are the defaults seen by the un-              exactly as it would without compilation. When it localizes a chunk,
+compiled baseline; only extraction, validation, and assembly            the projector replaces the chunk with that chunk’s claim–evidence
+are compilation.                                                        pairs before content enters the window, and a gate decides whether
+  template : tree
+                                                                        to answer from evidence or open the raw chunk. This preserves
+  parser :   default                                                    the retrieval behavior that already works and changes only reading
+  chunker : default                                                     cost; it is the default in RAGFlow.
+  extract :
+    unit : claim_evidence                                                  E3: Decision-gated reading. A lightweight decision model in-
+    model : glm -4 - flash
+    require_verbatim_span : true                                        spects the localized chunk and the question and decides whether
+    validate : span_match                                               a deep read is warranted. It is not a reranker: it controls reading
+  tree :                                                                depth, not candidate order. We use the Qwen decision model [24]
+    leaves : evidence_units
+    internal_nodes : embedding_clusters                                 (qwen-decision-model-preview). Without evidence, it saves
+    summary_nodes : false                                               about 30% of tokens. The compiled artifact reduces what is read;
+  serve :
+    default : evidence_substitution
+                                                                        the gate reduces when reading happens.
+    fallback : raw_chunk
+    gate : qwen - decision - model - preview                            4.4    The Economics of Substitution
+                                                                        Let 𝑇0 be the token cost of a query under the uncompiled harness,
+                                                                        and let 𝑝ℎ be the gate’s acceptance rate—the operational proxy for
+for a chunk of a few hundred tokens the pairs typically occupy a        sufficiency. FRAMES gives the two conditional changes
+small fraction of the original, which is the source of the savings in
+Section 4.4.                                                                             Δhit = −0.91,      Δmiss = +0.019,                (3)
+                                                                        relative to 𝑇0 . The expected fractional change is
+4.2     Construction                                                          E[Δ] = 𝑝ℎ (−0.91) + (1 − 𝑝ℎ )(0.019) = 0.019 − 0.929 𝑝ℎ .    (4)
+   Extract. A small model reads each chunk and emits pairs under
+                                                                        Compilation pays for itself in query tokens when E[Δ] < 0:
+a template that asks for atomic, decontextualized claims and for
+the supporting sentence or clause copied verbatim. Extraction is                                           0.019
+                                                                                           𝑝ℎ > 𝑝ℎ∗ =               ≈ 2.0%.              (5)
+per-chunk and embarrassingly parallel; in every experiment here                                        0.91 + 0.019
+the extractor is glm-4-flash, and we did not need a frontier model.     This is the central economic fact of the mechanism. The measured
+                                                                        FRAMES average of −38% corresponds, by Eq. (4), to
+   Validate. Each evidence span is checked for exact presence in
+                                                                                                    0.38 + 0.019
+the source, and pairs whose span cannot be located are discarded.                             𝑝ˆℎ =               ≈ 43%,                 (6)
+                                                                                                        0.929
+This is what makes a small extractor safe: the model may propose,
+                                                                        which is plausible for a multi-hop benchmark in which many ques-
+but the source disposes. Validation also records offsets, so the pair
+                                                                        tions combine several chunks.
+can be highlighted in the original.
+                                                                           The cost structure is what keeps the penalty small: a miss costs
+   Assemble. At ingestion, claims are embedded and clustered hier-      one extra look at a chunk the harness has already found, while a
+archically. Internal nodes are navigational labels, not summaries;      hit replaces a full chunk read with a handful of evidence sentences.
+leaves are claim–evidence pairs. The tree is a carrier and an orga-
+                                                                           Sensitivity of the break-even rate. The break-even rate inherits the
+nizing device, not the retrieval mechanism. In the Tree template of
+                                                                        uncertainty of its two inputs, and it is far more sensitive to the miss
+Listing 1, clustering operates on claim embeddings and each leaf
+                                                                        penalty than to the hit saving, because the penalty is a small number.
+points back to its source chunk.
+                                                                        An absolute uncertainty of one and a half points in the penalty (0.4–
+   Cost. Three properties keep compilation cheap: extraction is         3.4%) moves 𝑝ℎ∗ between roughly 0.4% and 3.6%, whereas the same
+parallel and query-independent; the extractor can be small, because     absolute uncertainty in the hit saving (89.5–92.5%) moves it only
+validation rather than model size protects quality; and artifacts       between 2.0% and 2.1%. The 2% figure is therefore a midpoint whose
+are incremental, so when a document changes only its chunks are         uncertainty is dominated by how often a projection fails, not by
+re-extracted, its claim set replaced, and affected clusters updated.    how much it saves when it works—and, for the same reason, the
+                                                                        miss penalty is also the endpoint that a finite run pins down least
+4.3     Three Serving Modes                                             precisely. That is a deployment instruction rather than a caveat: the
+    E1: Evidence-first retrieval. The harness searches the evidence     quantity a team should measure carefully is the frequency of failed
+index directly with lexical retrieval (BM25 over claim text, anchored   projections, not the size of the saving when a projection succeeds.
+on the chunks that lexical search already ranks) and receives ev-          Amortization. Let 𝐶 = 𝑐 𝑇0 be the compilation cost in query-
+idence units as candidates. In our comparison, E1 outperformed          equivalents. Over 𝑁 queries the net saving is 𝑁 E[Δ] 𝑇0 − 𝑐 𝑇0 , and
+locating a document and then descending its tree: the document          the break-even number of queries is
+was usually found correctly, the tree did not disambiguate within                                          𝑐
+it, and the extra hop consumed a turn. Hierarchy is carrier, not                             𝑁∗ =                   .                     (7)
+                                                                                                   0.929 𝑝ℎ − 0.019
+retriever, and the retrieval is lexical throughout: the semantic step
+is the model’s reformulation inside the loop.
+                                                                                                                                             Context as Infrastructure
+
+
+                                                 −38%                                     the carrier and remove that payload; the claim-leaf variant loads it,
+                                                                                          so the comparison is a leaf-content ablation, not a contest between
+                                                                          +1.9%           different retrieval structures.
+                                                                                             It does not add evidence by itself. Under a harness the agent can
+            Hit            −91%
+                                                                                          already localize with grep, so a static partition competes with the
+                    −120    −100     −80   −60       −40        −20   0        20         agent’s next query and wins only if it is better; on heterogeneous
+                                           Δ total tokens (%)
+                                                                                          text it usually is not. The right conclusion is not to delete the tree but
+                             140
+                                                                                          to stop selling it as a retriever: a tree is a good place to put evidence,
+                  150
+                                                                                          it supports incremental maintenance, access control by subtree,
+    Latency (s)
+
+
+
+
+                  100
+                                                                                          and human navigation, and in our stack the carrier tree is exactly
+                   50                                                     30              that—leaves are evidence, internal nodes are labels, and query-time
+                    0                                                                     search does the finding. Strip the claim leaves and the tree keeps
+                               No gate                                                    the maintenance and the navigation and loses the evidence.
+
+Figure 2: Measured token and latency effects. Top: condi-                                 5.2    Artifacts Without Evidence: Organizing
+tional change in total query tokens on FRAMES when pro-                                          What Extraction Already Found
+jected evidence is sufficient (hit), insufficient (miss), and av-
+                                                                                          Three artifacts organize content that extraction has already pro-
+eraged over the benchmark. Bottom: end-to-end latency with
+                                                                                          duced, and none of them adds a fact. A timeline orders events and
+and without the decision gate, with claim-leaf trees present.
+                                                                                          dates so that the context given to the model has a chronology; its
+Negative bars are savings.
+                                                                                          consumer is the context window, not the retriever. An LLM wiki
+                                                                                          rewrites the corpus into linked articles and is good at synthesis,
+At 𝑝ℎ ≈ 0.43, 𝑁 ∗ ≈ 2.6 𝑐: a corpus whose compilation costs ten                           but it is bad at provenance unless every sentence links back, it
+query-equivalents pays back after about 26 queries. This is also                          goes stale unless recompiled, and on FRAMES it was neutral, so
+why cheap extraction matters: reducing 𝑐 by an order of magnitude                         we treat it as a consumption layer over evidence. Memory extracts
+reduces the payback horizon by the same factor.                                           durable state—preferences, decisions, commitments—from the ses-
+                                                                                          sion log rather than from documents, turning ephemeral interaction
+   The no-compile boundary. The 2% threshold is an infinite-horizon                       into queryable state [22]; its evaluation is continuity rather than
+statement, and it is routinely misread as a license to compile every-                     multi-hop QA.
+thing. For a finite deployment with 𝑄 queries and compilation cost                           A graph resolves entities and records relations that no chunk
+𝑐 in query-equivalents, the net benefit is                                                states in one place. It is deliberately not a GraphRAG-style commu-
+                           𝐵(𝑄, 𝑐, 𝑝ℎ ) = 𝑄 (0.929 𝑝ℎ − 0.019) − 𝑐,                 (8)   nity index, because community reports fragment knowledge and
+so compilation pays only when                                                             add a token-heavy layer of generated text. At query time a PageR-
+                                                                                          ank over the graph ranks chunks, and the harness then fetches
+                             0.019 𝑄 + 𝑐               𝑐
+         𝑝ℎ > 𝑝ℎmin (𝑄, 𝑐) =              = 2.0% +          .     (9)                     those chunks’ claim–evidence pairs first, so the graph improves
+                               0.929 𝑄              0.929 𝑄                               recall of related material without paying to read raw text. FRAMES
+The second term is the whole decision: a pilot with 𝑄 = 1,000                             did not reward it, because the benchmark supplies entity-linked
+queries and 𝑐 = 10 query-equivalents needs 𝑝ℎ > 3.12%, not 2%,                            evidence and most questions are answerable from a few passages
+and at a measured 𝑝ℎ = 2.5% it still loses 5.8 query-equivalents—the                      rather than a join.
+asymptotic rule says compile, the finite rule says do not.                                   An ontology is a schema: classes, properties, constraints, and
+                                                                                          mappings to source vocabularies [8, 21]. At ingestion it does three
+5            What the Other Artifacts Buy                                                 jobs a flat extractor cannot: it types entities and claims, so “cus-
+The claim-leaf tree is the mechanism whose effect we can measure                          tomer”, “client”, and “account” become one class with aliases; it
+here. The other artifacts—navigation-tree carriers without claim                          constrains extraction, so a contract can have an obligation but a
+leaves, graphs, ontologies, wikis, timelines, mind maps, memory—                          product cannot; and it links artifacts across sources, so a clause
+are not failed versions of it; they serve different consumers and                         and a ticket can be recognized as the same obligation. At query
+different ledgers. This section states what each does well and why                        time it enables typed retrieval, relation-aware expansion, and val-
+FRAMES does not see it.                                                                   idation of answers whose relation is not permitted. The value is
+                                                                                          commercial: consistent terminology across systems, cross-source
+5.1               Navigation Trees: Organization, Not Recall                              integration, access control by type, domain adaptation without re-
+A summary tree and a PageIndex outline are the same kind of                               training, and an audit trail a compliance officer can read—structures
+artifact: a navigation tree. They differ in what the internal nodes                       that enterprise search has long used to bridge vocabulary and source
+contain—recursive summaries, document headings, or a human-                               systems [7, 16].
+oriented layout—and in how a reader moves through them, not in
+whether they navigate. RAGFlow changes what sits at the leaves:                           5.3    Two Ledgers, One Instrument
+each leaf carries a claim–evidence pair, so reaching a leaf delivers                      Table 2 makes the deployment ledger operational: each artifact
+evidence rather than another pointer. The structural baselines keep                       is paired with one primary outcome, a metric with an explicit
+Context as Infrastructure
+
+
+denominator, the place the metric is collected, and the rule that         and claim-level evidence search), localization at scale (outline and
+decides whether the artifact ships. The table is also a rejection         tree navigation plus metadata scope), relations across sources (en-
+criterion: an artifact whose metric does not move is reported as “no      tity lookup, graph expansion, and chunk-keyed evidence lookup),
+measured effect”.                                                         temporal ambiguity (timelines, as-of filters, and a source-version
+    Three measurement rules keep the ledger honest. First, the unit       register), synthesis burden (evidence projection and a wiki con-
+is the collection or the reviewer team, not the individual answer,        sumption layer), and tool or syntax error (a deterministic engine
+because per-answer averages hide the collections where the artifact       wrapper that turns errors into observations and disables the tool
+is unused. Second, the design is a shadow or A/B comparison on            for the turn).
+the same query mix, with the artifact enabled by collection hash, so
+                                                                              Navigation and graph tools are optional. RAGFlow implements a
+traffic and question difficulty are not confounded with the treatment.
+                                                                          navigation tool and a graph explorer. The navigation tool supports
+Third, the target is written before the run, and a null is reported as
+                                                                          several strategies: aggregate documents from search results and
+a null.
+                                                                          refine to chunks through each document’s own navigation tree
+    The ledger in Table 2 currently has no observations in it, and that
+                                                                          (RAPTOR-style or PageIndex-style), or locate documents through
+absence is itself the report. A deployment claim in this paper means
+                                                                          claim and evidence search. In our benchmarks neither tool showed
+a named collection set, a pre-registered target, and an instrumented
+                                                                          significant value. The weakest option we measured is the one now
+before/after or shadow comparison; we have no such observation,
+                                                                          common in long-context RAG: let the harness read a navigation
+so the table states the measurement design and marks every row as
+                                                                          tree’s table of contents and let the LLM choose which documents to
+no measured effect. The shadow runs of Section 7 produce exactly
+                                                                          read—very low accuracy at very high token cost—which surrenders
+the labeled sample that a reportable observation requires; they are
+                                                                          the core value of a search harness, finding the answer quickly,
+running, and no pre-registered target has been met yet.
+                                                                          accurately, and cheaply. Search will never die. Navigation tools
+                                                                          are therefore optional in RAGFlow: on a corpus with no compiled
+6 The Retrieval Harness: Discipline for the Loop
+                                                                          artifacts the agent can use BM25 and grep alone, or also call the
+6.1 The Process Is Not the Answer                                         navigation tools, whose internals are a search-based aggregation;
+An agentic loop can stop too early, answering from the first plausible    on a corpus with a compiled navigation tree they are not used at
+passage, or never stop, accumulating evidence until the budget runs       all, because claims and evidence projected onto the search results
+out. The second failure is more expensive: without discipline the         plus the sufficiency gate answer the same question at substantially
+loop rewrites the same query, rereads the same document, and fills        lower token cost.
+the window with dozens of passages that are individually relevant            The zero-hit principle. A zero-hit result is a property of the tool,
+and collectively useless. The process has consumed tokens, but it         not a fact about the corpus, and a harness that lets the model read “0
+has not become an answer.                                                 results” as absence has transferred an engine failure into a semantic
+   The harness exists to make the loop converge. Its job is not to        conclusion. The harness explains the zero before the model sees it
+make the model smarter or to give it every tool, but to guaran-           and retries along the fallback ladder—relax the filter, switch from
+tee properties a language model cannot guarantee for itself: that         compiled to raw lexical search, widen the time window—before the
+compiled evidence is fetched before the first call, that insufficient     model may conclude that the corpus is silent. This small protocol
+evidence is discarded rather than accumulated, that tools which           prevents the most common false negative in agentic retrieval, where
+do not work on this corpus are not offered, and that an abnormal          the agent gives up because a tool was misconfigured rather than
+stop still produces an answer. The framework owns the invariants—         because the answer is missing. A zero-hit explanation is a control
+prefetch, sufficiency judgment, discarding an insufficient block,         message, not evidence, and it never receives a citation number.
+removing tools proven useless on this corpus, degrading model
+calls under budget, assigning citation identifiers at delivery, and       6.3    The Journey of a Query
+composing a fallback answer on abnormal termination—because a
+                                                                             The five stations. The query passes through five stations, sequen-
+model cannot be trusted to enforce its own budget or number its
+                                                                          tial by default and skippable only by explicit configuration. (1)
+own citations reliably. The model owns the judgments that need
+                                                                          Capability check. Before the model sees any tool, the harness asks
+semantics over underspecified language: choosing query terms and
+                                                                          whether this corpus has compiled artifacts at all: a corpus that was
+reading order, judging whether a passage is relevant, and stating
+                                                                          never compiled is not worth querying structurally, so navigation,
+what evidence is still missing. Mixing the classes—asking the model
+                                                                          graph exploration, and PageIndex outline tools are not exposed—
+to enforce a budget, or the engine to judge relevance—is the usual
+                                                                          not even their descriptions. (2) Evidence prefetch. Before the model
+source of unreliable agents.
+                                                                          decides how to search, the framework performs one evidence recall
+6.2     Tools by Failure Cause                                            across the whole corpus, as direct claim search or as raw search
+                                                                          with substitution; either way it is a flat read, not a document route,
+Tool lists are usually organized by implementation: search, browse,       because routing through a tree is biased—a small tree sends every
+read, grep, graph. We organize tools by the failure they remove,          question to the same one or two documents. (3) Evidence gate. The
+with one primary failure per tool, one observable symptom, and            harness checks sufficiency by count, source diversity, and coverage
+one metric; if two tools remove the same failure, one is a configu-       of the question; if the evidence suffices, one model call answers
+ration of the other, and if a tool removes no named failure, it is a      from it and the loop reads no raw text, and if it does not, the whole
+demo. The failures we cover are vocabulary mismatch (BM25, grep,          block is discarded rather than stuffed into the prompt. (4) Tool loop.
+                                                                                                                                                               Context as Infrastructure
+
+
+Table 2: The deployment ledger. Every row is defined for production collections, not FRAMES; the unit is the collection (or the
+reviewer team), and the comparison is against the same collection before the artifact or against a shadow control. Targets are
+pre-registered per deployment; a direction is reported only after the target is met, and audit coverage is an invariant rather
+than an average. The navigation-tree row refers to the claim-leaf variant; a carrier without claim leaves carries no evidence and
+is judged only on the organizational terms of Table 1. The mind map is a navigation-tree layout and is judged on the navigation
+terms of the navigation-tree row, the timeline on the temporal terms of its own row.
+
+  Artifact                     Primary outcome                       Metric (numerator / denominator)             Instrumentation                      Decision rule
+  Navigation tree              Cheaper correct answer                tokens per correct answer; accepted          Harness token ledger tagged by       Ship if tokens fall with
+                                                                     answers per 1k queries                       station; judge verdict               non-inferior accuracy
+  Entity–relation graph        Related-source discovery              relational questions answered with ≥ 2       Curated relational eval set;         Ship if join success rises and
+                                                                     joined sources / relational questions;       PageRank trace; token ledger         tokens fall without audit loss
+                                                                     tokens per relational answer
+  Ontology                     Vocabulary control                    entities mapped to a canonical class /       Compiler audit log; ontology         Ship if mapping target is met
+                                                                     extracted entities; unresolved-type rate     validator                            and invalid relations fall
+  LLM wiki                     Onboarding and synthesis              time for a new user to answer 10             Task study; click-through to         Ship only if time falls and
+                                                                     domain questions; citation                   source spans                         citations stay traceable
+                                                                     follow-through rate
+  Timeline                     Temporal orientation                  time to reconstruct event order;             Timeline validator; query logs       Ship if ordering accuracy rises
+                                                                     stale-version errors / temporal                                                   and stale-version errors fall
+                                                                     questions
+  Session memory               Continuity                            repeat-question rate; corrected-fact         Session logs; user correction        Ship if repeats and corrections
+                                                                     rate; time to recover a prior decision       events                               fall
+  All artifacts                Auditability                          delivered claims with a resolvable span      Citation binder; version register    Must be 100%; otherwise
+                                                                     and current source version / delivered                                            block delivery
+                                                                     claims
+ Status at writing. No row of this ledger has yet met its pre-registered target in an instrumented deployment, so every row is reported as no measured effect
+ and none is promoted to a general claim; the auditability row is an invariant enforced by the delivery gate rather than a target we have met. We publish
+ the ledger as a protocol with an empty result column rather than filling it with direction claims. A reported observation takes the form “𝐶 collections, 𝑄
+ queries, metric from 𝐴 to 𝐵 (𝐷 %), accuracy non-inferior, target met”, and is written only after the pre-registered target has been met on that collection set.
+
+
+
+If the gate rejects the prefetch, the model enters the loop with the                             7     Implementation
+remaining tools; multiple retrieval actions in one turn execute in                               RAGFlow implements the design as a configurable ingestion
+parallel, a step limit and a wall-clock budget make the loop converge                            pipeline feeding a stateful harness. The pipeline is a sequence
+by construction. (5) Deterministic close. If the loop ends abnormally,                           of replaceable skills—parse, chunk, enrich, validate, assemble,
+the framework composes an answer from the question and the                                       register—and a template selects which artifacts are produced
+evidence already in hand.                                                                        (Listing 1); the other templates reuse the same skills and write
+                                                                                                 different artifacts.
+6.4     What the Framework Guarantees
+                                                                                                    Supply layer and harness. Each compiled unit is stored with claim
+The stations imply a small set of invariants. (i) Evidence before
+                                                                                                 text, verbatim span, source chunk identifier and offsets, validity
+thought: compiled evidence is fetched before the first model call.
+                                                                                                 metadata, extractor version, and access labels; the store is versioned
+(ii) Discard on insufficiency: a rejected block is removed entirely,
+                                                                                                 and content-addressed, so a claim resolves to the exact document
+including from the system prompt and the citation table. (iii) Tool
+                                                                                                 version that produced it and can be highlighted in the source. The
+gating: tools are exposed only if the corpus supports them and
+                                                                                                 harness surfaces compiled units at the point of retrieval: claims
+the tool has been useful there. (iv) Budgeted calls: model calls are
+                                                                                                 are attached to the ordinary locate results, and a chunk-anchored
+retried or degraded under a token and time budget. (v) Citations
+                                                                                                 lookup projects a recalled chunk to its claims. Navigation and graph
+at delivery: identifiers are assigned when evidence is delivered,
+                                                                                                 tools are exposed only when the configuration calls for them: on a
+not generated by the model. (vi) Guaranteed close: every query
+                                                                                                 corpus with no compiled artifacts they are available as an optional
+ends with an answer or an explicit failure. These invariants are
+                                                                                                 aid, and on a corpus with a compiled navigation tree they are not
+unglamorous, and that is the point: they are the difference between
+                                                                                                 used, because claims and evidence projected onto the search results
+a demo that sometimes works and a system that can be operated.
+                                                                                                 answer the same question at lower token cost (Section 6).
+6.5     Not Free Tool Choice                                                                        Claim grouping and judge selection. Prefetched claims are
+The design is deliberately opposed to the “let the model choose                                  grouped in document/page order and scored by a decision judge
+among many tools” style. Tool choice is a decision the model makes                               before admission. Of two decision models we evaluated—the Qwen
+poorly when the toolset is large and the corpus unfamiliar; it con-                              decision model [24] and the StartLux decision model [26]—the
+sumes turns and produces confident but unproductive plans. The                                   Qwen-based one was far more reliable and faster (no failed groups
+harness instead decides which tools are admissible, and the model                                in our runs, 30.5 s total) than StartLux (18 failed groups, 560.1 s),
+decides how to use the admissible ones.                                                          so it is the default. Both are small models released for exactly this
+                                                                                                 role—deciding whether a block of evidence suffices—rather than
+                                                                                                 general-purpose answering models. The harness therefore relies on
+Context as Infrastructure
+
+
+row-level decision filtering and does not truncate pages by count        rest on fewer questions, and the latency comparison rests on the 7
+alone (Section 8); when judge calls are slow or fail, it degrades        questions that both arms answered. The counts that bear on how
+gracefully.                                                              each result should be read are given here, so that the reader can
+                                                                         weigh a number against its sample.
+   Supply-layer seam and gate insertions. The compiler and the har-
+ness meet at a small set of serving paths rather than one abstract          Metrics. We report answer accuracy; total tokens per query,
+interface: an existence probe over compile_kwd, a chunk-anchored         counting search calls, tool output, evidence, raw reads, and genera-
+claim lookup, and a per-tool serving policy with three modes—            tion; sufficiency rate 𝑝ℎ ; and end-to-end latency. Token counts are
+off, compiled-only, and compiled-first with raw text on demand.          tokenizer-dependent, so we report relative changes except where
+The evidence gate is inserted where context can enter or leave the       noted.
+model—at prefetch admission, where the block is scored by unit
+count, source diversity, and entity coverage and either admitted         8.2    Structural Compilation: No Accuracy Gain
+with citations or discarded; at tool-result admission, where results     On FRAMES, no compiled variant produced an accuracy improve-
+are deduplicated, validated, and projected to units; and at deliv-       ment large enough to be distinguished from run-to-run variation
+ery, where every claim must resolve to a delivered unit and a live       in a single run. The two navigation-tree baselines are the same
+source version. The harness never asks the supply side whether           carrier with the claim–evidence leaves removed, and the claim-leaf
+evidence is sufficient; that remains the gate’s decision, which keeps    variant loads them: the summary tree was neutral, the PageIndex
+the compiler replaceable and the gate testable without a compiler.       outline neutral at small scale and harmful at FRAMES scale. The
+   Shadow comparison. A gate threshold cannot be tuned on the            wiki was neutral and expensive to build, and it discarded the verba-
+queries it rejects, because their counterfactual answer is unobserved.   tim provenance needed for audit and exact-wording questions. The
+We therefore run the gate in shadow on a hash-bucketed share of          graph was neutral, because FRAMES already supplies entity-linked
+production traffic: it computes and logs the decision but does not       evidence and most questions do not require a join.
+enforce it, and the query proceeds through the uncompiled path.             The table is an audit, not a leaderboard. Its purpose is to make the
+A threshold is promoted to enforcement only when the accepted            negative result cumulative: two navigation-tree carriers without
+branch is non-inferior in accuracy and clears the token or latency       claim leaves, a wiki, and a graph, under the same harness, with no
+target; otherwise the gate stays a logger.                               detectable accuracy gain. If structure were adding recall, at least
+                                                                         one variant should have moved the accuracy endpoint; none did.
+8 Evaluation                                                                Four mechanisms explain the pattern. The harness is already
+                                                                         adaptive: grep followed by reading is an index built on demand, and
+8.1 Setup                                                                a static partition wins only if it is better than the agent’s next query.
+   Benchmark. FRAMES [15] contains multi-hop questions whose             Structure is not evidence: summaries and PageIndex outlines re-
+answers require facts from multiple Wikipedia articles, with entity-     describe; they add no facts. Extraction errors compound: a PageIndex
+linked evidence. It is a hard setting for sufficiency: many questions    outline that is 95% correct per routing decision is unreliable across
+cannot be answered from one chunk, so the gate should often fall         thousands—with branching factor eight, a 95%-correct level yields
+back. We use FRAMES with the official answer protocol and an             about 75% end-to-end routing success at 105 documents, and a
+LLM judge.                                                               confident wrong branch is worse than open search. Structure adds
+                                                                         a selection burden: the agent must decide when to navigate, which
+    Systems. Every condition runs on FRAMES with the same har-
+                                                                         consumes turns and context.
+ness, extractor, and gate; what varies across rows is the artifact
+or the serving mode. The uncompiled baseline is the harness with
+                                                                         8.3    Token Economics
+BM25 and grep, and it already reaches 91% on FRAMES; the an-
+swering model is held fixed across conditions. The retrieval stack       Table 4 and Figure 2 report the positive result: when the gate judges
+is the same in every condition: BM25 and grep over chunks, plus          projected evidence sufficient, total query tokens fall by 91%, and
+a lexical claim-text leg over the compiled evidence. No condition        when it does not they rise by 1.9%, because the harness pays for a
+exposes a dense-retrieval leg: adding one lowered accuracy in our        projection that did not suffice and then reads the chunk anyway.
+runs, consistent with the reports of Section 2, because the semantic     Averaged over FRAMES, tokens fall by 38%, which by Eq. (4) implies
+work is done by the model’s reformulation inside the loop, and           a sufficiency rate near 43% against a break-even rate of about 2%.
+the measurements in Table 4 are therefore lexical throughout. For        The miss penalty is small because the projection is a lookup, not a
+the structural baselines we implemented two navigation trees—one         generation; the hit saving is large because the baseline reads whole
+RAPTOR-style with summary nodes, one PageIndex-style with                chunks while the projection reads sentences; and the average is
+outline nodes—an LLM wiki, and an entity–relation graph, each            dominated by 𝑝ℎ , which is a deployment property, since a corpus
+exposed to the same harness as a tool. The two navigation trees are      of mostly single-chunk questions has a higher 𝑝ℎ and saves more.
+exposed for the structural audit of Section 8 only; in the production
+serving configuration they are not used (Section 6).                     8.4    Serving Ablations
+                                                                         The ablations below select the serving configuration reported in
+  Sample sizes. The token and accuracy figures of Table 4 are
+                                                                         Listing 1. They are stated as directions rather than as estimates, be-
+measured on 𝑁 = 200 FRAMES questions, with the hit/miss split
+                                                                         cause their purpose is to choose a configuration, not to characterize
+defined per query by the gate. The serving ablations of Section 8
+                                                                         a population.
+                                                                                                                                                      Context as Infrastructure
+
+
+Table 3: Accuracy audit of the structural variants on the full FRAMES benchmark. The two navigation-tree rows share the
+same carrier; the only change is whether claim–evidence leaves are present. “Neutral” means no improvement large enough
+to be distinguished from run-to-run variation in a single run, and it does not rule out a small effect below the resolution of
+this design; “negative” means a loss of that kind. We report the direction and the failure mode the audit supports, not point
+estimates: each variant was run once. The claim-leaf row is the measured mechanism, not a structural baseline.
+
+   Variant                           Accuracy vs.               Failure mode observed                                                   What the comparison isolates
+                                     uncompiled
+   Navigation tree, RAPTOR           Neutral                    Agent used summaries to orient, then grepped anyway; summaries          Value of abstractive clusters without
+   summaries (claims removed)                                   added no facts and consumed a turn                                      claim leaves, same carrier
+   Navigation tree, PageIndex        Neutral at small scale;    Extracted hierarchy incomplete or misaligned; a wrong branch cost       Value of a static PageIndex outline
+   outline (claims removed)          negative at FRAMES scale   more than open search; confident routing concentrated queries on few    without claim leaves, same carrier
+                                                                documents
+   LLM wiki                          Neutral                    Fluent synthesis, but lossy provenance and exact wording; expensive     Value of prose compilation without
+                                                                to rebuild                                                              spans
+   Entity–relation graph             Neutral                    FRAMES supplies entity-linked evidence; few questions required a join   Value of cross-source relations on a
+                                                                                                                                        single-source benchmark
+   Claim-leaf tree (claims loaded)   Neutral accuracy; −38%     Evidence projection preserved spans and reduced reading; misses cost    Value of loading claim–evidence
+                                     tokens                     1.9%                                                                    into the same carrier
+
+
+Table 4: Main measurements on FRAMES with the Tree template and glm-4-flash extraction. Token changes are relative to the
+uncompiled BM25/grep harness; negative is a saving, and dashes indicate quantities not measured separately. The first three
+rows are conditional splits of the same benchmark—hit and miss are defined by the gate’s verdict—and the FRAMES average is
+over all evaluated questions. The last two rows are arm means, not conditional splits: each is the mean change of that arm
+against the uncompiled baseline over the queries in that arm (evidence present, evidence absent), so −52% is not comparable
+with the −91% hit figure or with the −38% average. The arm-mean query counts are smaller still and are not reported separately.
+
+ Condition                                            Δ tokens                      Avg. tokens                   Latency               Accuracy vs. baseline
+ Uncompiled (BM25/grep)                               0%                            324,479                       46.7 s                91.0% (baseline)
+ Evidence sufficient (hit)                            −91%                          –                             –                     no reliable change
+ Evidence insufficient (miss)                         +1.9%                         –                             –                     no reliable change
+ FRAMES average                                       −38%                          –                             –                     no reliable gain
+ Decision gate, with evidence (arm mean)              −52%                          155,305                       140 → 30 s            no reliable change
+ Decision gate, no evidence (arm mean)                −30%                          –                             –                     no reliable change
+ BrowseComp-Plus, harness only                        –                             ∼ 3.0 × 106 /q                –                     85.0%
+
+
+   Evidence-first versus document-then-tree, and substitution versus                       made each round more expensive, so the turn cost more tokens
+raw reading. Direct lexical search over evidence units outperformed                        and more time than the smaller page it replaced. Reordering the
+locating a document and then descending its tree: the document step                        page by query–claim lexical score did not improve hit rate. These
+was usually correct, but the tree did not reliably choose the right                        ablations motivated avoiding count-based page caps and relying
+chunk within it, and the extra hop consumed a turn, so retrieval                           on row-level decision filtering.
+over evidence text does the finding and the tree organizes.
+                                                                                              The latency cost of substitution. The token saving is not free. On
+   Recall ablations. Recall comes from anchor depth and from                               the seven questions answered by both arms of the ablation (one
+the union of the two lexical legs, not from searching harder.                              question failed in the uncompiled arm), the claim page roughly
+We ablated claim retrieval on FRAMES and report the direction of                           halved query tokens while end-to-end latency roughly tripled, and
+each change rather than hit counts. Increasing anchor depth from                           the mechanism is turns, not prompt size: a page that carries a
+10 to 20 chunks improved hits, with page size growing accordingly;                         smaller slice of evidence needs more retrieval rounds to converge.
+30 gave no further gain. The union of the chunk-anchored leg and                           The gate is not the cause—judge waits account for only a small
+the claim-text leg was necessary: either leg alone left hits on the                        share of the claim arm’s wall time—and the effect is a property of
+table. The configuration we kept is topN=20, 𝑘 = 100, the union of                         the representation, not of the configuration. Evidence substitution
+both legs, and no count-based truncation. There is no vector-depth                         therefore buys tokens with turns: the same property that makes a
+ablation to report, because the harness has no dense leg to widen.                         page small makes it incomplete.
+   Page composition ablations. Truncating a page by count hurts
+                                                                                           8.5       Decision-Gated Reading
+recall, and a larger page does not reduce the number of
+rounds. Fixed page caps (16 and 32) reduced recall, because rele-                          With the claim-leaf tree present, the decision gate reduced mean
+vant claims often appeared late and were removed. Doubling the                             end-to-end latency from 140 s to 30 s, and the gate arm of Table 4
+cap also made the end-to-end turn worse rather than better: the                            shows −52% tokens against the uncompiled baseline. As the cap-
+larger page did not reduce the number of retrieval rounds, it only                         tion of Table 4 explains, that figure is an arm mean rather than
+Context as Infrastructure
+
+
+the hit/miss split of the first three rows, and the gate’s marginal       three million tokens per question, and 91% on FRAMES without any
+contribution over substitution alone is modest because evidence           compiled index. The two figures are not comparable: BrowseComp-
+is already compact. Without evidence, the same gate reduced to-           Plus is a single-question benchmark answered at roughly three
+kens by about 30% by declining deep reads that did not change the         million tokens, FRAMES is multi-hop and answered at roughly
+answer. The mechanisms address different costs: evidence reduces          325k, and each is a saturation check for the harness in its own
+how much is read; the gate reduces how often a deep read happens.         setting. BrowseComp-Plus is also small enough that its size, rather
+                                                                          than retrieval cost, limits what a compile-once experiment can
+8.6     Gate Acceptance Is Not Answer Correctness                         show, so we do not use it to validate the token savings. The high
+We use 𝑝ℎ as an operational sufficiency rate, but the quantity the        accuracy nevertheless reinforces the negative result: accuracy is
+gate actually produces is an acceptance rate: the fraction of queries     available without compilation, so a compilation layer has little
+for which it admits the prefetched block. Acceptance is observable        accuracy headroom.
+without a label; sufficiency is a judgment about whether the evi-
+dence could support the answer. A gate that accepts 43% of queries        8.8    Threats to Validity
+may be right most of the time or may be admitting a fluent but            Our measurements are descriptive aggregates from one benchmark
+irrelevant block; the acceptance rate alone cannot tell the difference,   and one compiler model. We report no confidence intervals and no
+and neither can the token saving.                                         repeated seeds, so the 91%/1.9% endpoints are measured operating
+   Let 𝐴 be acceptance, 𝐻 true sufficiency, and 𝐶 a correct final         points, not population estimates. The ablations of Section 8 select a
+answer. Define the false-accept rate 𝜙 = Pr(¬𝐻 | 𝐴), the false-           configuration rather than estimate a population quantity, which is
+reject rate 𝜌 = Pr(𝐻 | ¬𝐴), and the conditional accuracies 𝑎𝑇 =           why they are stated as directions and why the one trade-off magni-
+Pr(𝐶 | 𝐴, 𝐻 ) and 𝑎 𝐹 = Pr(𝐶 | 𝐴, ¬𝐻 ). The accuracy on the accepted      tude they establish—substitution’s token saving against its latency
+branch is                                                                 cost—is given in round terms. FRAMES is English and Wikipedia-
+                       𝑎𝐴 = (1 − 𝜙) 𝑎𝑇 + 𝜙 𝑎 𝐹 ,                   (10)   based; enterprise corpora with tables, scans, and jargon may have
+so the false-accept rate is identified by                                 lower extraction quality, raising the miss rate and reducing savings.
+                                 𝑎𝑇 − 𝑎𝐴                                  The PageIndex degradation is an observation at FRAMES scale, not
+                             𝜙=           .                        (11)   a general law, and the 75% routing figure is an analytic model rather
+                                 𝑎𝑇 − 𝑎 𝐹
+This is the first-order estimator we use before a labeled audit. It is    than a measured scale sweep. The gate section reports 𝑝ℎ but not
+not identifiable from 𝑝ℎ and token savings: those are one equation        a measured 𝜙: Eq. (11) is an estimator, and the stratified audit of
+in two unknowns, and the denominator is the leverage. If a false          Section 8.6—100 to 400 labeled accepted queries—is specified but
+accept answers 35 percentage points worse than a true accept, a           not run at benchmark scale. Deployment metrics are defined for
+1 pp gap between true-accept and accepted-branch accuracy implies         instrumented production measurement, not a controlled effect, and
+                                                                          we report a direction only where the pre-registered target was met.
+𝜙 ≤ 2.9%, and a 3 pp gap implies 8.6%. A gate can therefore look
+precise on accuracy and still route a substantial share of queries
+through the wrong evidence.
+                                                                          9     Discussion
+   The operational consequence is that 𝑝ℎ and 𝜙 must be reported              What the sample sizes can and cannot support. With few questions
+together. We label a stratified sample of accepted queries for 𝐻 ,        per ablation, we cannot estimate an effect to within a few percentage
+estimate 𝜙 from Eq. (11), and treat the delivery gate as a separate       points, and we report no confidence intervals for those compar-
+check: acceptance says the block was admitted, delivery says every        isons. What such samples can support is the direction and rough
+claim in the answer resolves to a live span. Neither is a guarantee       magnitude of effects large enough to survive small-sample noise: a
+of truth. The first controls what enters the context; the second          token reduction near half, or a latency increase near threefold, is
+controls what leaves it.                                                  not plausibly an artifact of sampling, whereas a five-percentage-
+                                                                          point difference could be. The headline figures of Table 4 rest on
+   The minimum audit. The estimator is only as good as the labeled        a much larger sample and are reported as operating points; the
+sample behind it, so we specify the smallest audit that would close       ablation results are reported as directions for exactly this reason.
+the loop, before running it. The labeled sample identifies 𝜙 directly,    The same asymmetry reappears in the break-even rate, which is
+as the share of labeled accepted queries marked insufficient, with a      dominated by the uncertainty of the miss penalty rather than of the
+binomial interval on that share: at 100 labels and a true rate near       hit saving (Section 4.4), so the endpoint that most needs precision
+10% the interval spans roughly 4–16%, which separates a gate that         is the frequency of failed projections.
+admits one wrong block in three from one that admits one in thirty
+but not 10% from 20%; at 400 labels the same interval spans about            When compilation pays. The economics reduce to five variables:
+7–13%. Until that audit is run, Eq. (11) remains uncalibrated, and        the sufficiency rate, the miss penalty, the compilation cost, the
+we report no value of 𝜙.                                                  query horizon, and the latency budget. Eq. (7) makes the trade
+                                                                          explicit: a corpus whose compilation costs ten query-equivalents
+8.7     Scale Check                                                       pays back after about 26 queries at 𝑝ℎ ≈ 0.43, and Eq. (9) guards
+                                                                          the opposite error, since a corpus with a short query horizon or an
+BrowseComp-Plus is a scale check for the baseline, not a compila-
+                                                                          expensive compiler must clear a much higher sufficiency rate than
+tion experiment. The harness-only configuration reaches 85% on
+                                                                          the asymptotic 2%.
+BrowseComp-Plus with BM25, grep, and MiniMax M3, at roughly
+                                                                                                                                       Context as Infrastructure
+
+
+   The fifth variable is a constraint rather than a cost, and it can         The broader claim is architectural: knowledge compilation is
+reverse the decision. Evidence substitution buys tokens with turns:       not one technique but a configurable ingestion pipeline that adds
+on the paired subset of Section 8, query tokens roughly halved while      context upstream—claims for cost, trees for organization, graphs for
+end-to-end latency roughly tripled, because a page that carries a         relations, ontologies for governance, wikis for synthesis, timelines
+smaller slice of evidence needs more retrieval rounds to converge.        and mind maps for orientation, memory for continuity—while the
+When latency is a hard constraint, those token savings may not            harness decides what enters the window and the engine is the exact
+be worth buying, and the deployment should spend its budget               executor. Context becomes infrastructure when it is compiled once,
+on rounds instead: evidence-first retrieval removes the extra hop         typed, versioned, and governed, and when each artifact is judged
+that document-then-tree routing costs, and decision-gated reading         on the ledger it was built for.
+removes deep reads rather than adding them.
+                                                                             An agent-native database. The architectural implication is that
+   Design rules. (1) Compile evidence, not prose, and keep a verba-       the system is no longer only a RAG or retrieval engine. Once context
+tim pointer for every claim: a summary cannot be audited and adds         is compiled upstream, an agent no longer queries a ranked list
+no facts, whereas a claim with a span makes fallback, citation, and       of chunks; it is supplied with high-quality, provenance-bearing
+audit possible. (2) Prefetch evidence flat and corpus-wide, never         context that is compiled once and reused across queries, artifacts,
+through a small tree, and gate sufficiency against a lossless fallback.   and sessions. That supply function is what we mean by an agent-
+(3) Measure conditional costs, not averages, and measure latency          native database: the compiled artifacts are the data, the harness
+with them: a 38% average hides a 91% hit and a 1.9% miss. (4) Com-        decides what enters the window, and the tools are the only path
+pile only what the deployment will consume; the finite-horizon            from stored context to model. It is not a relational database and not
+boundary of Eq. (9) decides whether the consumption is enough.            a new retrieval paradigm; it is a different answer to the question
+(6) Do not add a dense leg by default: in our runs it lowered accu-       of what a retrieval system owes the agent—not a ranked list of
+racy, because inside a harness the agent reformulates, so a second        passages to read, but the smallest sufficient set of verified facts,
+ranking is something the loop must reconcile rather than a gain.          supplied in advance and governed like data.
+   What an agent-native database is. The phrase we want the reader
+                                                                          References
+to keep is agent-native database, but the substance behind it is data      [1] S. Agrawal, X. Li, and Y. Chen. 2026. Vector RAG vs LLM-Compiled Wiki: A
+supply. What an agent needs in order to answer well is high-quality            Preregistered Comparison on a Small Multi-Domain Research. arXiv preprint
+context, and knowledge compilation is how that context is produced:            arXiv:2605.18490 (2026).
+                                                                           [2] Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil, and Hannaneh Hajishirzi. 2024.
+claims with verbatim evidence, entity relations, timelines, ontology           Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection.
+labels—typed, versioned, and governed. A system whose job is to                In Proceedings of ICLR.
+produce and hand over that context, rather than to rank and return         [3] Adnan Darwiche and Pierre Marquis. 2002. A Knowledge Compilation Map.
+                                                                               Journal of Artificial Intelligence Research 17 (2002), 229–264. doi:10.1613/jair.989
+chunks, is an agent-native database. It is not a relational database:      [4] D. Edge, H. Trivedi, and J. Larson. 2024. From Local to Global: A Graph RAG
+there is no query language and no schema enforcement, and the                  Approach to Query-Focused Summarization. arXiv preprint arXiv:2404.16130
+                                                                               (2024).
+harness rather than the store decides what a given question reads.         [5] Sathya Subramanian et al. 2025. Is Grep All You Need? How Agent Harnesses
+We report one compiler and one answering model, so the qualitative             Reshape Agentic Search. arXiv preprint arXiv:2605.15184 (2025).
+conclusion—evidence helps cost, structure does not help recall—            [6] Tianyu Gao, Howard Yen, Jiatong Yu, and Danqi Chen. 2023. Enabling Large
+                                                                               Language Models to Generate Text with Citations. In Proceedings of EMNLP.
+is what we expect to generalize, not the exact percentages. The            [7] David Hawking. 2004. Challenges in Enterprise Search. In Proceedings of the
+harness invariants are implemented in one system and validated                 Australasian Database Conference.
+by deployment, not by a controlled user study.                             [8] Aidan Hogan, Eva Blomqvist, Michael Cochez, Claudio d’Amato, Gerard de Melo,
+                                                                               Claudio Gutierrez, Sabrina Kirrane, José Emilio Labra Gayo, Roberto Navigli,
+                                                                               Axel-Cyrille Ngonga Ngomo, Axel Polleres, Sabbir M. Rashid, Anisa Rula, Lukas
+10    Conclusion                                                               Schmelzeisen, Juan Sequeda, Steffen Staab, and Antoine Zimmermann. 2021.
+                                                                               Knowledge Graphs. Comput. Surveys 54, 4 (2021), 1–37. doi:10.1145/3447772
+The retrieval layer is being absorbed into the search harness, and         [9] Tz-Huan Hsu, Jheng-Hong Yang, and Jimmy Lin. 2026. Rethinking Agentic Search
+with it the old objective of beating lexical search on recall. Un-             with Pi-Serini: Is Lexical Retrieval Sufficient? arXiv preprint arXiv:2605.10848
+                                                                               (2026).
+der a competent harness, structural compilation does not do that:
+                                                                          [10] Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bo-
+summary trees, PageIndex outlines, wikis, and graphs produced                  janowski, Armand Joulin, and Edouard Grave. 2022. Unsupervised Dense Infor-
+no detectable accuracy gain on FRAMES, and a PageIndex outline                 mation Retrieval with Contrastive Learning. In Transactions on Machine Learning
+                                                                               Research.
+became a liability at scale. Claim–evidence pairs, installed as the       [11] Soyeong Jeong, Jinheon Baek, Sukmin Cho, Sung Ju Hwang, and Jong C. Park.
+leaves of a carrier tree, cut total query tokens by 91% when the               2024. Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language
+evidence suffices and add 1.9% when it does not, for a 38% aver-               Models through Question Complexity. In Proceedings of NAACL.
+                                                                          [12] Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing Yang, and Lili Qiu. 2023.
+age, without a measurable accuracy loss and with a compiler that               LLMLingua: Compressing Prompts for Accelerated Inference of Large Language
+runs on an inexpensive small model—but the saving is bought with               Models. In Proceedings of EMNLP.
+                                                                          [13] Andrej Karpathy. 2026.            LLM Wiki.        https://x.com/karpathy/status/
+retrieval rounds, and the price is latency: on the paired subset of            1780884652155764942.
+Section 8, query tokens roughly halved while end-to-end latency           [14] Vladimir Karpukhin, Barlas Oğuz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey
+roughly tripled. The asymmetry makes the token economics work at               Edunov, Danqi Chen, and Wen-tau Yih. 2020. Dense Passage Retrieval for Open-
+                                                                               Domain Question Answering. In Proceedings of EMNLP.
+a sufficiency rate of about 2%, and a decision gate cuts latency from     [15] Satyapriya Krishna, Kalpesh Krishna, Anhad Mohananey, Steven Schwarcz,
+140 s to 30 s; where response time binds, the gate and evidence-first          Adam Stambler, Shyam Upadhyay, and Manaal Faruqui. 2024. FRAMES: Factual-
+retrieval are the levers and tokens are not the objective.                     ity, Retrieval, And Reasoning MEasurement Set. In Advances in Neural Informa-
+                                                                               tion Processing Systems, Datasets and Benchmarks Track.
+Context as Infrastructure
+
+
+[16] Udo Kruschwitz and Charlie Hull. 2017. Searching the Enterprise. Foundations       [24] Qwen Team. 2026. Decision Model Preview. https://help.aliyun.com/en/model-
+     and Trends in Information Retrieval 11, 1 (2017), 1–142.                                studio/decision-model-preview. Accessed 2026.
+[17] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir             [25] P. Sarthi, S. Abdullah, A. Tuli, S. Khanna, and A. Goldie. 2024. RAPTOR: Re-
+     Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim                  cursive Abstractive Processing for Tree-Organized Retrieval. arXiv preprint
+     Rocktäschel, Sebastian Riedel, and Douwe Kiela. 2020. Retrieval-Augmented               arXiv:2401.18059 (2024).
+     Generation for Knowledge-Intensive NLP Tasks. In Advances in Neural Informa-       [26] StartLux. 2026. Decision Model. https://decision.startlux.com/. Accessed 2026.
+     tion Processing Systems (NeurIPS).                                                 [27] Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+[18] Zhuofeng Li, Haoxiang Zhang, Cong Wei, Pan Lu, Ping Nie, Yi Lu, Yuyang Bai,             2023. Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-
+     Shangbin Feng, Hangxiao Zhu, Ming Zhong, Yuyu Zhang, Jianwen Xie, Yejin                 Intensive Multi-Step Questions. In Proceedings of ACL.
+     Choi, James Zou, Jiawei Han, Wenhu Chen, Jimmy Lin, Dongfu Jiang, and Yu           [28] Vectify AI. 2025. PageIndex: Document Index for Vectorless, Reasoning-based
+     Zhang. 2026. Beyond Semantic Similarity: Rethinking Retrieval for Agentic               RAG. https://pageindex.ai.
+     Search via Direct Corpus Interaction. arXiv preprint arXiv:2605.05242 (2026).      [29] S. Vijayaraghavan, P. Agarwal, and R. Chen. 2025. AgenticRAG: Agentic Retrieval
+[19] Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua,            for Enterprise Knowledge Bases. arXiv preprint arXiv:2605.05538 (2025).
+     Fabio Petroni, and Percy Liang. 2024. Lost in the Middle: How Language Models      [30] Xiaozhi Wang, Tianyu Gao, Zhaocheng Zhu, Zhengyan Zhang, Zhiyuan Liu,
+     Use Long Contexts. Transactions of the Association for Computational Linguistics        Juanzi Li, and Jian Tang. 2021. KEPLER: A Unified Model for Knowledge Embed-
+     12 (2024), 157–173.                                                                     ding and Pre-trained Language Representation. In Transactions of the Association
+[20] Sewon Min, Kalpesh Krishna, Xinxi Lyu, Mike Lewis, Wen-tau Yih, Pang Wei Koh,           for Computational Linguistics.
+     Mohit Iyyer, Luke Zettlemoyer, and Hannaneh Hajishirzi. 2023. FActScore: Fine-     [31] Zeyu Yang, Qi Ma, Jason Chen, and Anshumali Shrivastava. 2026. Superintel-
+     Grained Atomic Evaluation of Factual Precision in Long-Form Text Generation.            ligent Retrieval Agent: The Next Frontier of Agentic Retrieval. arXiv preprint
+     (2023).                                                                                 arXiv:2605.06647 (2026).
+[21] Natalya F. Noy and Deborah L. McGuinness. 2001. Ontology Development 101:          [32] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+     A Guide to Creating Your First Ontology. Technical Report KSL-01-05. Stanford           and Yuan Cao. 2023. ReAct: Synergizing Reasoning and Acting in Language
+     Knowledge Systems Laboratory.                                                           Models. In Proceedings of ICLR.
+[22] Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion       [33] Michihiro Yasunaga, Hongyu Ren, Antoine Bosselut, Percy Liang, and Jure
+     Stoica, and Joseph E. Gonzalez. 2023. MemGPT: Towards LLMs as Operating                 Leskovec. 2021. QA-GNN: Reasoning with Language Models and Knowledge
+     Systems. arXiv preprint arXiv:2310.08560 (2023).                                        Graphs for Question Answering. In Proceedings of NAACL.
+[23] Pinecone. 2025. Introducing Nexus Knowledge Engine. https://www.pinecone.
+     io/blog/introducing-nexus-knowledge-engine/.
+

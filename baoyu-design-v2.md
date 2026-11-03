@@ -96,3 +96,9 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 ## 追加（2026-11-01 晚 SGT）：v2.6 解决多人同时编辑覆盖
 - 11-01 早些时候宝玉承认局域网共享多人改同一页是"后存直接覆盖"。同日 17:00 SGT 前后回复 [@LaoK01249](https://x.com/LaoK01249/status/2116802808565629027)：**v2.6 刚发布**，应已解决覆盖问题，支持**版本回滚、查看谁修改、自动 merge**。[来源](https://x.com/dotey/status/2116817667784843388)
 - 回 [@JackHuang47](https://x.com/JackHuang47/status/2116808688149401649)（建议与 playground 技能配合做页面标注）：**当前版本已支持实时修改和多人协作**。[来源](https://x.com/dotey/status/2116817466030747721)
+
+## 追加（2026-11-03 上午～下午 SGT）：Motion 功能
+
+- **发布 Motion**（约 10:23 SGT / 02:23 UTC）：在 Claude Motion 基础上完善**多人协作**与**编辑器**；渲染过程可见（不必等整段视频渲完才预览，Opus 5.5 浏览器截屏渲视频很慢时尤其有感）；Motion 文字可随时编辑；支持 Design System / 风格样式；可跑在任意 Agent，含 DeepSeek Harness 插件。[来源](https://x.com/dotey/status/2117442507306901741) · 仓库 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design)
+- **预期管理**：效果「并没有特别好」，仍需擅长 Motion 的模型（如 Opus 5.5）+ 特定提示词/skill；方向对的是「只要标记和评论就能改」的简单视频编辑器。后续会与 Claude Motion 保持同步并加功能。
+- 引用早前局域网共享帖：[status/2116623097839149231](https://x.com/dotey/status/2116623097839149231)
