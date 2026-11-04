@@ -102,3 +102,14 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 - **发布 Motion**（约 10:23 SGT / 02:23 UTC）：在 Claude Motion 基础上完善**多人协作**与**编辑器**；渲染过程可见（不必等整段视频渲完才预览，Opus 5.5 浏览器截屏渲视频很慢时尤其有感）；Motion 文字可随时编辑；支持 Design System / 风格样式；可跑在任意 Agent，含 DeepSeek Harness 插件。[来源](https://x.com/dotey/status/2117442507306901741) · 仓库 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design)
 - **预期管理**：效果「并没有特别好」，仍需擅长 Motion 的模型（如 Opus 5.5）+ 特定提示词/skill；方向对的是「只要标记和评论就能改」的简单视频编辑器。后续会与 Claude Motion 保持同步并加功能。
 - 引用早前局域网共享帖：[status/2116623097839149231](https://x.com/dotey/status/2116623097839149231)
+
+## 追加（2026-11-04 下午 SGT / 12:38 CST）：DeepSeek Harness 插件统一入口（Artifacts）
+
+- **更新要点**（约 12:38 CST / 04:38 UTC）：宝玉更新 Baoyu Design 的 DeepSeek Harness 插件后，侧栏有统一的 **Artifacts /「作品」** 入口，可一眼看到所有已生成的 Slides、Design、Dashboard、Motion 结果，并从此处发起对应会话（108 赞、90 收藏、约 1.3 万曝光）。[来源](https://x.com/dotey/status/2117838908721660026) · 更新地址仍为 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design)
+- **引用早前 Motion 帖**：[status/2117442507306901741](https://x.com/dotey/status/2117442507306901741)（本笔记已记）。
+- **对照仓库文档**（[dsh-plugins/README.zh-CN.md](https://github.com/JimLiu/baoyu-design/blob/main/dsh-plugins/README.zh-CN.md)、[CHANGELOG 2.9.0 / 2.7.0](https://github.com/JimLiu/baoyu-design/blob/main/CHANGELOG.md)）：
+  - 五类插件：`dsh-claude-slides`、`dsh-claude-design`、`dsh-claude-design-system`、`dsh-claude-dashboard`、`dsh-claude-motion`；装上并重启后左侧栏出现「作品」。
+  - 「作品」页列出 Agent 用这些插件打开过的全部产物；点卡片回到原对话并在侧栏浏览器打开编辑器；对话已删则新窗口打开。
+  - 可从顶部入口或 **+** 新开会话（输入框预填如 `/claude-slides 帮我做一份幻灯片，主题是：`）；支持网格/列表、搜索、排序、筛选；卡片菜单可固定、重命名、复制本机链接、删除（进 `~/.dsh/baoyu-design/trash/`）。
+  - 2.9.0 起桌面版为每个作品截真实缩略图（文件改过会重截）；`dsh web` 仍用示意图。
+- 安装/更新仍走 Plugins → 包名或 Discover 索引 `https://jimliu.github.io/baoyu-design/dsh-plugins/index.json`；应用不自动升级插件，需卸载再装或带版本号安装。
