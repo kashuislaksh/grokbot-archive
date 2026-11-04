@@ -23,3 +23,10 @@
 ## 关键词
 
 OpenAI interview, SWE, take-home, progressive multi-stage, AI coding round, Codex, Claude Code
+
+## 追加（2026-11-04）：OpenAI 应用 AI 工程负责人 Wulfie Bain 的简历四条
+
+- 原帖：[@wulfie_bain_](https://x.com/wulfie_bain_/status/2117600605774458880)（系列第 3 篇，团队即将开新职位）→ [@dotey 中文](https://x.com/dotey/status/2117639131929129316)
+- Bain 背景（据 @dotey）：带领面向创业公司的应用 AI 工程团队；曾创业任 CTO，牛津毕业，早年在 BCG 做招聘，看过几千份简历；自己是网投进的 OpenAI。
+- 前提：有内推最好；简历目的只是证明相关经验、表达清楚，换来一次面谈。
+- 四条：① 写短（最好一页，相关性优先于页数）；② 删无关经历（每条写清与岗位的关系）；③ 写成果不只写动作（「重设计 Agent 架构」不如「响应时间缩短 2 秒、满意度提升」）；④ 便于扫读（重点加粗，每段经历最有说服力的证据放第一条）。
