@@ -38,3 +38,10 @@ Claude.ai 网页重做：性能约 **3×**，短时间合并约 **3000** PR，�
 
 ## 关键词
 Addy Osmani, software factory, verification, Claude Code, 30000 merges, lights-on, dark factory, AGENTS.md, Sonar
+
+## 续：宝玉把「PR 必带截图」套到 Agent（2026-11-06）
+
+- 原帖：[@dotey](https://x.com/dotey/status/2118569598379229219)（北京时间 13:02，引用上文 Addy 长帖）
+- 做法：以前要求员工提交 PR 必须带功能修改截屏——至少截图前得测一遍；现在每次 Agent 任务完成，先让它自测验证，再生成效果截图给人看。很多时候 Agent **在截图过程中自己发现问题并顺手修**。
+- 跟帖补充（[@dotey 回 @LiuGods](https://x.com/dotey/status/2118570828711276765)）：Codex 验证做得不错，但其截图常是**给自己看的中间结果**，有时仍需要人过一眼。
+- 为何值得记：把 Addy「人看证据」落到个人可执行的门禁——截图既是交付物，也是逼 Agent 真跑一遍的强制点；和 checklist 里「验收要端到端证据」同向。
