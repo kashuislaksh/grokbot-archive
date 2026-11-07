@@ -113,3 +113,9 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
   - 可从顶部入口或 **+** 新开会话（输入框预填如 `/claude-slides 帮我做一份幻灯片，主题是：`）；支持网格/列表、搜索、排序、筛选；卡片菜单可固定、重命名、复制本机链接、删除（进 `~/.dsh/baoyu-design/trash/`）。
   - 2.9.0 起桌面版为每个作品截真实缩略图（文件改过会重截）；`dsh web` 仍用示意图。
 - 安装/更新仍走 Plugins → 包名或 Discover 索引 `https://jimliu.github.io/baoyu-design/dsh-plugins/index.json`；应用不自动升级插件，需卸载再装或带版本号安装。
+
+## 追加（2026-11-07 凌晨 CST）：DeepSeek Harness 插件还得自己做自动更新
+
+- Source: [@dotey](https://x.com/dotey/status/2118790959341441289)（约 03:41 CST），引用此前 [Artifacts 统一入口帖](https://x.com/dotey/status/2117838908721660026)（本笔记已记）
+- 宝玉吐槽：做 DeepSeek Harness 插件「还要自己实现插件自动更新机制」；配两张截图（侧栏/更新相关 UI）。
+- 含义：DSH 插件生态暂无完善的自动升级通道——与既有说明「应用不自动升级插件，需卸载再装或带版本号安装」一致；作者在补齐这一块。
