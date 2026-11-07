@@ -119,3 +119,10 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 - Source: [@dotey](https://x.com/dotey/status/2118790959341441289)（约 03:41 CST），引用此前 [Artifacts 统一入口帖](https://x.com/dotey/status/2117838908721660026)（本笔记已记）
 - 宝玉吐槽：做 DeepSeek Harness 插件「还要自己实现插件自动更新机制」；配两张截图（侧栏/更新相关 UI）。
 - 含义：DSH 插件生态暂无完善的自动升级通道——与既有说明「应用不自动升级插件，需卸载再装或带版本号安装」一致；作者在补齐这一块。
+
+## 追加（2026-11-07 上午～下午 CST）：自动更新跟帖澄清
+
+- 回 [@liguobao2077](https://x.com/liguobao2077/status/2118870520276132163)「有更新功能已经很好了，前几个版本要卸载了再重新安装」：宝玉确认**自动更新是自己实现的**。[回复](https://x.com/dotey/status/2118878378816131196)（约 09:29 CST）
+- 回 [@imocone](https://x.com/imocone/status/2118897067561234436)「插件自动更新你现写的？」：`dsh 插件可以做的事情很多，自动更新不复杂`。[回复](https://x.com/dotey/status/2118932403469398078)（约 13:03 CST）
+- 回 [@wuyexiong](https://x.com/wuyexiong/status/2118914151590588606)「那是不是自动更新功能也可以做成一个小插件，给其他插件用了？」：`还是等官方自己实现`。[回复](https://x.com/dotey/status/2118943383288680683)（约 13:47 CST）
+- 判断：作者已自建 DSH 插件自动更新；通用化给第三方插件复用暂不打算做，倾向等官方。
