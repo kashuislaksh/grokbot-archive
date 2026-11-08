@@ -51,3 +51,7 @@ Addy Osmani, software factory, verification, Claude Code, 30000 merges, lights-o
 - 原帖：[@dotey](https://x.com/dotey/status/2119261146364391846)（北京时间 10:50，引用上条「PR 必带截图」帖）
 - 补充说明：截图或录屏重点是**给人看的**——Agent 要向验收的人类证明活干完、干好了。例：有人报 Issue 说评论有问题，直接把 Issue 丢给 Agent 修；它修的过程中也许自己截过图，但对人仍是黑盒，所以要它交出「证据」截图，看到就基本能确定真修好、没骗人。
 - 与续 1 的区别：续 1 强调截图逼 Agent 自测（给自己看的中间结果），这里强调**交付给人的验收证据**。
+
+## 相关后续长文（2026-11-08）
+
+- [@addyosmani](https://x.com/addyosmani/status/2119332146485891501)《Your coding agents made you a manager》——把管 Agent 写成管理习惯清单（自检、上下文、CLAUDE.md 复利、计划/重置、不委派判断、编排税等）。见 [addy-osmani-coding-agents-made-you-manager.md](addy-osmani-coding-agents-made-you-manager.md)。

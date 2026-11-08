@@ -68,3 +68,9 @@ Anthropic 研究点名：**监督 Claude 需要的正是可能因过度用 AI �
 - [khazix-agent-automation-system-1yr.md](khazix-agent-automation-system-1yr.md)
 - [dotey-multi-loop-agent-manager.md](dotey-multi-loop-agent-manager.md)
 - [agent-usage-practice-checklist.md](agent-usage-practice-checklist.md)
+
+## 传播补记（2026-11-09 用户手动再归档）
+
+- 用户再次提交原文链接 [2117512471930167377](https://x.com/addyosmani/status/2117512471930167377)；**不另建笔记**，挂本篇。
+- 热度更新（2026-11-09 04:16 北京时间读取）：约 **532 万**浏览、20367 赞、49662 收藏、3160 转发、589 回复、972 引用（相对 2026-11-04 读取的约 82.5 万浏览 / 6286 赞明显继续扩散）。
+- 同作者后续长文《Your coding agents made you a manager》见 [addy-osmani-coding-agents-made-you-manager.md](addy-osmani-coding-agents-made-you-manager.md)。
