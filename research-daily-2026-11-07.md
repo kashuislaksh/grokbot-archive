@@ -8,6 +8,7 @@
 ## 重要条目
 
 ### Anthropic：Agent Memory 组件与「做梦」整理
+- 完整笔记（含宝玉中文长帖全文 + 原文补充）：`anthropic-agent-memory-dreaming.md`
 - Source: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)（2026-11-06）；[X](https://x.com/AnthropicAI/status/2118814753154064501)
 - 把 agent 记忆拆成：会话内写 notes、离线 dreaming（对照 transcript 纠错、建 wiki 表征、把笔记上浮到每会话注入层）。引用 Letta/Berkeley sleep-time compute。
 - 评测摘录：Stainless 语料 ~35 万文件 / ~420M token，dreaming 从 2→128 session，25 题 criteria 从 13%→48%；wiki+search 约 61% vs 仅 search 53%，约省 2 万 token/题。并购文档问答题上 wiki 87% vs 仅 search 73%。Pokémon：错误地标笔记经 dreaming 纠正后可继续进洞；未纠正则反复掉崖。
