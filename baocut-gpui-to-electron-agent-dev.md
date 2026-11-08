@@ -38,3 +38,7 @@
 ## 本地归档备注
 
 - 关键词：baocut, GPUI, Electron, 热更新, Agent 验证 UI, wasm, Rust worker, AI Coding 桌面选型
+
+## 跟进（2026-11-07）
+
+- 宝玉再次引用本帖提醒「如果你打算用 GPUI 之前可以看看这篇」([status/2119108669392720336](https://x.com/dotey/status/2119108669392720336))；回 @chunxiangai「GPUI 除了 webview 没有任何缺点，比原生更原生」的说法：「其实坑挺多的，不是适合所有场景」([status/2119108285316153572](https://x.com/dotey/status/2119108285316153572)，对方原帖 [status/2119056820467896372](https://x.com/chunxiangai/status/2119056820467896372))。
