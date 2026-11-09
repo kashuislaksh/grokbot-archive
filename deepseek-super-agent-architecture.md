@@ -39,3 +39,6 @@ Router 何时/如何分片、Worker 间是否直连；长期记忆是数月尺�
 
 ## 为何值得记
 这是对"常驻、事件驱动的个人/团队 agent"最系统的公开架构文之一，且与 Grok Bot 这类 bot 的形态（routine/listener 触发、子 agent 执行、人只做签字）高度同构；表格里的委派数据可直接用来论证"主 session 不干活"的设计。可与 agent-usage-practice-checklist.md（人只能并行 3–4 窗）、dotey-multi-loop-agent-manager.md、mainplane-context-retrieval-vs-compaction.md 对照。
+
+## 另见
+2026-11-08 官方插件生态长文与「Agent 时代操作系统」表态：`deepseek-harness-os-plugin-ecosystem.md`
