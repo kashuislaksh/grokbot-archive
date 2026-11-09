@@ -48,3 +48,12 @@ Axios 取得的草稿邮件引述与上述道歉段落一致（「I owe my famil
 ## 关键词
 
 黄仁勋, Jensen Huang, NVIDIA, 出轨, Alice Huang, Megaspeed, 国家安全部, 芯片出口, H200, 董事会调查
+
+## 续：宝玉补发 Fox News 视频，特朗普称黄仁勋「honorable」（2026-11-09 晚批）
+
+- Source: [@dotey 在原帖下引用](https://x.com/dotey/status/2119615990262870187)（2026-11-09 10:20 北京时间）→ [@FoxNews](https://x.com/FoxNews/status/2119575236806910228)（2026-11-09 07:38 北京时间）
+- 未观看视频本身；内容依据 Fox News 帖的完整说明文字
+
+Fox News 说，特朗普回应「英伟达 CEO 与一名疑似中国间谍有染」的报道时，没有急于下判断。他对记者说「I think he's an honorable guy」，并表示自己还没就此事与黄仁勋谈过，想先听他的解释；同时也称赞黄仁勋「为这个国家做了了不起的工作」（amazing job for our country）。
+
+这与 10 月 31 日他「会仔细查一查、一直觉得黄仁勋非常光明磊落」的表态方向一致，仍不是调查结论。可对照后续国会 11 月 18 日闭门简报和董事会调查。
