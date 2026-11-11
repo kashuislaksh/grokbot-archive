@@ -37,3 +37,11 @@
 ## 关键词
 
 Capwise, 灵录, 向阳乔木, vista8, GPUI, CLI, Agent, 双语字幕, macOS
+
+## 补记：Capwise 在做 3D 虚拟形象，参考了 BaoCut 的 Mesh Avatar
+
+- Source: [@vista8](https://x.com/vista8/status/2120068596034646061)（2026-11-10 16:18 北京时间）；宝玉回复「厉害的，你这还是3D的」[status/2120166048599244975](https://x.com/dotey/status/2120166048599244975)，并把皮影戏原理帖送到这条讨论里 [status/2120214336853721204](https://x.com/dotey/status/2120214336853721204)
+- 相关：`baocut-virtual-streamer-mesh-avatar.md`
+- Captured: 2026-11-11 08:30 SGT @dotey 早批
+
+向阳乔木说很多朋友不愿真人出镜录屏演示，所以正在给 Capwise 设计虚拟形象，参考了宝玉 BaoCut 里的 Mesh Avatar Studio。宝玉确认对方做的是 3D。这是录屏工具和虚拟主播方案开始互相借鉴的一条线索。

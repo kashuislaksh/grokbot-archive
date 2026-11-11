@@ -18,3 +18,29 @@
 ## 关键词
 
 Gemini 4 Carbon, Gemini 4 Argon, Fairwind, Artificial Analysis, ExploitGym, SEC-bench, CWE-bench
+
+## 2026-11-10 正式开放（宝玉消费端说明）
+
+- Source: [@dotey 长帖](https://x.com/dotey/status/2120191790774960630)（2026-11-11 00:28 北京时间）引用 [@sundarpichai](https://x.com/sundarpichai/status/2120185896469496180)
+- 官方博客：[Gemini 4 Carbon is now available](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/)（2026-11-10，Koray Kavukcuoglu）
+- 开发者文档（本批未打开正文，价格与引入期已在官方博客脚注核对）：[What's new in Gemini 4 Carbon](https://aistudio.google.com/docs/whats-new-gemini-4-carbon)
+- 演示：[鹈鹕骑车逛 Mountain View 园区](https://aistudio.google.com/apps/bundled/pelican-campus-quest?showAssistant=true&showPreview=true)，宝玉转述见 [status/2120205106608210251](https://x.com/dotey/status/2120205106608210251)
+- Captured: 2026-11-11 08:30 SGT @dotey 早批
+
+10 月 28 日那一版只给通过审查的网络安全防御团队。11 月 10 日正式开放给付费开发者、企业和 Google AI Ultra 订阅用户。官方仍把 Carbon 定位为目前最强、留给最难长任务的模型；四周前的 Gemini 4 Argon 仍是大多数写代码和知识工作的首选。
+
+谁能用：普通用户要订 Google AI Ultra，才能在 Gemini App、搜索的 AI 模式、Antigravity 和 AI Studio 里用 Carbon，目前分批推送。宝玉写 Ultra 有两档：每月 **$99.99**（用量是 Pro 的 5 倍）和 **$199.99**（20 倍）；每月 $19.99 的 Pro 用不了，Pro 能用的最强 Gemini 还是 Argon。这两档标价来自宝玉长帖，官方这篇发布博客只写了「向所有 Ultra 订阅用户推送」，未在正文列出美元价格。
+
+开发者走 Gemini API 付费层，模型名 `gemini-4-carbon`，免费层没有。价格与 Argon 相同：引入价到 **2026 年 11 月 30 日**，每百万 Token 输入 **$2**、输出 **$10**；12 月 1 日起 **$4 / $20**。这一点已与官方博客脚注核对，两周前发布时引入期截止日期尚未公布。官方也写明 Carbon 每轮思考用的 Token 比 Argon 多、响应更慢，同一任务账单会更贵。科研计划（1 万个名额、Antigravity 最高用量档免费 6 个月）的科学家也能用 Carbon；去掉网络安全限制的 「Carbon for cyber」仍要申请 Fairwind。
+
+宝玉转述的对照（除 AutomatonBench 与 Artificial Analysis 综合榜外，其余多为官方或实验室自报，请当自家数字看）：
+
+- Fable 5.2 发布后，Artificial Analysis 综合榜 v5.0.1（各取最高档）变成 Fable 5.2 **65**、Carbon **60**、Opus 5.5 **59**、GPT-6 Astra **57**。两周前 Carbon 还是该榜第一。
+- Zapier AutomationBench：Carbon High 档 **53.9%**，每任务约 **$2.12**；Fable 5.2 Max 档 **51.5%**，每任务约 **$4.64**。官方博客也写 Carbon 在该榜与 CursorBench 4.0、Perplexity WANDR 上排第一，且每任务成本不到下一名外部模型的一半。
+- 与 Google 合作的新评测 MKA（读带图表和工程图纸的文件干活）：宝玉写 Fable 5.2 **57%**，Carbon **54%** 排第二，官方说 Carbon 每任务花费不到第一名的六分之一。
+- 写代码口径不一致：Google 说 Carbon 在 CursorBench 4.0 排第一，但宝玉查 Cursor 官网榜单时尚未列出 Carbon，当时第一是 Fable 5.2 Max 档 **60.0%**。Anthropic 的 FrontierCode 2.0 里，Fable 5.2 Xhigh 档 49.1%，Astra 42.8%，Carbon 41.1%。
+- 诚实度：官方 375 个任务的 agentic honesty 测试上，Carbon 通过 **92%**（Argon 70%）；缺失实验数据时 98% 不会自己编，方法有缺陷时 68% 会指出来。
+
+Antigravity 同时预览了 `/swarm`：一句话把当前对话变成协调员，拆成互不冲突的几块，每两到四个干活的 agent 配一个验证员。官方建议让 Carbon 当协调员、架构师和审查员，常规改文件交给更快更便宜的模型。Pro 和 Ultra 都能用 `/swarm`，只是 Pro 选不到 Carbon；每个 agent 单独耗额度，烧得比普通对话快。
+
+宝玉还转了一个 Carbon 演示：一个 agent 在 Blender 和 Three.js 上建模，另一个审查渲染结果，最终做成可玩的 3D 游戏——一只鹈鹕骑车在 Google Mountain View 园区转悠，测试地址见上。官方博客确认这是 `/swarm` 演示之一。

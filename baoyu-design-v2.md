@@ -126,3 +126,9 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 - 回 [@imocone](https://x.com/imocone/status/2118897067561234436)「插件自动更新你现写的？」：`dsh 插件可以做的事情很多，自动更新不复杂`。[回复](https://x.com/dotey/status/2118932403469398078)（约 13:03 CST）
 - 回 [@wuyexiong](https://x.com/wuyexiong/status/2118914151590588606)「那是不是自动更新功能也可以做成一个小插件，给其他插件用了？」：`还是等官方自己实现`。[回复](https://x.com/dotey/status/2118943383288680683)（约 13:47 CST）
 - 判断：作者已自建 DSH 插件自动更新；通用化给第三方插件复用暂不打算做，倾向等官方。
+
+## 补记：有人问 DeepSeek Harness 怎么用设计插件时，再次指向本仓库
+
+- Source: [@dotey](https://x.com/dotey/status/2120197551609479467)（2026-11-11 00:51 北京时间）回复 [@0xlangeai](https://x.com/0xlangeai/status/2120023646974640332)，给出 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design)
+- 另：测试 Claude Whiteboards 若没有 Claude 账号，宝玉也提到可以试 DSH 插件，见 `claude-whiteboards-sheets-data.md`
+- Captured: 2026-11-11 08:30 SGT @dotey 早批

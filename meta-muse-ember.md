@@ -39,3 +39,10 @@ Alexandr Wang 说，Muse Ember 的智能水平接近 Muse Spark 1.3（max），�
 ## 关键词
 
 Muse Ember, Meta, Artificial Analysis, Haiku 5.5, GPT-6 Luna, Muse Wonder Full, agent 小模型
+
+## 补记：Muse 有了自己的邮箱（美加付费用户）
+
+- Source: [@dotey](https://x.com/dotey/status/2120244783826505908)（2026-11-11 03:58 北京时间）引用 Meta 首席 AI 官 [@alexandr_wang](https://x.com/alexandr_wang/status/2120200628312129858)
+- Captured: 2026-11-11 08:30 SGT @dotey 早批
+
+Alexandr Wang 宣布 Muse 有了自己的邮箱地址：可以把材料转发给它，或把它加进邮件线程。目前只对美国和加拿大的付费订阅用户开放。具体地址以产品内显示为准，本批未从官方博客另核。
