@@ -132,3 +132,8 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 - Source: [@dotey](https://x.com/dotey/status/2120197551609479467)（2026-11-11 00:51 北京时间）回复 [@0xlangeai](https://x.com/0xlangeai/status/2120023646974640332)，给出 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design)
 - 另：测试 Claude Whiteboards 若没有 Claude 账号，宝玉也提到可以试 DSH 插件，见 `claude-whiteboards-sheets-data.md`
 - Captured: 2026-11-11 08:30 SGT @dotey 早批
+
+## 补记：再次向人推荐本仓库（2026-11-11）
+
+- Source: [@dotey](https://x.com/dotey/status/2120377957936152682)（2026-11-11 12:47 北京时间）回复提到 dsh-claude-design 的讨论，给出 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design)，并说「你会回来说牛逼的，不过不是我牛逼」。
+- Captured: 2026-11-12 08:30 SGT @dotey 早批

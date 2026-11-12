@@ -3,7 +3,8 @@
 - Source: [@dotey](https://x.com/dotey/status/2120237447963415014)（2026-11-11 03:29 北京时间）引用 [@kieranklaassen](https://x.com/kieranklaassen/status/2119904489717272680) 用 Fable 5.2 三天做出团队剪辑器 Everycut；补充经验见 [status/2120254102097526953](https://x.com/dotey/status/2120254102097526953)，并回链旧帖 [status/2115282464935473225](https://x.com/dotey/status/2115282464935473225)（已归档 `agentic-video-editing-opus-55.md`）
 - 同一思路的后来一悟：[status/2120312745543315897](https://x.com/dotey/status/2120312745543315897)（2026-11-11 08:28 北京时间），把 Claude Artifacts 比作继 Google Docs 之后的下一次形态变化
 - 相关：`claude-whiteboards-sheets-data.md`、`vista8-capwise-screen-recorder.md`、`baocut-virtual-streamer-mesh-avatar.md`、`manus-ai-native-org-transformation.md`
-- Captured: 2026-11-11 08:30 SGT @dotey 早批
+- 同主题续篇：[status/2120345202804101583](https://x.com/dotey/status/2120345202804101583)（2026-11-11 10:37 北京时间）把设计重心写成「让人更好验收」，并举 Claude Artifacts 三处设计；另有 [status/2120396117833580556](https://x.com/dotey/status/2120396117833580556)、[status/2120328588104999003](https://x.com/dotey/status/2120328588104999003)
+- Captured: 2026-11-11 08:30 SGT @dotey 早批；2026-11-12 08:30 SGT 补 Artifacts 验收设计
 - Confidence: 判断是宝玉的方法论文，不是评测。Everycut 功能列表来自 Kieran 原帖。
 
 ## 一句话
@@ -28,9 +29,23 @@
 
 以前的软件只能取最大公约数，Office、CapCut 这类巨无霸很专业，却要操作手册，个性化需求很难满足。现在做软件的成本低了，人人都在做自己的工具——他举例向阳乔木做录屏软件，就是为了美颜、虚拟主播这类自己的需求。未来软件的能力会被拆到一条条命令和 MCP 调用上，Agent 用脚本当胶水按需组合；软件提供原子化能力，不必再做复杂 UI，动态生成就够了。至于人人都能做软件之后怎么把软件卖出去，他承认自己也没答案。
 
+
+## 补记：软件设计重心变成「怎么让人更好验收」（2026-11-11）
+
+跟帖里有人问，以后 UI 设计师是不是得改行写 API 文档，按钮做得再好看 Agent 也不看。宝玉的回应是：即使让 Agent 操作软件，人还是要看结果，所以现在的设计重心变成怎么让人更好验收。他举了 Claude Artifacts 三处他认为设计得好的地方：
+
+1. **多人协作变成人和 Agent 协作。** 以前 Google Docs、Figma 强调人和人协作，能看到谁在操作、操作历史。Artifacts 里你能看到 Agent 正在做的操作和全部操作历史；可以在设计稿里加评论告诉它怎么改，它改完还会回复评论让你再看。
+2. **人直接操作变成标记和评论。** 传统视频剪辑要把某一段静音画面剪掉，往往得靠 Timeline、带波形的音频轨，放大波形、手动打标再删除。换成 Claude Motion，Timeline 只是很简单的时间和场景表示，大致框一段，写一条评论「把这一段里静音的部分剪掉」，剩下的由 Claude 自己找、自己删。
+3. **人主导变成 Agent 采访人之后实施。** 以前写 PPT 得自己想清楚再打开 PowerPoint。现在用 Claude Design 或 Claude Slides，哪怕想法很模糊，Claude 会先问几个选择题，把想法猜个差不多，再生成，甚至出几个版本供选择。看到具体结果后，原来模糊的想法更容易判断和调整。
+
+同日他还补充：Office、Figma、剪映「无一幸免」；有人问 Codex 是不是也有类似 Artifacts 的形态，他的判断是 OpenAI 也在做，但体验和成熟度都不及 Claude Artifacts。另有人问剪完的节奏还会不会自己回头调，他回：调整还需要，所以原文里也写了人要预览、验收和微调。
+
+- Source: [主帖](https://x.com/dotey/status/2120345202804101583) 引用 [@DieselAI24](https://x.com/DieselAI24/status/2120334267289129408)；[Office / Figma / 剪映](https://x.com/dotey/status/2120396117833580556)；[不及 Claude Artifacts](https://x.com/dotey/status/2120328588104999003)；[人仍要微调](https://x.com/dotey/status/2120533428496224257)
+- Captured: 2026-11-12 08:30 SGT @dotey 早批
+
 ## 为何值得记
 
-这是把 Artifacts、剪辑工具、MCP 和「人只做验收」收成一套产品判断的长帖，可当作后续看新工具时的对照标准：它是为人点选设计的，还是为 Agent 调用、为人审查设计的。
+这是把 Artifacts、剪辑工具、MCP 和「人只做验收」收成一套产品判断的长帖，后来又补上 Artifacts 里「协作可见、标记评论、先采访再生成」三处具体设计，可当作后续看新工具时的对照标准：它是为人点选设计的，还是为 Agent 调用、为人审查设计的。
 
 ## 关键词
 

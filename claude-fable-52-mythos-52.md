@@ -63,3 +63,10 @@ Claude Fable 5.2, Mythos 5.2, Anthropic, Opus 5.5, Fable reset, FrontierCode, Le
 - 重置卡：[@dotey](https://x.com/dotey/status/2120284388927602910)（2026-11-11 06:36 北京时间）引用 [@ClaudeDevs](https://x.com/claudedevs/status/2120275296637321476)。官方说已向所有 Pro、Max、Ultra 和 Team 用户发放 **一次全量免费重置**（所有模型和所有限额），须在 **2026 年 12 月 10 日下午 2:00 PT** 前使用；入口在 Settings > Usage，或 [clau.de/reset](http://clau.de/reset)。原因是最近修了几个会多耗额度的小问题，而且对已经把各模型周额度用完的人来说，先前的 Fable 重置帮助不大。这与发布当时「只退 Fable 额度、且次数看订阅时长」的那次重置不是同一张卡。
 - Saltline 演示：[@dotey](https://x.com/dotey/status/2120280051170386081)（2026-11-11 06:18 北京时间）引用 [Felix Rieseberg](https://x.com/felixrieseberg/status/2119925633564463609)。Felix 用 Fable 5.2 一次性提示、不加人反馈，从头做了模型、音效和贴图，API 价约 **$550**，约 **270 万**输出 Token、**4.45 亿**输入 Token（大量命中缓存），耗时 8 小时。浏览器可玩：[Saltline](https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp)。宝玉说自己玩了一会儿，有点像 Call of Duty。
 - Captured: 2026-11-11 08:30 SGT @dotey 早批
+
+## 补记：Peter Yang 的浏览器卡丁车 Turbo Tails（2026-11-11）
+
+- Source: [@dotey](https://x.com/dotey/status/2120358581459468589)（2026-11-11 11:30 北京时间）引用 [@petergyang](https://x.com/petergyang/status/2120266047484056018)
+- 可玩地址：[turbo-tails.vercel.app](https://turbo-tails.vercel.app/)（本批未打开游玩）
+- Peter Yang 写：用 Claude Fable 做了一上午，更新后有海滩、丛林、火山三条赛道，最多 6 人在线对战，6 个不同车手和配乐。他强调想做成「真的好玩」，而不是 one-shot 敷衍之作。宝玉的评语是「这 Fable 5.2 做的卡丁车游戏也是牛的」，并给出浏览器就能玩的地址。
+- Captured: 2026-11-12 08:30 SGT @dotey 早批
