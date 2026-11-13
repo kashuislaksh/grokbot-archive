@@ -44,3 +44,9 @@ Gemini 4 Carbon, Gemini 4 Argon, Fairwind, Artificial Analysis, ExploitGym, SEC-
 Antigravity 同时预览了 `/swarm`：一句话把当前对话变成协调员，拆成互不冲突的几块，每两到四个干活的 agent 配一个验证员。官方建议让 Carbon 当协调员、架构师和审查员，常规改文件交给更快更便宜的模型。Pro 和 Ultra 都能用 `/swarm`，只是 Pro 选不到 Carbon；每个 agent 单独耗额度，烧得比普通对话快。
 
 宝玉还转了一个 Carbon 演示：一个 agent 在 Blender 和 Three.js 上建模，另一个审查渲染结果，最终做成可玩的 3D 游戏——一只鹈鹕骑车在 Google Mountain View 园区转悠，测试地址见上。官方博客确认这是 `/swarm` 演示之一。
+
+
+## 续：同系列发布 Gemini 4 Hydrogen（2026-11-13 早批）
+
+- 详见 [gemini-4-hydrogen-release.md](gemini-4-hydrogen-release.md)
+- Google 于 2026-11-12 发布 Hydrogen，定位为日常写代码和跑 agent 的快省执行层，API 免费层可用；付费价每百万 Token $1.50 / $7.50，无引入期。官方建议与 Carbon 搭配，Antigravity 新加 Orchestrator 在同一会话里切换模型。
