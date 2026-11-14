@@ -4,7 +4,7 @@
 - 官方公告：[NVIDIA Announces CEO Transition](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)（2026-11-12）
 - 前情：[jensen-huang-affair-board-investigation.md](jensen-huang-affair-board-investigation.md)
 - 同批相关转发（观点，不是公告）：[@dotey RT @realWeZZard](https://x.com/dotey/status/2120977509957124108) 谈黄仁勋的目标型领导；[@dotey RT @Dream1984Tube](https://x.com/dotey/status/2120904866566476221) 把辞职与 Anthropic 游说和 IPO 时间线联系起来，属个人评论，未提供公开证据
-- Captured: 2026-11-13 08:30 SGT @dotey 早批
+- Captured: 2026-11-13 08:30 SGT @dotey 早批；2026-11-14 早批补：流传「员工联名信」截图及 [@ctnzr 否认](https://x.com/ctnzr/status/2121324405112635467)，员工视角见 [nvidia-cuda-moat-people-jensen.md](nvidia-cuda-moat-people-jensen.md)
 - Confidence: 辞职生效、临时 CEO、新设董事长、Q3 财报时间，已与英伟达 11 月 12 日官方公告核对。辞职原因、持股比例、盘中股价、调查是否继续、国会和诉讼进展，公告里都没有写；这些来自宝玉转述的纽约时报、华尔街日报、Decrypt、雅虎财经等，本批未打开这些原稿，数字和细节不要当成已独立核对。
 
 ## 一句话
@@ -44,10 +44,26 @@
 
 另一条是转发梁一梦（@Dream1984Tube）的英文评论，把黄仁勋去职、Anthropic 的安全叙事、游说和「IPO 就在本周」放在同一条因果链里，并质问「如果这就是 Anthropic 对待自己供应商的方式，它会怎样对待你」。这是个人观点和政治评论，帖中没有给出可核验的公开证据，不能当成既成事实。
 
+## 11 月 13–14 日后续（@dotey 11-14 早批）
+
+宝玉 11 月 13 日 11:12 转发了 Fei Peng（@fiigii）长帖：CUDA 真正的护城河不是语言锁定，而是人和黄仁勋组织起来的客户体验。全文见 [nvidia-cuda-moat-people-jensen.md](nvidia-cuda-moat-people-jensen.md)。同日稍后他又转发了自己 2024 年整理的 2008 年《人民日报》访谈《打败对手不是目标——黄仁勋》。
+
+同一天 12:54，宝玉引用 @zack_overflow 的截图，只写了一句「Nvidia is nothing without its people」。zack 的配文称「数百名英伟达员工签署内部信件，要求恢复黄仁勋 CEO 职务并要董事会辞职」。本批打开了这张截图：信件开头几乎是 2023 年 OpenAI 员工致董事会信的改写（把 Sam Altman / Microsoft 换成 Jensen Huang / SpaceX Terafab），末段写署名者可能辞职，加入「由黄仁勋和马斯克领导的 SpaceX Terafab」，并称「马斯克已向我们保证，所有英伟达员工在 SpaceX 和 Terafab 都有职位」；可见名单开头是 Bill Dally、Ian Buck、Bryan Catanzaro、Michael Kagan、Tim Costa、Chris Malachowsky 等真实高管名字。截图本身不能证明有人签过这封信。
+
+约 3 小时后（2026-11-14 03:28 北京时间），被列在名单里的英伟达应用深度学习研究副总裁 Bryan Catanzaro（@ctnzr）发帖否认，原文已核对：
+
+> There is a made-up letter circulating online asking NVIDIA’s board to reinstate Jensen, claiming my involvement. This letter is obviously fake, and even if it were real I would not sign it.
+>
+> I am grief-stricken that Jensen is no longer with NVIDIA. At the same time, I fully support NVIDIA’s board and have confidence in their decisions.
+>
+> I’ve worked with Colette for years and know her as an extraordinary leader. She has my full support.
+
+因此，这封「员工联名信」应按伪造流传处理，不要写成已经发生的内部请愿。员工里是否另有真实的内部讨论，本批没有打开其他记者的报道，这里不加推测。
+
 ## 为何值得记
 
-这是英伟达 33 年来第一次更换 CEO，而且发生在董事会调查、国会要求和财报前夜。公告只确认人事和「运营不中断」，把原因、调查和接班人全部留白。可与 11 月 17 日财报电话会、11 月 18 日国会闭门简报，以及调查是否继续对照。
+这是英伟达 33 年来第一次更换 CEO，而且发生在董事会调查、国会要求和财报前夜。公告只确认人事和「运营不中断」，把原因、调查和接班人全部留白。可与 11 月 17 日财报电话会、11 月 18 日国会闭门简报，以及调查是否继续对照。流传的「员工联名信」已被列入署名的高管公开否定，后续只采可核对的一手表态。
 
 ## 关键词
 
-黄仁勋, Jensen Huang, NVIDIA, Colette Kress, Harvey C. Jones, CEO, 辞职, 财报
+黄仁勋, Jensen Huang, NVIDIA, Colette Kress, Harvey C. Jones, CEO, 辞职, 财报, Bryan Catanzaro

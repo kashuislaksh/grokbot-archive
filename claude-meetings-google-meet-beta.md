@@ -3,7 +3,7 @@
 - Source: [@dotey 长帖](https://x.com/dotey/status/2120979951599931793)（2026-11-13 04:40 北京时间）引用 [@claudeai](https://x.com/claudeai/status/2120973994191094179)
 - 官方介绍：[Introducing Claude Meetings](https://claude.com/resources/articles/claude-meetings)
 - 帮助中心：[Use Claude Meetings](https://support.claude.com/en/articles/18325154)（页上标注 Updated today）
-- Captured: 2026-11-13 08:30 SGT @dotey 早批
+- Captured: 2026-11-13 08:30 SGT @dotey 早批；2026-11-14 早批补：[@dotey 转述 @jocke 客户会反馈](https://x.com/dotey/status/2121290779427520520)
 - Confidence: 产品范围、定价窗口、隐私和权限，已与官方介绍和帮助中心核对。宝玉指出的「外部会议默认策略」在两份官方材料之间不一致，见下文，以管理员设置页的实际选项为准。
 
 ## 一句话
@@ -47,10 +47,16 @@ Claude 进会时会作为参会者出现，并在会议聊天区发一条提示�
 
 管理员开关在「组织设置 > 产品 > Claude Meetings（测试版）」：Team 默认开启，所有者可以关掉；Enterprise 默认关闭，要所有者给全公司或部分角色开。开了零数据留存（ZDR）、HIPAA 合规配置或客户自管加密密钥（CMEK）的组织，测试期内用不了。这些已与官方材料核对。
 
+## 上线次日的客户会议反馈（2026-11-14 早批）
+
+宝玉 11 月 14 日 01:15 引用了 Joakim Jardenberg（@jocke）的「致 Dario 公开信」截图，并写了一段中文转述。本批打开了这张截图：信件标题是「Claude Meetings: please don't wall off my clients」，发往 dario@anthropic.com。Jardenberg 称自己刚在一场客户会议里用了 Claude，体验「underwhelming」：Claude 把组织外的人一律当成需要小心防备的「外部访客」，因而全程偏被动；但「在我的世界里，那些外部的人就是我的客户，他们正是我开会的全部理由」。他把这套设计比成「很 Microsoft-ish」：出发点合理，结果却叠成一层层限制，让产品变得缩手缩脚，并写「Please don't be Satya」。他希望能由主持人决定谁算受信任的人（例如把客户标成 trusted，或一场会一个「these are my people」开关），默认让 Claude 在自己主持的会上积极参与。
+
+这和上一批笔记里已经核对过的帮助中心规则对得上：若允许参加有外部嘉宾的会，Claude「只听和记」，在会议聊天区发提示但不在那里回答问题。对「客户会才是开会的意义」这类场景，现行外部访客策略会直接把会上协作关掉。尚无 Anthropic 的公开回复，本批也未再核对设置页是否已改。
+
 ## 为何值得记
 
-这是 Anthropic 把 Claude 从会后摘要推进到「会上共事」的一次产品落地，而且明确先给 Team / Enterprise，和个人订阅分开。文档和白板在会议中成形、以及可调用已连接工具，是它和现有纪要机器人的主要差别；外部会议默认策略要以控制台为准。
+这是 Anthropic 把 Claude 从会后摘要推进到「会上共事」的一次产品落地，而且明确先给 Team / Enterprise，和个人订阅分开。文档和白板在会议中成形、以及可调用已连接工具，是它和现有纪要机器人的主要差别；外部会议默认策略要以控制台为准。上线次日已有重度用户反馈：客户会被当成「外部访客」后，Claude 恰好在最需要主动参与的时候划水。
 
 ## 关键词
 
-Claude Meetings, Google Meet, Anthropic, 会议纪要, 白板, Team, Enterprise, ZDR, CMEK
+Claude Meetings, Google Meet, Anthropic, 会议纪要, 白板, Team, Enterprise, ZDR, CMEK, 外部访客

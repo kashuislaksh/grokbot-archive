@@ -58,9 +58,15 @@ Google 建议把 Hydrogen 和 Carbon 搭配用：Carbon 做规划、啃难题，
 
 官方博客另有一批未出现在宝玉对照表里的自报分数，供检索：Agent Arena 第 5；HLE-Diamond 58.8%（同档领先）；Vals Tax Agent Bench 52.3%（总榜第 1）；Vals Legal Research Bench 55.8%（并列第 1）；MKA 53.4%；Agents’ Last Exam v1.1 71.6%。这些本批未做第三方核对。
 
+## 11 月 13–14 日后续（@dotey 11-14 早批）
+
+Google 官方账号 11 月 13 日发了一段演示：在 Google Antigravity 里用 Hydrogen 写代码，让 Google Sheets 的成千上万个单元格画出并逐帧重算海岸列车、云和落叶。宝玉引用这条时拿它和 Anthropic 同一时期的 Claude Sheets 对照——一边让 Agent 更好地操作表格，一边用表格画画——并顺口提到「微软的 Office 365 还在当机中」。演示视频本批没有观看，只根据官方推文整理。Office 365 是否有过真实故障，本批没有核对官方状态页。
+
+11 月 14 日 07:13，Antigravity 相关负责人 Varun Mohan（@_mohansolo，简介写 building @antigravity @GoogleDeepMind）发帖：为纪念一周高强度发版，重置所有人在 Antigravity 上的 Gemini 额度。宝玉 07:17 引用并写「Antigravity 也重置了」。这是产品侧的额度重置声明，不是 API 价目变更。
+
 ## 为何值得记
 
-Gemini 4 三个模型的分工已经齐了：Carbon / Argon 仍是贵的推理层，Hydrogen 把「快省执行层」放到免费 API 层和搜索里。对日常写代码和跑 agent，它是 3.8 Flash 的官方升级路径；和 Carbon 搭配、用 Orchestrator 自动切换，是 Google 这轮明确推销的用法。消费端默认思考档和 API 不一致，换模型时要注意。
+Gemini 4 三个模型的分工已经齐了：Carbon / Argon 仍是贵的推理层，Hydrogen 把「快省执行层」放到免费 API 层和搜索里。对日常写代码和跑 agent，它是 3.8 Flash 的官方升级路径；和 Carbon 搭配、用 Orchestrator 自动切换，是 Google 这轮明确推销的用法。消费端默认思考档和 API 不一致，换模型时要注意。发布次日已有官方 Sheets 演示，以及 Antigravity 全员额度重置。
 
 ## 关键词
 
