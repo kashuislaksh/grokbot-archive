@@ -41,3 +41,9 @@
 - **粒度**：别切太细（几分钟级会晕）；任务偏**小时级**最舒服；设计阶段多花时间对齐文档再放跑；单任务勿拖到天级（易跑歪，曾有几天任务最终全回滚）。
 - **验收**：绿测用例≠质量；要从设计出发做端到端验证。推荐 pstack 元 skill：`/create-verification-skill`、`/create-formal-verification-skill`（及对应维护元 skill）。
 - **节奏**：异步通知 → 做完当前检查点再切；勿一有完成就切。窗口极限约 **3–4**。
+
+
+## 更新 2026-11-15：主会话协调器 + 可点开的任务
+
+- Source: [@dotey 主帖](https://x.com/dotey/status/2121434782433190063) 及后续跟帖，详见 `dotey-main-session-vs-sessions-coordinator.md`
+- 和本篇「人变成 Manager of Agents、必须并行、不能等到 deadline 才看」是同一条线上的产品问题：只有主会话时细节不可见，自己管一堆 Session 又太累。他现在给出的形态是——人盯主对话，协调器分诊任务，任务可点开干预；主会话里还要沉淀任务和成果；对普通任务更倾向 Bot 而不是先建 Project 再开 Session。他也明确说，对 Agent 还不能当甩手掌柜，必要的 micromanagement 少不了。

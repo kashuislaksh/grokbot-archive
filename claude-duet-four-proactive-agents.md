@@ -38,3 +38,9 @@ Claude Duet, Grok Bot, Muse, Dots, 主动式助理, Opus 5.5, 云端电脑
 - Waitlist 申请被接受后可获**一次免费重置**；可在 **Claude Code 手机 App** 检查是否已能用 Duet。
 - 申请页：https://claude.com/product/claude-duet
 - 作者本人仍在等通过。
+
+
+## 更新 2026-11-15：宝玉把 Duet 说成「最接近」他想要的主会话形态
+
+- Source: [@dotey](https://x.com/dotey/status/2121460620411498865)、[补充 Tasks / 作品视图](https://x.com/dotey/status/2121453593119072665)、[Duet 偏办公、普通用户也许更喜欢看不见任务的 Grokbot](https://x.com/dotey/status/2121443860983492843)
+- 在「主会话 vs 一堆 Session」讨论里，有人推荐 Claude Duet 和 Projects，他回「claude duet 是最接近的」，并点名 Duet 的 Tasks 视图和作品视图很直观；同时说 Duet 偏办公和效率应用，普通用户也许更喜欢 Grokbot 那种不需要看到任务的交互。完整讨论见 `dotey-main-session-vs-sessions-coordinator.md`。
