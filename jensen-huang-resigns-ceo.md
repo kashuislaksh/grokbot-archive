@@ -67,3 +67,52 @@
 ## 关键词
 
 黄仁勋, Jensen Huang, NVIDIA, Colette Kress, Harvey C. Jones, CEO, 辞职, 财报, Bryan Catanzaro
+
+## 11 月 15–16 日后续（@dotey 11-16 早批）：金融时报称黄仁勋在考虑回归
+
+- 宝玉长帖 [@dotey/2122062085807030716](https://x.com/dotey/status/2122062085807030716)（2026-11-16 04:20 北京时间）引用 [@wallstengine/2122052173274271787](https://x.com/wallstengine/status/2122052173274271787)
+- 金融时报 11 月 15 日（周日）报道，标题为 *Jensen Huang discusses comeback as Nvidia CEO with allies*。本批未能打开 FT 正文（付费墙，未拿到稳定 permalink），核对用了已打开的 [Yahoo 转述](https://tech.yahoo.com/general/breaking-news/article/jensen-huang-weighs-comeback-as-nvidia-ceo-as-allies-lobby-board-ft-reports-bessent-calls-for-dramatic-shakeup-204839950.html)（2026-11-15 20:50 UTC 更新）和 [The Verge](https://www.theverge.com/tech/1033999/jensen-huang-return-nvidia-megaspeed)（2026-11-15 20:43 UTC）。FT 话题页见 [Jensen Huang stream](https://www.ft.com/stream/5ca7302b-b782-44a0-97d7-d9d2b98262e0)。
+- 公开信原文已打开：[Stand with Jensen / An Open Letter to The NVIDIA Board of Directors](https://standwithjensen.com/)。签名规模见 [Moneywise](https://moneywise.com/news/top-stories/elon-musk-stand-with-jensen-huang-petition)（2026-11-14）和 The Verge 的后续转述，站点上的即时计数是前端渲染的，本批抓到的页面里没有静态数字。
+- 同批转发：[Varun Mathur 的报道网络分析](https://x.com/varun_mathur/status/2122018790653231113) 及配套页 [jensencoverage.vercel.app](https://jensencoverage.vercel.app/)（数字以原帖为准，本批未把该页当作独立核对来源）
+
+### 金融时报这条消息本身（经 Yahoo 转述核对）
+
+多名知情人士对金融时报说，黄仁勋正在和几位亲信讨论重新出任 CEO 的可能。一位盟友称，他们在召集一批硅谷高管组成「作战室」（war room），游说英伟达董事会让他复职，并争取白宫支持；Yahoo 转述还写，这位盟友称此事得到了黄仁勋本人的支持。英伟达和黄仁勋的发言人对金融时报均拒绝置评。Yahoo 写明：黄仁勋没有控股股份，不能自行压过董事会。
+
+这与三天前（11 月 12 日）董事会宣布他立即辞去 CEO 和董事、CFO Colette Kress 任临时 CEO、调查仍在进行，形成对照。宝玉强调：调查还没结束，回归的讨论已经开始了。
+
+### 「Stand with Jensen」公开信
+
+本批打开了 [standwithjensen.com](https://standwithjensen.com/) 的信文。写信人自称现任和前任英伟达员工、合作伙伴、股东和支持者，并声明这封信独立、未经英伟达或黄仁勋背书。三条要求与宝玉转述一致：
+
+1. 在独立调查查清事实之前先让黄仁勋复职；若董事会认为必须继续空缺，需给出具体的、基于证据的解释。
+2. 公布调查的范围、独立性和预期时间表，并给黄仁勋在最终决定前实质性的回应机会。
+3. 及时公开说明关切、依据，以及如何权衡员工和股东利益。
+
+信里写：签名者没有看到能证实「事件中心那名女性是间谍」的证据，黄仁勋应该得到正当程序（due process），而不是「暴民正义」（mob justice）。站点还提醒机构投资者可在 **11 月 17 日美东下午 5:00** 的 FY2027 第三季度电话会上提问（与公告里的财报电话会是同一场）。
+
+签名数字不要写成已经核实的人数：
+
+- [Moneywise](https://moneywise.com/news/top-stories/elon-musk-stand-with-jensen-huang-petition) 写，截至 **11 月 14 日上午 10:30 美东**，信上有超过 **10 万** 个名字，其中超过 **5,000** 人自称目前在英伟达工作。Moneywise 同时注明，英伟达上一财年末约有 42,000 名员工，若这 5,000 人属实大约相当于 12%；并写明身份是自称、组织方可能先审核再计数。名单上可见马斯克、Replit CEO Amjad Masad、Atreides 的 Gavin Baker、Epic Games CEO Tim Sweeney、Y Combinator CEO Garry Tan；Cohere 的 Aidan Gomez 和 Serve Robotics CEO Ali Kashani 被列在合作伙伴里。Shopify CEO Tobi Lütke 在马斯克帖下回了 “You have my sword”，但 Moneywise 当时没在名单上找到他。
+- 一天后的 The Verge 改写成「超过 15 万签名」，同时转述 Business Insider：名单里出现 “Tim Cruise, Hollywood actor” 和 “Xi Jingping” 这类明显玩笑或无法核实的名字。因此这些计数只能当站点自称，不能当成已验证的员工请愿规模。此前流传的「内部联名信」已被 Bryan Catanzaro 否认，与这封公开网页请愿不是同一件事。
+
+投资人方面，宝玉转述华盛顿观察家报：Altimeter Capital 的 Brad Gerstner 和 Atreides 的 Gavin Baker 在 11 月 13 日公开致信董事会，希望接班的事慢一点、审慎处理，把黄仁勋回归留作选项，两人没有要求他马上复职。Yahoo 用周五这封公开信核对了同一方向的表述：keep “all options on the table, including the potential return of Jensen Huang.” 本批没有打开华盛顿观察家报原文。
+
+[@wallstengine](https://x.com/wallstengine/status/2122052173274271787) 还称，金融时报报道后，黄仁勋重任 CEO 的 Kalshi 合约概率升到 **20%**。这是预测市场报价的转述，本批未独立核对 Kalshi。
+
+### 同日其他报道里的反对意见和日程（不是 FT 正文）
+
+回归的推力并不是一边倒。Yahoo 转述：财政部长 Scott Bessent 周日在 Fox News 上要求对英伟达做「dramatic shakeup」，并希望董事会从外部找新 CEO；据 Axios，他希望「在 10 天内」从董事会和外部律师那里得到答案。Bessent 还把问题引向公司文化、以及是否有为了冲营收而进行的涉嫌违规对华销售；英伟达方面则表示遵守美国出口管制。Yahoo 还写：董事会周五表示尚未聘请猎头、也尚未正式接触潜在继任人选（来源是 CNBC）；Kress 安排了周三的全员会；财报仍是周二这场。
+
+The Verge 补充：Megaspeed 发表声明称 Alice Huang 已于 **2025 年 8 月 30 日** 离开公司，目前没有职务，公司不评论其私事。Yahoo/CNBC 还提到，众议院外交事务委员会主席 Brian Mast 称黄仁勋在被威胁发传票后同意作证，闭门时间被报道为 **12 月 1 日**。这与本笔记先前写的「11 月 18 日闭门简报」不一致；本批没有打开国会或 CNBC 原稿，只把 12 月 1 日当作后续报道中的日程更新，不作最终确认。
+
+### Varun Mathur 的报道网络分析（观点，不是官方调查）
+
+宝玉转发了 Varun（@varun_mathur）的长帖。作者称用一组 agent 分析了约 2,000 篇报道、覆盖 40 家美欧媒体（配套页写的时间窗是 2026 年 10 月 27 日至 11 月 14 日），再用 PageRank 看谁先报、谁引用谁。他给出的数字是：纽约时报 88 篇、被引用最多；华尔街日报 99 篇；彭博 140 篇；纽约邮报 68 篇。他的判断是：叙事从纽约时报的间谍报道（他强调仍未证实）扩散出去，中间有约 9 天的低报道量（仅 28 篇），在黄仁勋致员工信之后再陡增；并把这与英特尔前 CEO 2018 年婚外关系只被纽约时报写了 2 篇相对照。市值损失他写成自首篇报道以来超过 **1.27 万亿美元**（Yahoo 转述 Axios 的数字是逾 1.2 万亿美元量级，口径接近但不是同一出处）。他还写，11 月 12–13 日有报道称美国司法部和新加坡都无法对间谍指控作出结论——这一点本批没有打开对应官方或原报。这些都是他的媒体网络分析，不是对指控本身的裁定。
+
+## 为何值得记（补）
+
+辞职公告三天后，回归已经从公开请愿变成金融时报引述的亲信讨论和「作战室」游说，同时也撞上华盛顿要求外部接班人的压力。11 月 17 日（周二）的财报电话会是下一道可核对的公开关口。签名人数和预测市场价格都不要当成已经核实的事实。
+## 关键词（11-16 补）
+
+回归, Stand with Jensen, war room, Scott Bessent, PageRank, Kalshi

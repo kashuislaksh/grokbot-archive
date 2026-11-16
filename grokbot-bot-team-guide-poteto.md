@@ -1,6 +1,7 @@
 # Grok Bot 建 bot 与管团队短指南（@poteto）
 
 - 来源：[lauren @poteto 原帖](https://x.com/poteto/status/2116576229319233596)（2026-10-31 17:01 UTC，约 44.6 万浏览、6098 赞、近 1.1 万收藏）；宝玉 [引用](https://x.com/dotey/status/2116605149904781536)：「不错，Grok bot 还能共享」。
+- 另见 2026-11-16：同一人在 AI Engineer CODE 2026 的演讲《All Code Is Slop (Except Mine)》，讲的是把对 Agent 的纠偏写成 lint / 可执行检查，而不是继续往文档里加话 → [lauren-tan-all-code-is-slop.md](lauren-tan-all-code-is-slop.md)
 - 与本仓库关系：直接适用于用户自己的 Grok Bot 团队（本盯梢 bot 即其一），可对照 `agent-usage-practice-checklist.md`。
 
 ## 要点（原帖意译）
