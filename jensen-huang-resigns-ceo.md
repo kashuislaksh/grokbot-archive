@@ -116,3 +116,30 @@ The Verge 补充：Megaspeed 发表声明称 Alice Huang 已于 **2025 年 8 月
 ## 关键词（11-16 补）
 
 回归, Stand with Jensen, war room, Scott Bessent, PageRank, Kalshi
+## 11 月 16–17 日后续（@dotey 11-17 早批）：Altman 公开表态，以及同日「董事会不考虑回归」的匿名消息
+
+### Sam Altman 的公开表态
+
+宝玉发了约 2 分 10 秒的采访片段 [@dotey/2122428858380980580](https://x.com/dotey/status/2122428858380980580)（2026-11-17 04:37 北京时间），并写了中文要点。他写成「Yahoo Finance 的主持人」。本批打开了 [Yahoo Finance 这段视频页](https://finance.yahoo.com/video/sam-altman-weighs-in-on-jensen-huangs-potential-nvidia-comeback-184934634.html)（标注 2026-11-16 1:49 PM EST，页内有逐字稿）和 [TechCrunch 报道](https://techcrunch.com/2026/11/16/sam-altman-on-nvidia-without-jensen-huang-the-industry-will-be-fine/)（10:11 AM PST）：这是 Altman 当天在 Semafor《Silicon Valley & The World》上就黄仁勋辞职首次公开回应，Yahoo Finance 发布了同一段视频。本批未完整观看原片，引语以 Yahoo 逐字稿和 TechCrunch 报道核对；宝玉的转述与二者一致。
+
+核对后的要点：
+
+- 该不该回来：Altman 说 “I don’t think I know enough to answer that question.”（宝玉译：我知道的还不够多，回答不了这个问题。）在这段里他没有再直接回答该不该回来。
+- 黄仁勋「一直是我心目中的英雄」，「英雄也有缺点」（heroes have flaws）。他对这种被董事会赶下台的处境有很强的个人共鸣，还记得当时的感受，「虽然感觉已经是很久以前的事了」。
+- “it’s hard to imagine the AI revolution without Jensen”。英伟达很早押注 OpenAI，OpenAI 也很早押注英伟达，他对此「极其感激」。
+- 主持人提到英伟达为 OpenAI 在俄亥俄州的数据中心提供最高约 **1050 亿美元**（$105 billion）的担保，并问这份担保现在是否还和几周前一样值钱。Altman 说英伟达是一家体量巨大的公司（behemoth），大家仍然非常信任它的担保；但也说黄仁勋和英伟达显然深深绑在一起，他带来的远大抱负和规模对整个行业很重要。
+- 被追问会不会有连锁影响时，他说眼下需求非常大，AI 确实有用、人们也想用它，收入和需求都在快速增长，「I think the industry will be fine」；同时又强调黄仁勋扮演了一个非常特别、非常有价值的角色，用很大的野心推动事情往前走。
+
+主持人还提到，网上流传的支持黄仁勋的信，他认为是照着当年 Altman 支持者起草的那封信复制粘贴来的。这是主持人的说法，不是 Altman 的判断。
+
+### 梁一梦对 FT「回归」报道链的批评（观点，不是对事实的裁定）
+
+宝玉转发了 [@Dream1984Tube / 梁一梦](https://x.com/Dream1984Tube/status/2122186162726994383) 的长帖（宝玉 RT：[@dotey/2122193873799696851](https://x.com/dotey/status/2122193873799696851)，2026-11-16 13:03 北京时间）。作者拆的是金融时报这条「exclusive」的发布节奏和用词（war room、Huang ally、multiple people familiar with the matter），并指出发稿记者是最早报道婚外情的同一人 @AsiaLens，这次把署名排在三名作者最后。他还写：FT 下午 2:03 发稿后，TheInsiderPaper、ZeroHedge、Bloomberg 在数分钟内跟进，Bloomberg 甚至比 FT 官方账号更早发出完整报道；华尔街日报则等了约七小时，在纳指期货跳升 200 点以上之后、周一盘前再发「definitive」稿，并点名财政部长 Scott Bessent 和耶鲁的 Jeff Sonnenfeld 持续接受采访、一边倒对黄仁勋施压。文末他引用 FT 自己的收束句：即便盟友也不确定如何修复黄仁勋的声誉。这些是作者的媒体批评；其中的时间点和期货点数本批未独立核对。
+
+### 同日后续（不是宝玉原帖，核实上述报道时打开）
+
+[CNBC 11-16 12:38 PM EST](https://www.cnbc.com/2026/11/16/nvidia-ceo-jensen-huang.html) 引述一名要求匿名的知情人士称：英伟达董事会没有在考虑让黄仁勋回归，目前焦点是针对他的调查，也没有在讨论请他回来。稿件还写：Altimeter Capital 的 Brad Gerstner 周一对 CNBC 表示，黄仁勋没有和他讨论过回归；特朗普周一说他开放黄仁勋回归；在线请愿的签名被写成 **18 万**（与前一日 The Verge 的「超过 15 万」一样，仍是媒体转述的站点计数，未核实）。黄仁勋方面周日拒绝评论猜测。这与周末 FT「亲信讨论回归 / 作战室」的报道形成对照，但两边都是匿名消息来源，不能当成董事会的公开声明。11 月 17 日（周二）的财报电话会仍是下一道可核对的公开关口。
+
+## 关键词（11-17 补）
+
+Sam Altman, Semafor, Yahoo Finance, $105 billion, industry will be fine, CNBC, 董事会不考虑回归
