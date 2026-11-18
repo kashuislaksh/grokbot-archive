@@ -85,3 +85,14 @@ Grokbot / Dots 那种**只有一个主会话**，和 Claude Code 那种**人自�
 ## 关键词（11-17 补）
 
 Sonnet 5.5, Opus 5.5, Fable, Prompt Caching, 路由, 额度, coordinator
+
+
+## 11-18 早批跟帖：压缩是权衡，不一定都要做；具体任务可试试 Project
+
+- 回 [@Noctilunai](https://x.com/Noctilunai/status/2122531842243137850)：[@dotey/2122532818614104225](https://x.com/dotey/status/2122532818614104225)（2026-11-17 11:30 北京时间）
+- 回 [@gocggo](https://x.com/gocggo/status/2122458940223164615)：[@dotey/2122521757684781488](https://x.com/dotey/status/2122521757684781488)（2026-11-17 10:46 北京时间）
+- Captured: 2026-11-18 08:30 北京时间 @dotey 早批
+
+有人问：他前面说的「缓存窗口若是一小时，就在大约 50 分钟时压缩上下文」，是不是默认只有 5 分钟缓存、必须单独开 1 小时缓存才划算。他回：是的，那只是举例；「是否要压缩也是一种权衡，不一定都要压缩」。
+
+gocggo 听完两种「主 agent」的区分后，觉得自己可能把 session 思路用得太死，问是不是和 Project 用法的差异。宝玉回「是的，建议用用 Project 看看」。

@@ -46,3 +46,37 @@ Astra 是首个对外发布、达到「AI 自我改进 High」的模型。公告
 
 - 本批日报：[research-daily-2026-11-18.md](research-daily-2026-11-18.md)
 - 同日 Astra for Law 更新见 [inbox/2026-11-18.md](inbox/2026-11-18.md)
+
+
+## 11-18 @dotey 早批补：宝玉写的使用门槛与额度对照，以及不要过早下结论
+
+- 宝玉长帖（引用 OpenAI 官方发布帖，并附解说视频）：[@dotey/2122755808689549335](https://x.com/dotey/status/2122755808689549335)（2026-11-18 02:16 北京时间）。同线程他还引用了 [@ChatGPT](https://x.com/ChatGPT/status/2122751009156210841) 和 [@nickbaumann_](https://x.com/nickbaumann_/status/2122753176113688601) 的演示
+- 官方帮助页（本批为核对额度打开）：[Pricing](https://learn.chatgpt.com/docs/pricing)、[Fast and Ultrafast modes](https://learn.chatgpt.com/docs/agent-configuration/speed)、[GPT-6 and other models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt)
+- Captured: 2026-11-18 08:30 北京时间 @dotey 早批
+- Confidence: 订阅入口（Work / Codex，不加进普通聊天）、Plus 每 5 小时本地消息估算、Pro 目前无 5 小时限制、Ultrafast「最高 4.5 倍速度 / 消耗 6 倍额度」、Pro $500 两款都能开、Pro $200 先从 Sol 开始，已与上述帮助页或发布公告核对，与宝玉转述一致。三家里谁的旗舰更好进、Gemini 4 Carbon 12 月 1 日涨价、Claude Fable 5.2 在 Pro 套餐要另付费，是宝玉的对照，本批未打开 Anthropic 或 Google 的价目页，不当作已独立核对。
+
+### 怎么用、要不要另付钱
+
+宝玉把发布公告改写成一份面向订阅用户的说明。核心与官方一致：不用另付钱；Plus、Pro、企业版、教育版从当天起可在 ChatGPT Work 和 Codex 里选这两款。他补充：帮助文档的名单里还有 Business；[定价页](https://learn.chatgpt.com/docs/pricing) 开头也把 Business 和 Free、Go、Plus、Pro、Edu、Enterprise 并列，写明 Work 与 Codex 含在这些套餐里。帮助中心明确：这次上线**不加进普通聊天**，要进 Work 用；企业版和教育版需管理员先打开。
+
+额度按 OpenAI 文档的估算，是「每 5 小时本地消息」区间，不是固定条数。定价页表格与宝玉所写一致：Plus（以及 Standard Business）上，GPT-6.2 Astra 约 **6–50** 条（GPT-6 Astra 是 5–45），Sol 约 **17–180** 条（GPT-6.1 Sol 是 15–160）。定价页写 Pro 目前没有 5 小时限制；云端任务可能比本地消息更耗额度，每周限额也可能另外适用。
+
+宝玉拿三家旗舰的进入门槛作对照：Claude Fable 5.2 在 Claude 的 Pro 套餐里要按量另付费，Max、Ultra 才含在额度里；Gemini 4 Carbon 在 Gemini App 里只给每月 99.99 美元起的 Ultra 用户。因此他认为每月 20 美元的 Plus 就能用 OpenAI 旗舰，是三家里门槛最低的。这是他的产品对照，未在本批打开对家文档。
+
+嫌慢可以开 Ultrafast。官方速度页写：GPT-6.2 上 Ultrafast 的生成速度最高是 Standard 的 **4.5** 倍；定价页写计入套餐额度时按 **6** 倍消耗。宝玉这两点与文档一致。每月 500 美元的 Pro 两个模型都能开，200 美元的 Pro 目前只能在 Sol 上开——与发布公告一致。定价页还写了一条宝玉长帖没展开的细节：用购买的 credits / 企业按量计费时，GPT-6.2 的 Ultrafast 目前是 3 倍（标注有期限），套餐内额度则是 6 倍；同页还列出 Fast 模式在 6.2 上消耗 2 倍额度、约 1.5 倍速度。
+
+### API 单价与他写的对照
+
+Astra 每百万 token 输入 8 美元、缓存输入 0.4 美元、输出 40 美元，比 GPT-6 Astra 便宜 20%；Sol 维持 2 / 0.10 / 10 美元。这些已在上文与公告核对。宝玉补充：Astra 单价与 Fable 5.2 相同，是 Claude Opus 5.5（4 美元和 20 美元）的两倍；Sol 与 Gemini 4 Carbon 当时的引入价持平，并写 Carbon 从 12 月 1 日起涨到 4 美元和 20 美元。后半是对照，未独立核对。
+
+### 他强调的产品点和脚注
+
+跑分主线与公告相同（Agents' Last Exam、Terminal-Bench-Science、Harvey LAB-AA、AA-3D 1318 / 1271 / 1259、FrontierCode 上 Sol 只比 Astra 低 0.5 分、LifeVal 上 Sol 超过 GPT-6 Astra），见上文。他特别点出幻灯片：给 Astra 一份模板，甚至只给一张截图，它能按原来的排版、配色、字号做新页面。安全部分他转述了 Critical 档防护会误伤部分正当安全测试，以及 Codex 里两款模型比上一代更常不提自己被什么卡住——与公告一致。
+
+他写明跑分都出自 OpenAI 博客，并重复了两处脚注：Fable 5.2 的 Agents' Last Exam 去掉了 9 道用了备用模型的题；Terminal-Bench-Science 上 OpenAI 引用的是第三方框架里的 Fable 成绩，Anthropic 自己在 Claude Code 里测的是 74.6%。截至他发稿，Artificial Analysis 官网榜单还没列出 GPT-6.2。
+
+同线程里他引用了 Nick（@nickbaumann_）的一项早期 computer-use 测试：用 Wikipedia 游戏、同样 50 个起点页走到 Jacob Misiorowski 的条目，五个模型每次都找到了，平均耗时 GPT-6.2 Sol **39.0 秒**（最快），依次是 GPT-6.1 Terra 45.9、GPT-6.2 Astra 54.1、GPT-6.1 Sol 56.2、GPT-6 Astra 56.9。这是个人测试，不是官方榜。
+
+### 不要发布几小时就下结论
+
+发布后他看到很多说 GPT-6.2 不好的帖，写「不知道是真的很糟糕还是 Anthropic 花钱了」，随后又认真补了一句：这么快下结论不可信，「新模型发布，提示词、harness 都需要对应的有适配，不是那么快就能下结论的。」见 [@dotey/2122767085990535495](https://x.com/dotey/status/2122767085990535495)、[@dotey/2122795626773561375](https://x.com/dotey/status/2122795626773561375)。

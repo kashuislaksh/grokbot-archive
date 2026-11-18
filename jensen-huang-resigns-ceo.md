@@ -143,3 +143,36 @@ The Verge 补充：Megaspeed 发表声明称 Alice Huang 已于 **2025 年 8 月
 ## 关键词（11-17 补）
 
 Sam Altman, Semafor, Yahoo Finance, $105 billion, industry will be fine, CNBC, 董事会不考虑回归
+
+
+## 11 月 17–18 日后续（@dotey 11-18 早批）：黄仁勋本人表态愿回归，董事长在财报电话会上排除回归；Bezos 建议从内部选人
+
+- 黄仁勋本人长帖：[@JensenHuang/2122726005219737649](https://x.com/JensenHuang/status/2122726005219737649)（2026-11-17 16:18 UTC，北京时间 11 月 18 日 00:18）。宝玉引用并写「支持老黄」：[@dotey/2122731751625884152](https://x.com/dotey/status/2122731751625884152)（北京时间 00:41）
+- 宝玉转述 Bezos 在 Semafor 采访中的接班建议（附约视频）：[@dotey/2122843316488208553](https://x.com/dotey/status/2122843316488208553)（北京时间 11 月 18 日 08:04），引用自己前一天的 Altman 片段帖
+- 核对用稿（已打开正文）：[Semafor 对 Bezos 的报道](https://www.semafor.com/article/11/17/2026/trump-reaches-out-a-lot-jeff-bezos-says-shutting-out-business-leaders-is-a-mistake)（标注 2026-11-17 5:36 PM EST）；[Business Insider](https://www.businessinsider.com/jeff-bezos-advice-for-nvidias-board-on-replacing-jensen-huang-2026-11)（页内时间 2026-11-18T00:35:51.491Z，采访主持人写为 Semafor 的 Liz Hoffman）；董事长表态见 [TechCrunch](https://techcrunch.com/2026/11/17/nvidia-says-it-doesnt-plan-to-reappoint-jensen-huang-as-ceo/)（2:42 PM PST）和较短的 [Semafor 电讯](https://www.semafor.com/article/11/17/2026/nvidia-chairman-harvey-jones-rules-out-ex-ceo-jensen-huangs-return)（5:40 PM EST）
+- Captured: 2026-11-18 08:30 北京时间 @dotey 早批
+- Confidence: 黄仁勋长帖全文已从 X 展开阅读。Bezos 的内部选人建议、对「该不该回来」的回避，以及「admiration and respect … will never go away」，已与 Semafor、Business Insider 正文核对，与宝玉转述一致。董事长 Jones 的「does not intend to reinstate」引语已与 TechCrunch 核对。本批未打开财报新闻稿或逐字稿全文，也不写入营收或指引数字。
+
+### 黄仁勋本人的公开表态
+
+这是他辞职后首次公开发言。长帖先感谢过去一周朋友、同行和陌生人的善意，写自己 53 年前来到美国，成为美国公民是他一生最珍视的礼物之一；英伟达是他的终身事业，能和同事把它做成今天这样是一种荣幸，「Nowhere but in America could a company like NVIDIA be possible。」
+
+随后他承认：「I did not live up to the standards expected of everyone at NVIDIA, and I have made serious mistakes in my personal life. I created problems for the Board that I deeply regret. I own my mistakes completely, and I am committed to cooperating with the Board’s independent investigation.」
+
+关于回归：他说离职后看到员工、投资者、商业伙伴和客户要求他回去当 CEO 的呼声，许多人还直接联系他。他写：如果董事会认定他的回归符合股东、员工、公司和美国的最佳利益，「I would be honored to answer these calls and return as CEO。」这是本人的意愿，不是董事会决定。
+
+### 同日稍后：董事长在财报电话会上排除回归（不是宝玉原帖，核实黄仁勋表态时打开）
+
+宝玉转发「支持老黄」几小时后，英伟达召开周二财报电话会。TechCrunch 引述新任董事长 Harvey C. Jones 的原话：11 月 12 日，董事会在披露「personal behavior inconsistent with the company’s code of conduct, standards, and cultural norms」后宣布，黄仁勋自愿辞去总裁、CEO 和董事职务；「The Nvidia board unanimously accepted his resignation and does not intend to reinstate Jensen as CEO。」Jones 还说公司会同时考虑内部和外部的常任人选。Semafor 同日短讯把这次表态概括为排除回归，并转述华尔街日报的报道称，除董事会独立调查外，美国证交会（SEC）正在调查黄仁勋是否违反了投资者信息披露法律——本批未打开华尔街日报原稿，只记下 Semafor 的转述。前一日 CNBC 的匿名消息与这次公开表态方向一致，但现在有了董事长的当场原话，不再只是匿名来源。
+
+### Jeff Bezos 的接班建议
+
+宝玉发了 Bezos 在同一场 Semafor《Silicon Valley & The World》采访里的片段，并写了中文要点。Business Insider 给出的原话是：「If you don't bring Jensen back, I would not hire an outsider. NVIDIA is too complicated.」「I think outside CEOs in complex companies have a vanishingly small chance of succeeding. And so I would always think that's a last resort.」宝玉译成成功机会「小到几乎没有」、外来 CEO 只能当最后一招，与这两句一致。Semafor 同样写：他建议从内部找人，并把外部人选当作 last resort。
+
+该不该请黄仁勋回来，Bezos 没有答。Semafor 写他「didn't know enough of the details」，并引「There's probably a bunch of stuff that happened inside those board meetings and so on that we don't know。」宝玉概括为外人不知道董事会里发生了什么，因而回答不了。关于尊重，Business Insider 引：「Jensen is a remarkable guy who founded and built a remarkable company with a lot of hard work and foresight, And he deserves admiration and respect no matter what, and that will never go away。」与宝玉「靠努力和远见创立并做大了一家了不起的公司……值得钦佩和尊重，『这一点永远不会消失』」一致。
+
+主持人拿亚马逊创始人把 CEO 交给非创始人作比。Business Insider 写，Bezos 认为英伟达的情况和亚马逊「carefully orchestrated」的交接不同，他自己的离职是一次「multi-year planned transition」。宝玉补充了 2021 年交给 Andy Jassy、筹划了好几年这一层；Jassy 的姓名和年份是公开事实，稿件本身只写了多年筹划的交接，没有在已打开的正文里点出 Jassy。
+
+## 关键词（11-18 补）
+
+I would be honored to return, Harvey Jones, does not intend to reinstate, Jeff Bezos, vanishingly small chance, last resort, Liz Hoffman

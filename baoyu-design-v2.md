@@ -137,3 +137,28 @@ baoyu-design, Claude Design, Claude Slides, Claude Dashboard, Design System, Age
 
 - Source: [@dotey](https://x.com/dotey/status/2120377957936152682)（2026-11-11 12:47 北京时间）回复提到 dsh-claude-design 的讨论，给出 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design)，并说「你会回来说牛逼的，不过不是我牛逼」。
 - Captured: 2026-11-12 08:30 SGT @dotey 早批
+
+
+## 追加（2026-11-18 @dotey 早批）：仓库改名为 Open Artifact，架构重做后重新公开
+
+- 有人发现 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) 空了或打不开，求重新开放。[@Jiaxi_Cui](https://x.com/Jiaxi_Cui/status/2122672761332252999) 问「怎么空了」；[@LinearUncle](https://x.com/LinearUncle/status/2122718056535433607) 写出差几天回来库没了，称这对不能订阅 Claude、只能用其他模型做界面的人很重要。宝玉回「回来了」，给出新地址：[@dotey/2122767820018913320](https://x.com/dotey/status/2122767820018913320)（2026-11-18 03:04 北京时间）
+- 新仓：[JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)。本批已打开 README 中英文：旧地址现在 **301 跳转到** open-artifact。README 写明：**Formerly `baoyu-design`。** 许可证改为 [Apache License 2.0](https://github.com/JimLiu/open-artifact/blob/main/LICENSE)（此前笔记里的 v2 是 MIT）。仓库 description 仍写着 "coming soon"，但 README 和目录已是完整项目，不要只看这一行描述。
+- Captured: 2026-11-18 08:30 北京时间 @dotey 早批
+- Confidence: 更名、跳转、许可证和产品形态以已打开的 README 与 GitHub 跳转头为准。宝玉原帖只给了链接和「回来了」，下面的架构说明来自仓库文档，不是他推文里的展开。
+
+### 和 v2 比，改了什么
+
+v2 是「每种 Artifact 类型一个 skill、装进任意本地 Agent」。Open Artifact 把同一批能力重做成一套开放、不绑定任何 Agent 的格式：一个本地 daemon、一个页面框架、一个统一的 `/open-artifact` skill，再为每个 Agent 应用各配一个插件。流程是：你让 Agent 做幻灯片、UI、设计系统或白板，它写出普通文件夹；本地页面用真正的编辑器打开，你可以改标题、留评论、导出；点 “Send to agent”，评论回到该 Agent 的会话。全部在本机运行，不需要账号，也不限定模型或厂商。
+
+类型现在是四种：
+
+| 类型 | 要点 | 导出 |
+|---|---|---|
+| Slides | 1920×1080 演示文稿，含备注、动画、转场、演示模式 | PDF、PPTX、HTML、PNG |
+| Design | 由实时 `.dc.html` 画板组成的无限画布 | PNG、JPEG、PDF、HTML |
+| Design System | 品牌手册（tokens、对比度、字体、组件预览）；Design 和 Slides 可安装它 | — |
+| Whiteboard（新） | 多人共享无限白板：便利贴、形状、手绘、实时光标、计时器 | PNG |
+
+需要 **Node.js 22.18+**（v2 文档里是 20+，Dashboard 要 22+）。推荐用法是先 `npm ci && npm run build`，再 `node scripts/build-plugins.mjs`，然后按应用安装插件（Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、网页版 ChatGPT、DeepSeek Harness 的步骤见 [README.zh-CN.md](https://github.com/JimLiu/open-artifact/blob/main/README.zh-CN.md)）。也可以只把 `skills/open-artifact/` 当 skill 用，或单独跑某一种类型的 CLI。安装后在新会话里用 `/open-artifact slides …`、`/open-artifact design …`、`/open-artifact whiteboard …` 即可。插件会加上 `Artifact`、`ArtifactData`、`ArtifactComments` 三个 MCP 工具。
+
+打开仓库时还能看到 11 月 17 日晚到夜里一串提交（作者 Jim Liu 宝玉），在修 Cursor / Codex / Copilot / ChatGPT 里「页面评论如何回到闲置会话」的细节，例如 Cursor 闲置时要等用户下一轮、Codex 可用 `codex queue` 唤醒。说明公开仓库后仍在密集适配各家 harness，不是只换了个名字。
