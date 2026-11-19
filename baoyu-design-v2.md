@@ -162,3 +162,13 @@ v2 是「每种 Artifact 类型一个 skill、装进任意本地 Agent」。Open
 需要 **Node.js 22.18+**（v2 文档里是 20+，Dashboard 要 22+）。推荐用法是先 `npm ci && npm run build`，再 `node scripts/build-plugins.mjs`，然后按应用安装插件（Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、网页版 ChatGPT、DeepSeek Harness 的步骤见 [README.zh-CN.md](https://github.com/JimLiu/open-artifact/blob/main/README.zh-CN.md)）。也可以只把 `skills/open-artifact/` 当 skill 用，或单独跑某一种类型的 CLI。安装后在新会话里用 `/open-artifact slides …`、`/open-artifact design …`、`/open-artifact whiteboard …` 即可。插件会加上 `Artifact`、`ArtifactData`、`ArtifactComments` 三个 MCP 工具。
 
 打开仓库时还能看到 11 月 17 日晚到夜里一串提交（作者 Jim Liu 宝玉），在修 Cursor / Codex / Copilot / ChatGPT 里「页面评论如何回到闲置会话」的细节，例如 Cursor 闲置时要等用户下一轮、Codex 可用 `codex queue` 唤醒。说明公开仓库后仍在密集适配各家 harness，不是只换了个名字。
+
+
+
+## 11-19 早批跟进：导出时图片丢失的 bug 已修复；有人问更新渠道，他再次指向更名后的仓库
+
+- 有人报 bug：[@Blazeghovo](https://x.com/Blazeghovo/status/2122898867498995817) 说导出时没有把图一起带上，设计稿里有图的部分是空白。宝玉先回「我去修一下」，并建议下次直接在 GitHub 提 issue，因为 X 上很多留言不会推送通知、容易漏掉：[@dotey/2122910686854394150](https://x.com/dotey/status/2122910686854394150)（2026-11-18 12:32 北京时间）。约 10 分钟后回「已经修复了，更新到最新版本即可」：[@dotey/2122913430931906800](https://x.com/dotey/status/2122913430931906800)（12:42）
+- [@genffy](https://x.com/genffy/status/2122244562152571346) 问 baoyu-design 还有没有更新渠道。宝玉回「改名了」，再次给出 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact/)：[@dotey/2123091684141760821](https://x.com/dotey/status/2123091684141760821)（2026-11-19 00:31 北京时间）
+- 另，[@LinearUncle](https://x.com/LinearUncle/status/2122856727649698056) 说马上 clone，但「名字没有以前的霸气」。宝玉回「不需要霸气，好用就好」：[@dotey/2122860185018372350](https://x.com/dotey/status/2122860185018372350)（2026-11-18 09:11 北京时间）
+- Captured: 2026-11-19 08:30 北京时间 @dotey 早批
+- Confidence: bug 的修复声明以宝玉这两条回复为准；本批没有打开 GitHub issue 或相关提交去核对 diff。更名后的地址与前一日笔记一致，本批未再次打开仓库页面。

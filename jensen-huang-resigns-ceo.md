@@ -176,3 +176,33 @@ Sam Altman, Semafor, Yahoo Finance, $105 billion, industry will be fine, CNBC, �
 ## 关键词（11-18 补）
 
 I would be honored to return, Harvey Jones, does not intend to reinstate, Jeff Bezos, vanishingly small chance, last resort, Liz Hoffman
+
+
+
+## 11 月 18–19 日后续（@dotey 11-19 早批）：临时 CEO Kress 接受 Cramer 采访，排除以其他身份回归；马斯克在 DealBook 上把请走黄仁勋比作公牛赶走乔丹
+
+- 宝玉转述 Kress 采访（附约 79 秒片段）：[@dotey/2122883061981282645](https://x.com/dotey/status/2122883061981282645)（2026-11-18 10:42 北京时间），引用自己稍早的 Bezos 接班建议帖
+- 完整采访页（本批未打开视频，只记下检索到的地址）：[Watch Jim Cramer's full interview with Nvidia Interim CEO Colette Kress](https://www.cnbc.com/video/2026/11/17/watch-jim-cramers-full-interview-with-nvidia-interim-ceo-colette-kress.html)（CNBC Mad Money，标注 2026-11-17 7:11 PM EST，约 14 分 15 秒）
+- 核对用稿（已打开正文）：[Nvidia’s Kress faces a divided workforce as some employees push for Huang’s return](https://www.cnbc.com/2026/11/18/nvidia-kress-jensen-huang-return.html)（CNBC，标注 2026-11-18 6:00 AM EST，更新 1:11 PM EST）
+- 宝玉转述马斯克在 CNBC / DealBook 上的表态（附约 205 秒片段）：[@dotey/2123196833358926273](https://x.com/dotey/status/2123196833358926273)（2026-11-19 07:29 北京时间），引用自己白天的 Kress 帖
+- 核对用稿（已打开正文）：[DealBook Summit 2026 live updates](https://www.cnbc.com/2026/11/18/dealbook-summit-2026-live-updates.html)（CNBC 对纽约时报 DealBook Summit 的直播稿，页内更新 2026-11-18 7:35 PM EST）
+- Captured: 2026-11-19 08:30 北京时间 @dotey 早批
+- Confidence: Kress「will not reinstate Jensen」、董事会已接受辞呈、当前重心是增长与员工/客户/股东，已与 CNBC 稿中的引语核对，与宝玉转述一致。Cramer 是否问到「首席技术官 / 形象大使」以及 SEC、商务部、财政部红线，出自宝玉对采访的转述，本批未观看完整访谈，也未在已打开的这篇 CNBC 稿里看到这句提问的逐字记录。马斯克的乔丹比喻、「没有人能真正取代黄仁勋」、工程师忠诚、以及「不认为他对美国不忠」，已与 CNBC 直播稿核对；宝玉还写了供应链、和供应商在韩国/台湾吃路边摊等细节，这些未出现在已打开的直播稿摘要里，本批未观看 205 秒片段，不当作已独立核对。
+
+### 临时 CEO 对 Cramer：不是只排除回到 CEO，而是董事会决定不恢复其职位
+
+宝玉根据采访片段写：Jim Cramer 追问，虽然董事会已表态不会请黄仁勋回归担任 CEO，但考虑到总统当天肯定了他对美国科技的重要价值，在经过彻底调查后（Cramer 认为此前调查并不充分），董事会是否会考虑让他以「首席技术官」或「形象大使」等不触碰 SEC、商务部或财政部红线的其他身份回归。这是宝玉对提问的转述。
+
+对答复，CNBC 11 月 18 日稿引 Kress 在周二接受 Cramer 采访时的原话：「The board has determined that they will not reinstate Jensen.」「We want to grow in terms of everything that we need to do with our employees, our customers, and our shareholders, and that is where we are going to focus moving forward.」宝玉译成毫无回旋余地：黄仁勋已经辞职，董事会接受辞呈，并已明确决定不会恢复他的职位；公司目前要全力向前看、把精力放在员工、客户和股东所需的事情上。与这篇引语一致。稿件还再次引述董事长 Harvey Jones 在财报电话会上的原话：董事会一致接受辞呈，「does not intend to reinstate Jensen as CEO」，与前一日笔记里 TechCrunch 的核对相同。
+
+同一篇 CNBC 稿还写了本批宝玉帖没有展开的周边：周三（11 月 18 日）Kress 主持黄仁勋辞职后的首次全员会，新任董事长 Jones 与负责超大规模和 HPC 业务的 Ian Buck 一同出席；一名匿名出席者称她的信息是 “Let's move forward.” 稿件把请愿签名写成近 20 万、其中逾 1 万自称现任员工，并写英伟达约有 4.2 万名员工——这些是该稿的报道，不是宝玉原帖，也未经本批独立核对。
+
+### 马斯克：把请走黄仁勋比作连胜途中赶走迈克尔·乔丹
+
+宝玉写：正在随总统访问中国的马斯克，在 CNBC 上对主持人 Andrew Ross Sorkin 把英伟达请走黄仁勋比作芝加哥公牛在连胜途中把迈克尔·乔丹踢出球队，「看起来不是聪明的决定」。CNBC 直播稿核对了场景：这是 11 月 18 日纽约时报 DealBook Summit，Sorkin 在纽约主持，马斯克因陪同特朗普赴中国参加亚太经合领导人会议而视频连线。直播稿写他把黄仁勋比作巅峰期的乔丹，并称其为 “one of the most talented entrepreneurs in history”；原话包括在连胜途中把这样的人踢出球队之前 “You gotta think long and hard，” 以及 “There's no one that can really replace Jensen.” 他还提到黄仁勋在英伟达、尤其是工程师中有很强的忠诚度，不少人留下来就是为了和他一起工作。马斯克说黄仁勋 “made some mistakes，” 但并不认为他对美国不忠。
+
+宝玉的中文转述还写：黄仁勋一个人干着好几个人的活，亲自管供应链，会和关键供应商在韩国、台湾一起吃路边摊，有几十年积累下来的关系，也非常懂技术；有人拿到外面更高的报价，也出于对他的个人忠诚拒绝了；要把一个人带来的好处和坏处放在一起权衡，赶走黄仁勋对股东不是好事，「这是个错误」，他公开这么说过，很多人也这么说过。这些细节比直播稿摘要更具体，来源应是宝玉所附的约 205 秒片段，本批没有逐字核对视频。
+
+## 关键词（11-19 补）
+
+Colette Kress, Jim Cramer, will not reinstate, DealBook Summit, Elon Musk, Michael Jordan, Andrew Ross Sorkin
