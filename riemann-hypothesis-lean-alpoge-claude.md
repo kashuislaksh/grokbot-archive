@@ -1,0 +1,64 @@
+# Lean 社区认证 Alpöge 与 Claude 合作的黎曼猜想形式化证明
+
+- 来源（均已打开）：
+  - [@dotey/2124282462343967111](https://x.com/dotey/status/2124282462343967111)（2026-11-22 07:23 北京时间；约 5 分钟讲解视频）。同文稍早一条为 [@dotey/2124282068284699051](https://x.com/dotey/status/2124282068284699051)（07:21），两帖引用同一视频。
+  - [@leanprover/2124159121645801562](https://x.com/leanprover/status/2124159121645801562)（2026-11-21 23:12 北京时间）及联合声明全文：[Lean verification of the Riemann Hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)（页面标注 2026-11-21 13:55；Lean and Mathlib communities，由 Lean FRO 与 Mathlib Initiative 背书）
+  - Levent Alpöge 本人短文：[alpo.ge/remark.pdf](https://alpo.ge/remark.pdf)（PDF 元数据 CreationDate：2026-11-20 07:52:48 EST）；其个人主页 [alpo.ge](https://alpo.ge/)
+  - Andrew Sutherland（MIT）核验页：[Verification files for the Lean proof of the Riemann Hypothesis](https://math.mit.edu/~drew/grh/)（页上写 Announced at alpo.ge/remark.pdf on 20 November 2026；last updated 2026-11-21 12:55 UTC；checks run with Claude Code）
+- Captured: 2026-11-22 08:30 北京时间 @dotey 早批
+- Confidence: 形式化是否被接受，以 Lean FRO / Mathlib 联合声明和已打开的 MIT 核验页为准。Claude 在发现与形式化中的角色，以 Alpöge 本人 PDF 为准；联合声明正文不提 Claude 或 Anthropic。宝玉视频只根据其推文大纲记录，本批下载了视频但自动审看失败，未把口播当作依据。
+
+## 一句话
+
+2026-11-20，Anthropic 的 Levent Alpöge（个人主页同时写 Harvard Society of Fellows junior fellow）发布短文，称与 Claude 一起发现并形式化了黎曼猜想（并写该方法可推出 Dirichlet 意义下的广义黎曼猜想）。次日 Lean 与 Mathlib 社区发表由 Lean FRO 与 Mathlib Initiative 背书的联合声明，认证「命题与证明都是正确的」。宝玉发了一期约 5 分钟讲解视频，把问题本身、为何长期未证、AI 做了什么、以及机器检查通过算不算证明，列为讲解提纲。
+
+## 宝玉的帖
+
+帖文写：2026 年 11 月 20 日，Anthropic 的数学家 Levent Alpöge 宣布，他和 Claude 一起证明了黎曼猜想，交出来的是 1700 万行 Lean 代码。视频（约 299 秒）要讲清楚四件事：黎曼猜想说的是什么、和质数有什么关系；为什么 160 多年没人证出来；AI 在里面做了什么；机器检查全部通过，算不算真的证明了。引用的是 Lean 官方账号转发的联合声明帖。本批未成功审看视频正文，下面不以口播为准。
+
+## Alpöge 本人怎么说
+
+`remark.pdf` 开篇写：他相信自己 working with Claude 发现了黎曼猜想的一个证明；该方法很容易进一步推出所谓 Generalized Riemann Hypothesis，并且他预期再花时间也能推出 Extended Riemann Hypothesis。他又写：Claude and I have also formalized the arguments without assumptions。形式化打包在 [alpo.ge/lean.tar.gz.part01](https://alpo.ge/lean.tar.gz.part01) 至 part14（本批未下载这些分卷）。
+
+过程上，他说近几个月与 Claude 一起工作，临近终点时 Claude 远远超过了他；他负责把问题引导到与玩具模型类比的正确情境，随后的进展让他感到震惊。文中举的一个技术细节：在 Stepanov 于函数域上处理 Riemann 的论证里会用到带重数的除子；为了在自守的语言里重现类似技巧，他们转而考虑链式 theta lift；对长度为 X 的 von Mangoldt 和，Claude 建议的链式长度为 √X。他强调论证目前极长，形式化已经完成，但在他看来这只是第一步，打算继续理解、讲解并写出可读文本，且直觉上论证会被大幅简化。
+
+关于宣布方式：他认为不宜先贴出海量难以阅读的「slop」（脚注里他写自己曾生成 250,000+ 页），所以决定只交出 Lean。文中还写，这件事在周日深夜到位后，他向 Dario 发消息询问能否宣布。致谢名单包括 Manjul Bhargava、Peter Sarnak 等数学家，以及 David Dohan、Ben Michel 等同事；他也提到受益于 OpenAI 方面一些数学工作的品味。PDF 本身几乎不写「1700 万行」这个数字，该数字来自随后的社区声明与宝玉转述。
+
+个人主页标题行写：pt&rl, anthropic, pbc / junior fellow, harvard sof，正文有 “hi from anthropic!”。这支持宝玉「Anthropic 的数学家」的说法；联合声明未写所属机构。
+
+## Lean FRO / Mathlib 联合声明（2026-11-21）
+
+声明说：11 月 20 日 Alpöge 发布了作为 Lean 库的黎曼猜想证明，comprising 17 million lines of code；库直接只依赖 Mathlib。社区「完全有信心」该证明正确，并祝贺他。声明按 [xenaproject 2026-11-12 的四条标准](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)（本批未打开该博文，只根据本声明的转述记录）逐条认证：
+
+1. **命题正确**：该命题是 Mathlib 的 `RiemannHypothesis`，已经过 Lean 与数论专家仔细审看。
+2. **库能正确编译**：已有数十人报告编译成功，并得到同一份 raw proof export；无报错或构建失败。
+3. **代码证明的就是这条命题**：社区另加了一个只导入 Mathlib、单独隔离命题的文件，用 `comparator` 和 `con-leche --compare` 两个独立工具对照，确认 Alpöge 库证明的定理正好是 Mathlib 中的那条。
+4. **Lean 证明有效**：导出的 raw proof 经过多个证明检查器，包括 Lean 官方 kernel、`con-leche` 和 `con-ron`，以及若干用不同语言实现的第三方检查器。声明称 `con-leche` 和 `con-ron` 带有相对于集合论的形式化证明，说明它们不能接受错误证明，从而回应「Lean 逻辑本身可能有漏洞」的担心。这些检查跑在惰性的 export 上，接触不到证明源码里假设存在的恶意代码。总览指向 MIT 核验页。
+
+声明最后说，期待数学共同体接下来解释这个证明里的新想法。正文从头到尾不提 Claude、Anthropic 或任何模型名称。
+
+## MIT 核验页上的数字，以及和声明的时间差
+
+Sutherland 的页面（标注 last updated **2026-11-21 12:55 UTC**，早于联合声明页上的 13:55）给出更细的检查表，并写明结果以该时间为准、未完成的检查会再更新。本批打开时页面上的要点包括：
+
+- 175,187 个模块在 Lean v4.33.1、Mathlib v4.33.1 下全部编译通过，零错误。
+- 提交的 `Main.lean` 里五个定理的 `#print axioms` 只有 `propext`、`Classical.choice`、`Quot.sound`；环境中 15 个公理都在 `Init`，没有在 Lean core 之外另声明公理。
+- 8,322 个 Mathlib 与 378 个依赖的 `.olean` 与官方缓存字节级一致。
+- `leanchecker` 对全部模块做 kernel replay：175,187 / 175,187，零拒绝。
+- 独立 Rust kernel **nanoda** 接受完整 export（80 线程约 27 分 42 秒）。
+- **con-leche `master`**（`cd2eceab`）在 `--verified` 模式下接受 1,468,418 个声明；其 `--compare` 确认五个定理都由该解给出。
+- **lean4lean** 对已编译模块全部通过；其中 5 个模块在默认步数限制下超时，提高限制后通过。
+- 页在 12:55 UTC 时写：Lean 默认 / paranoid kernel 对 export 的检查、以及 `lake comparator`（Lean v4.36.0）仍在进行。
+- 随 Lean v4.36.0 捆绑的 con-leche 与 con-ron：**declined**（exit 2，页上写这不是 rejection），原因是旧二进制不支持证明里的一个 reflexive inductive type；而上面的 con-leche `master` 可以。这一点与稍后联合声明里「包括官方 kernel、con-leche 和 con-ron」的表述不完全同步。本批没有在声明发布后再刷新 MIT 页，也没有重跑这些检查器，因此只并记两个时间戳上的文字，不判断后来是否补跑了捆绑版或 master 版。
+
+五个被核验的定理（挑战文件只导入 Mathlib，表述取自该页）是：Mathlib 自己的 `RiemannHypothesis`（ζ 的非平凡零点实部为 1/2；排除 `s = 1`，因为 Mathlib 在极点处给了约定值）；同一命题的展开写法；所有 Dirichlet L 函数在 Re s > 1/2 处非零（平凡特征在 s = 1 的极点除外）；临界带内的零点都在临界线上；以及通常陈述 GRH 时用的本原特征形式。页上写明：这里的「GRH」指 **Dirichlet L 函数**（所有模、所有特征）；Dedekind zeta、Hecke L 以及一般的自守 L 函数不在已检查的命题里。这与 Alpöge 文中「方法很容易推出 GRH、并预期将来能到 ERH」应分开读：社区核验的范围以挑战文件里的五条为准。
+
+该页还把证明与独立形式化 kimihiro64/Robin1984 合并，得到不提及 zeta、也不另加假设的 Robin 不等式与 Lagarias 不等式，作为不依赖 Mathlib 对 zeta 定义的算术后果检查。合并 export 约 61.75 GB；页上写若干独立 kernel 已接受，`lake comparator` 在 12:55 UTC 时仍在跑。其他 caveat 包括：构建在未沙箱的云机器上进行，且是直接调用 `lean` 而不是完整的 `lake build`；每文件 `.olean` 哈希会依赖构建路径；独立 kernel 检查的是 export，作者本人尚未把该 export 的哈希与一次沙箱 `lake build` 的产物对照。
+
+## 「机器检查通过，算不算证明了」
+
+联合声明的立场是：在上述四条标准下，命题和证明都被认证为正确。Alpöge 自己则把目前的形式化看成「先交出机器可检查的论证」，并承认自己尚未掌握其周围一大片数学，打算再写出人能读的文本。换言之，社区认证的是 **Lean 相对 Mathlib 定义、并经多个 kernel 检查的形式化证明**；它不等于一篇已被人消化、简化后的传统数学论文。宝玉把这个问题列为视频的第四点，本批没有视频口播可引。
+
+## 关键词
+
+Riemann Hypothesis, Generalized Riemann Hypothesis, Lean, Mathlib, Lean FRO, Levent Alpöge, Claude, Anthropic, formal verification, con-leche, nanoda, Andrew Sutherland

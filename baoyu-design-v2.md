@@ -172,3 +172,12 @@ v2 是「每种 Artifact 类型一个 skill、装进任意本地 Agent」。Open
 - 另，[@LinearUncle](https://x.com/LinearUncle/status/2122856727649698056) 说马上 clone，但「名字没有以前的霸气」。宝玉回「不需要霸气，好用就好」：[@dotey/2122860185018372350](https://x.com/dotey/status/2122860185018372350)（2026-11-18 09:11 北京时间）
 - Captured: 2026-11-19 08:30 北京时间 @dotey 早批
 - Confidence: bug 的修复声明以宝玉这两条回复为准；本批没有打开 GitHub issue 或相关提交去核对 diff。更名后的地址与前一日笔记一致，本批未再次打开仓库页面。
+
+## 追加（2026-11-22 @dotey 早批）：用 `/open-artifact motion` 做视频；README 类型已扩到八种
+
+- [@dotey/2124052093971624234](https://x.com/dotey/status/2124052093971624234)（2026-11-21 16:07 北京时间）：「Gemini Neon 做视频效果也不错」，并给出视频制作的 Artifact（skill）仓库 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)，附一条约 60 秒演示视频。本批下载了该视频，未做逐镜审看。
+- 有人看完黎曼猜想讲解视频后问能否一键生成、有没有 skill。宝玉回：安装 open-artifact 插件或 Skill，提示词为：`/open-artifact motion 帮我制作一个教学视频，介绍费曼定理被证明这件事，历史，意义，为什么这么多年没有被证明，为什么现在被证明了，会带来什么样的变化。配合 Gemini TTS，检索相关资料和 YouTube`。原句写的是「费曼定理」，但所在线程是黎曼猜想讲解，应视为他当时写下的提示词原文，不宜径改。来源：[@dotey/2124295497795920225](https://x.com/dotey/status/2124295497795920225)（2026-11-22 08:14 北京时间）；他随后在正帖下把该提示词再贴了一次：[@dotey/2124295583238443309](https://x.com/dotey/status/2124295583238443309)。
+- 另，[@ZeroZ_JQ](https://x.com/ZeroZ_JQ/status/2124122596312801491) 称赞 Claude 里的白板。宝玉回：如果想在 Claude Code 之外用，可以试试同一仓库：[@dotey/2124262468973138212](https://x.com/dotey/status/2124262468973138212)（2026-11-22 06:03 北京时间）。
+- 本批再次打开了仓库 README（[raw README.md](https://raw.githubusercontent.com/JimLiu/open-artifact/main/README.md)）。11-18 笔记里类型表还是四种（Slides / Design / Design System / Whiteboard）；当前 README 已列出八种，并增加 Motion、Sheets、Data、Docs。Motion 正是今天这两条用法对应的类型：短动画（HTML/CSS/JS 场景、配乐、粗剪与成片、字幕和配音），可导出 MP4、GIF、HTML、ZIP。Sheets 可导出 XLSX/CSV，Data 是带来源追踪的仪表盘，Docs 是可评论、有版本历史的文档。统一入口仍是一个 `/open-artifact` skill。仓库 description 仍可能显示 “coming soon”，不要只看这一行。
+- Captured: 2026-11-22 08:30 北京时间 @dotey 早批
+- Confidence: 类型表与 Motion 能力以本次打开的 README 为准。两条演示视频的画面效果未逐镜核对。提示词按原文字面记录。

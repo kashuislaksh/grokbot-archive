@@ -31,3 +31,9 @@ AGENTS.md, git worktree, Claude Code, Codex, 磁盘清理, BaoCut
 - 宝玉：以前也想能不用就不用；但并行任务一多、又要不互相干扰，还是绕不开。
 - 云端并行替代不了本机：环境不全、很多功能验不了；云端成本也高。
 - 与上文「用完必须清」不矛盾：该用时用，收尾仍按 AGENTS.md 删干净。
+
+## 追加 2026-11-22 上午：不同模型不必拆成多个 AGENTS.md 文件，先在同一文件里分流
+
+- Source: [@gantrols](https://x.com/gantrols/status/2123742014802169858) 问，不同模型是否需要不同的 Agents.md，有没有类似 `Agents.gpt-6-2-astra.md`、`Agents.claude-opus-5-5.md`、`Agents.gemini-4-neon.md` 的机制。宝玉回「AGETNS.md 里面分流一下」（原文如此，当是 AGENTS.md 的笔误）：[@dotey/2123996375117627865](https://x.com/dotey/status/2123996375117627865)（2026-11-21 12:26 北京时间）。
+- 只是一句实践建议，没有展开分流写法。
+- Captured: 2026-11-22 08:30 北京时间 @dotey 早批
