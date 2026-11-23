@@ -26,6 +26,16 @@
 
 有人说 AGY 落后太多，已放弃，等开放给其他 Agent。宝玉回「据说下月初开放？」。这是询问口气的传闻，不是官方排期。
 
+
+## 11-23 @dotey 早批补：仍未在 App Store 搜到官方手机客户端；跨 Workspace 授权不是因为没开 Turbo
+
+- [@Waizedai](https://x.com/Waizedai/status/2124104626219942307) 前一日说 AGY 手机客户端早就有了，也可以用手机浏览器加到主屏幕。宝玉回「请问 AGY 的手机客户端在哪呢？我确实没搜到」，并附两张 Mac App Store 截图。[@dotey/2124334717587607964](https://x.com/dotey/status/2124334717587607964)（2026-11-22 10:50 北京时间）。本批已打开这两张图：分别搜索「antigravity」和「google antigravity」，筛选项在「iPhone 与 iPad App」。结果主要是第三方应用（如 Antigravity - Guide Code AI、Mobile IDE for Antigravity AI，以及名为 AntigravityConnect V2 Battery 的电池类应用等），「google antigravity」结果里出现的 Google AI Edge Gallery 也不是 Antigravity 官方客户端。截图本身不能证明商店里绝对没有官方 App，只说明他按这两个词在该分类下没有搜到看起来像官方产品的应用。
+- [@hflihongwei](https://x.com/hflihongwei/status/2124470220534546618) 认为授权是因为没开 Turbo，并附截图。宝玉回：「开了的，是因为跨 workspace 读取文件。」[@dotey/2124547398609310127](https://x.com/dotey/status/2124547398609310127)（2026-11-23 00:55 北京时间）。这与前一日「Turbo 下仍可能每个文件弹一次」一致。
+- 同线程里 [@Seedoee](https://x.com/Seedoee/status/2124353485797999095) 说定时器有时会一直转、卡住进程（很少触发，难以描述）。宝玉只问「有截图吗？」[@dotey/2124355209425993913](https://x.com/dotey/status/2124355209425993913)（12:12）。本批未见后续截图。
+- 他转发并称赞 [@realWeZZard](https://x.com/realWeZZard/status/2122627855880430016) 的长文《9 招让你的 Antigravity CLI 不那么难用》，回「专业👍」。完整转述见 `wezzard-antigravity-cli-nine-tips.md`。
+- Captured: 2026-11-23 08:30 北京时间 @dotey 早批
+- Confidence: 手机客户端仍以他的搜索截图和口头询问为准，本批没有登录 App Store 或官方站点做穷尽检索。授权原因以宝玉自己的说明为准。
+
 ## 关键词
 
 Antigravity, Gemini 4 Neon, Varun Mohan, prompt cache, quota reset, PWA, workspace permissions, Shengzhe

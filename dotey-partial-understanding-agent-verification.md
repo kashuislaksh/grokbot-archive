@@ -26,6 +26,11 @@ Goedecke 的原意是：在大型、高流动的代码库里，局部理解不�
 
 这和前一日 Claude Code「机器做绝大多数阅读、人只在高风险处签字」、以及同批「目标 → 验收 → 改进」可以对着看：局部理解是前提，验证和证据才是可扩展的质量来源。相关：anthropic-solving-code-review.md、dotey-give-ai-goals-and-acceptance.md。
 
+
+## 11-23 @dotey 早批补：同一套证据思路，已写成五条完整清单
+
+次日宝玉又发了一篇更完整的验证经验：《Agent 说「验证完了」，怎么才能真的信它？》。其中第四条（截图、录屏、HTML 报告；修 bug 交前后对比；模拟 API 数据出多场景截图）和第五条（PR 要小、人只盯 P0/P1 尤其是安全和性能）与本文后半部分是同一套做法，并补上了不要依赖对抗式验证、先给标准再给验收环境、动手前用原型和方案文档验方向。完整转述见 `dotey-agent-verification-five-practices.md`。
+
 ## 关键词
 
 局部理解, Sean Goedecke, Naur, 自动化测试, Code Review, Agent 截图, 验证

@@ -20,6 +20,11 @@
 
 可与既有的目标—验收循环笔记对照：`dotey-give-ai-goals-and-acceptance.md`。
 
+
+## 11-23 @dotey 早批补：同一作者谈 Vibe Coding 的控制感转移
+
+宝玉又转发了工业聚另一条长帖：Vibe Coding 之后感到失控，其实是先放弃微观确定性控制、再在宏观概率性编程里重建掌控；开发者失去的是代码细节枷锁，得到的是程序抽象性质。完整转述见 `guyingjie-vibe-coding-macro-control.md`。
+
 ## 关键词
 
 human-in-the-loop, loop engineering, automation, coding agents, verification, 工业聚, omarsar0

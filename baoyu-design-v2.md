@@ -181,3 +181,15 @@ v2 是「每种 Artifact 类型一个 skill、装进任意本地 Agent」。Open
 - 本批再次打开了仓库 README（[raw README.md](https://raw.githubusercontent.com/JimLiu/open-artifact/main/README.md)）。11-18 笔记里类型表还是四种（Slides / Design / Design System / Whiteboard）；当前 README 已列出八种，并增加 Motion、Sheets、Data、Docs。Motion 正是今天这两条用法对应的类型：短动画（HTML/CSS/JS 场景、配乐、粗剪与成片、字幕和配音），可导出 MP4、GIF、HTML、ZIP。Sheets 可导出 XLSX/CSV，Data 是带来源追踪的仪表盘，Docs 是可评论、有版本历史的文档。统一入口仍是一个 `/open-artifact` skill。仓库 description 仍可能显示 “coming soon”，不要只看这一行。
 - Captured: 2026-11-22 08:30 北京时间 @dotey 早批
 - Confidence: 类型表与 Motion 能力以本次打开的 README 为准。两条演示视频的画面效果未逐镜核对。提示词按原文字面记录。
+
+## 追加（2026-11-23 @dotey 早批）：原型与设计系统入口；和旧版 baoyu-design 的差别；Motion 做不到本机 TTS/STT
+
+- 有人问能不能拿来做功能原型。宝玉回：可以，用 `/open-artifact design` 就可以做原型。[@dotey/2124365774450045077](https://x.com/dotey/status/2124365774450045077)（2026-11-22 12:54 北京时间），回复 [@flying_crp/2124332816209256614](https://x.com/flying_crp/status/2124332816209256614)
+- 接着被问会不会继承项目已有的设计系统和主题。宝玉回：用 `/open-artifact design-system` 导入一次设计系统就好了。[@dotey/2124374055994229104](https://x.com/dotey/status/2124374055994229104)（13:26）
+- [@andreyin1998](https://x.com/andreyin1998/status/2124318032092926077) 问「以后就用这个，不用 baoyu-design 了对吧？」宝玉回「对的」。[@dotey/2124318593425019366](https://x.com/dotey/status/2124318593425019366)（09:46）
+- [@LAg72650057](https://x.com/LAg72650057/status/2124437403670888691) 问这个和之前开源的 claude-design、baoyu-design 有什么区别。宝玉回：「以前是 claude design 打 patch 能本地运行，现在是照着它 vibe coding 实现。」[@dotey/2124546589926850634](https://x.com/dotey/status/2124546589926850634)（2026-11-23 00:52 北京时间）
+- 他转发 [@huqinyiyayuguan/2124362100541968578](https://x.com/huqinyiyayuguan/status/2124362100541968578)：有人已在 Claude Code 客户端接第三方 API，使用 Claude Design，并指向 Open Artifact。[@dotey/2124370621446459447](https://x.com/dotey/status/2124370621446459447)（13:13）
+- 在昨日 motion 提示词线程下，有人问这是否比 baocut 里做视频的提示词更好用。宝玉回：「这个只能做动画，没有能力使用本机 tts/stt 等模型。」[@dotey/2124420184366846399](https://x.com/dotey/status/2124420184366846399)（16:30），回复 [@binchenWLB/2124414177922207781](https://x.com/binchenWLB/status/2124414177922207781)。这是对 Open Artifact Motion 能力边界的说明，不是对 baocut 的对比评测。
+- Captured: 2026-11-23 08:30 北京时间 @dotey 早批
+- Confidence: 命令与「和旧版的差别」以宝玉原话为准。本批没有再次打开 GitHub README。Motion 不能调本机 TTS/STT 是他的能力说明；文中提到的 Gemini TTS 是另一种用法，不要混成「完全不能配音」。
+
