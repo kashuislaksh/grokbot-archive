@@ -39,3 +39,33 @@
 ## 关键词
 
 Antigravity, Gemini 4 Neon, Varun Mohan, prompt cache, quota reset, PWA, workspace permissions, Shengzhe
+
+
+## 续：再次重置额度；Pro 可在 Antigravity 用 Carbon；Argon 独立额度并入统一桶（2026-11-24 早批）
+
+- [@dotey/2124998487221694583](https://x.com/dotey/status/2124998487221694583)（2026-11-24 06:48 北京时间），引用 [@_mohansolo/2124960419429458207](https://x.com/_mohansolo/status/2124960419429458207)（Varun Mohan，2026-11-24 04:16 北京时间），并附两张截图
+- 补充：[@dotey/2125001715346714894](https://x.com/dotey/status/2125001715346714894)（07:01），引用 [@_mohansolo/2124971131312734707](https://x.com/_mohansolo/status/2124971131312734707)
+- 使用感受：[@dotey/2124909729667547197](https://x.com/dotey/status/2124909729667547197)（00:55）、[@dotey/2124911893814927660](https://x.com/dotey/status/2124911893814927660)（01:04），回复 [@arkuy99](https://x.com/arkuy99)
+- Captured: 2026-11-24 08:30 北京时间 @dotey 早批
+- Confidence: 额度重置、Pro 在 Antigravity 可用 Carbon、Hydrogen 对所有用户开放、取消 Pro 单独的 Argon 额度桶并入统一 Gemini 桶，均来自 Varun 原帖，宝玉为转述。Gemini 网页还不能用 Carbon，以宝玉截图和口头判断为准，本批未登录他的账户复核。模型体验是个人判断。
+
+### Varun 宣布的产品变化
+
+Varun 写：因为「upgrading models across tiers」，Antigravity 上所有人的 Gemini 额度都会重置。付费 Pro 现在可以使用 Carbon；Hydrogen「as promised」对所有用户开放；并说继续用 Neon 做 swarm。随后他补充：付费 Pro 用户将取消单独的 Argon 额度桶，这部分容量并入总的 Gemini 桶，因此也可以把额度更多地用在 Argon、Carbon，以及「最重要的」Neon 上。
+
+宝玉转述为：Antigravity 又重置额度了；Gemini Pro 订阅从 Antigravity 可以使用 Carbon，但 Gemini 网页似乎还不行；所有 Gemini 模型额度已统一，不用 Argon 就可以把额度更多地用在 Carbon、Neon 等模型上。
+
+### 本批已打开的两张截图
+
+1. Antigravity 欢迎页（账号显示名 Junmin）。模型列表里可以看到 Gemini 4 Neon High（已勾选）、Carbon Medium（标 New）、Argon Medium（Leaving Soon）、Hydrogen Medium（New）、Orchestrator（Neon Extra…）、Gemini 3.8 Flash（Leaving Soon），以及 Claude Opus 5.5、Claude Sonnet 5.5、GPT-OSS 120B。Usage 面板里 Gemini Models 与 Claude and GPT models 的 Weekly / 5h limit 都显示 **100% left**，与「刚刚重置」一致。
+2. Gemini 网页「Where should we start?」的模型菜单：Auto、Everyday help（4 Hydrogen）、Deeper analysis（4 Neon，已勾选）、Code & complex work（4 Carbon）带锁图标。这与「网页还不能用 Carbon」的判断一致。
+
+这使 [gemini-4-carbon-release.md](gemini-4-carbon-release.md) 里「Pro 和 Ultra 都能用 /swarm，只是 Pro 选不到 Carbon」这条 11 月中旬的观察，至少在 Antigravity 里已经过时；网页端是否随后放开，本批没有再核。
+
+### 使用感受（个人判断）
+
+[@arkuy99](https://x.com/arkuy99/status/2124829661356241321) 觉得 Neon「一般般，远不如 opus」，并猜测 Gemini 最近受关注主要是因为优惠价和赠送。宝玉回：「Neon 不如 Opus 5.5，但一般的任务用起来还不错。」对方又说 Carbon 还不错、继承了 Gemini 3.1 Pro 的「宏大架构观」，宝玉回：「Carbon 写作特别好。」
+
+## 关键词（11-24 补）
+
+Carbon, quota unification, Argon bucket, Hydrogen, Varun Mohan

@@ -50,3 +50,10 @@ Antigravity 同时预览了 `/swarm`：一句话把当前对话变成协调员�
 
 - 详见 [gemini-4-hydrogen-release.md](gemini-4-hydrogen-release.md)
 - Google 于 2026-11-12 发布 Hydrogen，定位为日常写代码和跑 agent 的快省执行层，API 免费层可用；付费价每百万 Token $1.50 / $7.50，无引入期。官方建议与 Carbon 搭配，Antigravity 新加 Orchestrator 在同一会话里切换模型。
+
+
+## 续：Gemini Pro 可在 Antigravity 使用 Carbon；网页端仍像未放开（2026-11-24 早批）
+
+上文「Pro 选不到 Carbon」的观察已经过时，至少在 Antigravity 里是如此。2026 年 11 月 24 日，Varun Mohan 宣布付费 Pro 可在 Antigravity 使用 Carbon，并把原先单独的 Argon 额度并入统一 Gemini 桶。宝玉同时指出，Gemini 网页的 Carbon 选项仍带锁。截图、额度重置和统一额度的细节见 [antigravity-quota-pwa-permissions.md](antigravity-quota-pwa-permissions.md)。
+
+宝玉的使用判断：Carbon「写作特别好」；Neon「不如 Opus 5.5，但一般的任务用起来还不错」。

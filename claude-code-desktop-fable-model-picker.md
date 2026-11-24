@@ -22,3 +22,14 @@ Claude Code Desktop 开新任务卡时，现在可以点选模型；以前新任
 ## 后续补充（2026-10-22 云端执行）
 
 - [@dotey](https://x.com/dotey) ([status/2113067847429632059](https://x.com/dotey/status/2113067847429632059))：部分任务可走云端，前提是项目已在 GitHub 且连上 GitHub connector；并行更易，工具不如本地全。详见 `claude-code-desktop-cloud-tasks-github.md`。
+
+
+## 续：桌面侧栏改成 Tab 布局（2026-11-24 早批）
+
+- Source: [@dotey/2125005958762172419](https://x.com/dotey/status/2125005958762172419)（2026-11-24 07:17 北京时间），引用官方 [@ClaudeDevs/2124978802006851961](https://x.com/ClaudeDevs/status/2124978802006851961)（2026-11-24 05:30 北京时间）
+- Captured: 2026-11-24 08:30 北京时间 @dotey 早批
+- Confidence: 功能与推送范围以 @ClaudeDevs 原帖为准。本批未打开官方 changelog 页面，也未在本机安装包上复核。
+
+官方说明：Claude Code 桌面版重新设计了侧栏。Files、Changes、Terminal 和其他工具现在作为 Tab 开在会话旁边；仍可以把某个 Tab 拖开以便同时看几块，或弹出成独立窗口。先在 Mac 推送，Windows 和 Linux「coming soon」。
+
+宝玉的评语是：「终于把混乱的浮动面板换成 Codex 那样的 Tab 布局了。」

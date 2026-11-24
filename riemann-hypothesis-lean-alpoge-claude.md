@@ -62,3 +62,9 @@ Sutherland 的页面（标注 last updated **2026-11-21 12:55 UTC**，早于联�
 ## 关键词
 
 Riemann Hypothesis, Generalized Riemann Hypothesis, Lean, Mathlib, Lean FRO, Levent Alpöge, Claude, Anthropic, formal verification, con-leche, nanoda, Andrew Sutherland
+
+
+## 相关后续（2026-11-24 早批，非证明本身）
+
+- 宝玉在次日发了 P / NP 入门讲解，见 [dotey-p-vs-np-explainer.md](dotey-p-vs-np-explainer.md)。
+- Meta CAIO Alexandr Wang 把这次形式化证明当作《Superintelligence is Arriving》一文的智力转折点，见 [alexandr-wang-superintelligence-is-arriving.md](alexandr-wang-superintelligence-is-arriving.md)。这是立场文章，不是对证明的新鉴定。

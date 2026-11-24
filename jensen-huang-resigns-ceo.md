@@ -206,3 +206,45 @@ I would be honored to return, Harvey Jones, does not intend to reinstate, Jeff B
 ## 关键词（11-19 补）
 
 Colette Kress, Jim Cramer, will not reinstate, DealBook Summit, Elon Musk, Michael Jordan, Andrew Ross Sorkin
+
+
+## 续：董事会恢复黄仁勋总裁、CEO 和董事职务（2026-11-24 早批）
+
+- 宝玉长帖：[@dotey/2124900260925296807](https://x.com/dotey/status/2124900260925296807)（2026-11-24 00:17 北京时间），引用 [@nvidianewsroom/2124865060397019480](https://x.com/nvidianewsroom/status/2124865060397019480)，并附官方新闻稿截图
+- 官方公告（本批已打开正文）：[NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)（页面标注 November 23, 2026）
+- 同批讲话转写：[@dotey/2125005196648431731](https://x.com/dotey/status/2125005196648431731)（2026-11-24 07:14 北京时间），引用 [@ECalifornians/2124987581150728652](https://x.com/ECalifornians/status/2124987581150728652) 的视频并附中译。约三分钟前还有一则几乎相同的帖 [@dotey/2125004363961602165](https://x.com/dotey/status/2125004363961602165)，时间线里只留下后一则，按后一则为准。
+- Captured: 2026-11-24 08:30 北京时间 @dotey 早批
+- Confidence: 复职、职务范围、即刻生效、全票通过、Jones 留任董事长、Kress 结束临时 CEO、调查继续、新设国家安全与出口管制委员会、开始招聘首席合规官、以及「听取美国政府高层意见后认为不构成国家安全风险」，已与 11 月 23 日官方新闻稿核对。宝玉写「董事会 11 月 22 日宣布」「离辞职只隔了 10 天」——按官方稿日期是 11 月 23 日，距 11 月 12 日辞职公告为 11 天；「10 天 / 22 日」可能指董事会作出决定的日期，本批没有看到单独的 22 日公告。辞职前的调查与报道时间线是宝玉的综述，多已见于本文前几节和 [jensen-huang-affair-board-investigation.md](jensen-huang-affair-board-investigation.md)，本批没有重新打开纽约时报、CNBC 或维基百科条目去逐条复核。黄仁勋回到公司第一天的讲话以宝玉中译为准，不是公司新闻稿。
+
+### 官方公告里有什么
+
+新闻稿说，董事会在与黄仁勋多次面谈后，对他的坦诚和领导能力感到满意，**全票通过**，即刻恢复其总裁、首席执行官和董事职务。作出决定的过程中，董事会「received input from senior levels of the United States government」，并据此相信复职「poses no national security risk」。
+
+人事安排：
+
+1. 黄仁勋恢复总裁、CEO 和董事职务。
+2. Harvey C. Jones 继续担任董事长。Colette Kress 不再兼任临时 CEO，继续担任 CFO。Jones 感谢她在代理期间的工作。
+3. 针对「他成为外国情报行动目标」报道而成立的、仅由独立董事组成的调查委员会继续工作到结束；委员会已聘请独立律师。黄仁勋表示支持并配合。
+4. 董事会近期新设「国家安全与出口管制委员会」（National Security and Export Control Committee），同样只由独立董事组成，负责监督贸易合规和国家安全风险。新闻稿写：该委员会正在聘请有国家安全经验的律师，再由律师聘请国家安全方面的顾问。
+5. 公司开始招聘新的首席合规官（Chief Compliance Officer），负责全公司合规，向提名与公司治理委员会汇报。
+6. 英伟达将继续配合正在进行的政府调查和问询。新闻稿没有点名是哪些调查。
+
+黄仁勋在公告中的书面表态大意是：很荣幸回到英伟达，以最大的谦卑和重新的承诺承担这一责任；感谢董事会、Jones、Kress 和领导层，也感谢员工、股东、业界和全球伙伴，尤其感谢家人。原文收在「I can't wait to get back to work。」
+
+这使本文前几节以及 11-19 节里 Kress「will not reinstate Jensen」、Jones「does not intend to reinstate Jensen as CEO」的公开表态成为过时状态；调查本身并未宣告结束。
+
+### 宝玉补充的时间线（综述，不是本批新核的原稿）
+
+他按时间顺序列了辞职前后的节点：纽约时报 10 月 29 日关于中国籍女子与情报机构的报道、11 月 8 日董事会成立独董调查委员会及他承认婚外情、11 月 11 日关于英伟达女高管的后续报道、11 月 12 日辞职、11 月 17 日他在 X 上表示若对股东有利愿意回来而当天董事长在财报电话会上说不打算让他复职、11 月 18 日 CNBC 转述全员大会上「个人行为和不够坦诚」、以及特朗普 11 月 20 日公开希望他得到「第二次机会」。这些大多已在前文各节出现。文末他还转述维基百科汇总：美国商务部和司法部 11 月 16 日联合声明称，商务部从 2024 年起调查 Megaspeed，司法部已在主导一项刑事调查；英伟达 2025 年 6 月已把 Megaspeed 列入「不卖货」名单。这些本批未打开原声明，只保留转述。
+
+### 回到公司第一天的讲话（宝玉中译）
+
+宝玉给这段视频配的中文是：
+
+「周一快乐！谢谢，今天是，是我上班的第一天。我没有电脑，所以 IT 部门会给我一台新的。希望显卡是 RTX 的。……我想感谢你们所有人。我非常抱歉，让你们经历这一切。让你们所有人经历这一切，我非常抱歉。我犯了一些非常严重的错误。然后，嗯，我会努力回归，好吗？谢谢。……感谢大家给我第二次机会。这一次，我会成为一名更好的 CEO。」
+
+他引用的原帖来自 @ECalifornians。该账号英文配文声称《纽约时报》报道了复职当天不经提醒接触女员工、全员被迫喊「Jensen」——拼写（Jesnsen）和情节都很像讽刺或段子。本批未找到对应的纽约时报报道，只采用视频里的讲话转写，不采用这条配文当作新闻。
+
+## 关键词（11-24 补）
+
+reinstated, Harvey Jones, Colette Kress, National Security and Export Control Committee, Chief Compliance Officer, no national security risk
