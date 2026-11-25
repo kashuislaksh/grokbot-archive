@@ -19,3 +19,12 @@ Claude Code 公开人物动向 + 一线工程师对实验室偶像化/创业勇�
 
 ## 关键词
 Thariq Shihipar, Claude Code, Anthropic exit, SOTA Wives, Multiverse, YC
+
+
+## 续：Arfur Grok 称其已加入 OpenAI（2026-11-25 早批）
+
+- Source: [@dotey/2125355874491269226](https://x.com/dotey/status/2125355874491269226)（2026-11-25 06:28 北京时间），引用 [@ArfurGrok/2125341934071787696](https://x.com/ArfurGrok/status/2125341934071787696)（2026-11-25 05:32 北京时间）；该帖又引用同一账号 10 月 23 日的离职报道 [@ArfurGrok/2113781170253308276](https://x.com/ArfurGrok/status/2113781170253308276)
+- Captured: 2026-11-25 08:30 北京时间 @dotey 早批
+- Confidence: 这是人员流动报道，不是当事人或 OpenAI 的公开确认。宝玉配图看起来是 LinkedIn 资料页（头像、地点 San Francisco、500+ connections，职位行写 Member of Technical Staff at OpenAI）。本批检索了 from:trq212 自 2026-11-23 起的帖，未见他本人宣布去向。先前笔记已记录他 10 月底离职、上 SOTA Wives 时称先歇一阵，当时未正面说下一站。
+
+宝玉的表述是：「既 Cat Wu 之后，前 Claude Code 团队成员 Thariq 也加入了 OpenAI。」若属实，这是约一个月内第二位从 Claude Code 核心圈子进入 OpenAI 的公开人物（Cat Wu 去向是 OpenAI Core Products 的产品负责人，见 [cat-wu-leaves-anthropic.md](cat-wu-leaves-anthropic.md)）。本条只记录现有公开信源和截图文字，不以未确认的招聘岗位或团队归属作推断。

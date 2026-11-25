@@ -68,3 +68,22 @@ Riemann Hypothesis, Generalized Riemann Hypothesis, Lean, Mathlib, Lean FRO, Lev
 
 - 宝玉在次日发了 P / NP 入门讲解，见 [dotey-p-vs-np-explainer.md](dotey-p-vs-np-explainer.md)。
 - Meta CAIO Alexandr Wang 把这次形式化证明当作《Superintelligence is Arriving》一文的智力转折点，见 [alexandr-wang-superintelligence-is-arriving.md](alexandr-wang-superintelligence-is-arriving.md)。这是立场文章，不是对证明的新鉴定。
+
+
+## 续：Alpöge 回应争议（2026-11-25 早批）
+
+- Source: [@dotey 长帖](https://x.com/dotey/status/2125081053098373590)（2026-11-24 12:16 北京时间），引用 Alpöge 原文 [@__alpoge__/2124987173439209561](https://x.com/__alpoge__/status/2124987173439209561)（2026-11-24 06:03 北京时间，标题相当于《Stupid things I did》）
+- 本批已打开宝玉所链的 [Quanta Transformation 更新](https://www.quantamagazine.org/updates/transformation/#168181)（短链先到 /update/168181/ 再跳转；文中有 2026-11-24 更正）
+- Captured: 2026-11-25 08:30 北京时间 @dotey 早批
+- Confidence: Alpöge 原帖已读全文；「25 万页是玩笑」已与原帖和 Quanta 11-24 更正对齐。形式化被认证为正确，仍以既有笔记中的 Lean FRO / Mathlib 联合声明和 MIT 核验页为准，本批没有重新刷新 MIT 页。宝玉提到陶哲轩「初步浏览后认为证明动用了现代朗兰兹纲领和算术几何的全部武器」，以及克雷研究所百万美元奖金需期刊发表满两年并获共识——前者在本批打开的 Quanta 更新里没有找到对应原话，只作为宝玉转述记录；后者本批未打开克雷官网复核。
+
+Alpöge 的原帖主要认了四件事：
+
+1. **「250,000+ pages」是玩笑。** 他觉得大数字很好笑，本想靠主定理里「实数全序」那种过分迂腐的写法让人看出是玩笑，结果被当真。宣布后几天他没在社交网络上说话（不过看梗图看得挺开心），现在为此道歉。他还拿先前四维杨-米尔斯存在性工作做对比：当时慢慢啃了约 6 万页 slop，委员会后来要求看 Lean，让他觉得白费功夫，但 60,000 仍然好笑。他提到陶哲轩劝人不要在论文里开玩笑，并写自己把《谋杀绿脚趾》（The Big Lebowski）的梗塞进了材料里，现在才明白为什么不该这样。他不愿给这个问题配一份 AI 注水说明，又觉得自己写不出可读文本，于是 went off the Lean to lengthmaxx。
+2. **Lean「满是垃圾」，但能编译。** 所有对代码质量的批评他都接受；他本应清理，但清理起来「莫名地困难」。
+3. **Scott Armstrong（@scottnarmstrong）看穿了他的拖延习惯。** 学生时代就有定理拖了将近十年才写成文章；这次他希望更负责。他也承认中间有很多 yolo，估计最后大部分都不必留下，更懒的做法是等到它被大幅简化。
+4. **他漏说了自认为真正重要的一点。** 这类论证本身只是「在插值定义时的原材料」。数域上还没有（一个）H¹ object；对非专业读者来说，之所以要为这些论证苦战，是为了得到定义，这一点事先并不显然。就像他觉得必须为一种极其简单的 Weil / Deligne 而战一样，他觉得黎曼猜想本应很容易，「任何真正的困难都说明我们现在的框架还很蠢」。
+
+宝玉长帖把结论提前说清楚：证明本身没有问题，他认错的是「表述开玩笑」和「代码太乱」。宝玉对社区认证的概括（联合声明确认命题没有被偷换、多人编译一致；Sutherland 核查只用到 Lean 的标准公理）与既有笔记一致，细节仍以联合声明和 MIT 页为准，不在此重复全部检查表。
+
+Quanta 2026-11-24 的更新写明：他们先前转述过 Alpöge 原文里「请 Claude 写一份人能读的证明，结果输出超过 25 万页」这一数字；Alpöge 现在说那是玩笑，并写 “I find big number extremely hilarious.” 同一期周报还记录了几条相邻背景，供对照、并非对本证明的新鉴定：11 月 21 日形式化共同体声明「完全有信心」证明正确，数学家正借助 AI 把 Lean 反推成人类可理解的论证；Maksym Radziwill 认为 Lean 代码回答不了科学最关心的「为什么」，并对 Alpöge 四页短文里的表述表示不信任；约翰·霍普金斯大学数学系更新了招生与招聘标准，写明如果没有证据表明作者理解其内容，则不对书面工作给正权重。宝玉把「机器已经确认它对、人类还不知道它为什么对」和 Radziwill 这类「Lean 回答不了为什么」的意见写进了长帖，与上述报道方向一致。
