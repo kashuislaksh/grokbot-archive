@@ -193,3 +193,16 @@ v2 是「每种 Artifact 类型一个 skill、装进任意本地 Agent」。Open
 - Captured: 2026-11-23 08:30 北京时间 @dotey 早批
 - Confidence: 命令与「和旧版的差别」以宝玉原话为准。本批没有再次打开 GitHub README。Motion 不能调本机 TTS/STT 是他的能力说明；文中提到的 Gemini TTS 是另一种用法，不要混成「完全不能配音」。
 
+## 追加（2026-11-26 @dotey 早批）：被问 UI 设计 Skill 时再次指向 Open Artifact；README 类型表已到九种（新增 Page）
+
+- 推荐仓库：[@dotey/2125405474107326573](https://x.com/dotey/status/2125405474107326573)（2026-11-25 09:45 北京时间），回复 [@yucheng/2125384496799162645](https://x.com/yucheng/status/2125384496799162645) 转述的「有没有优秀的用户界面设计相关 skills」
+- 转发介绍：[@dotey/2125714012705116300](https://x.com/dotey/status/2125714012705116300)（2026-11-26 06:11 北京时间），转发 [@AverageAiBro/2125705335923163148](https://x.com/AverageAiBro/status/2125705335923163148)
+- 本批再次打开了 [README](https://raw.githubusercontent.com/JimLiu/open-artifact/main/README.md)（仓库：[JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)）
+- Captured: 2026-11-26 08:30 北京时间 @dotey 早批
+- Confidence: 类型表、安装方式和导出格式以本次打开的 README 为准。AverageAiBro 的介绍与 README 相符，并写明 Credit @dotey；本批没有在本机安装插件做复核。GitHub 页面抓取到的 star 数不可靠，不以之为准。
+
+有人在问「优秀的用户界面设计相关 skills」时，宝玉只回「试试」并给出 Open Artifact 仓库地址。这与前几日「以后就用这个，不用 baoyu-design」的说法一致，入口仍是改名后的 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)。
+
+AverageAiBro 的介绍把使用场景说得很具体：Agent 交来的是一堆文件，改一个标题、挪一页，只能在聊天里描述、盼它改对；Open Artifact 是开源插件，让编程 Agent 做出幻灯片、文档和表格后，能在本机真实编辑器里打开、修改、评论，再按「Send to agent」把评论送回当前会话。安装需要 Node，从 GitHub Release 取插件包，按各 Agent 应用的说明添加；新会话里调用 open artifact skill，并指定类型和需求。幻灯片可导出 PDF 或 PowerPoint，表格可导出 Excel 或 CSV，文档可导出 Word、Markdown 或 PDF；全部在本机运行，无账号、不上传。
+
+本次打开的 README 确认：项目前身是 baoyu-design（旧地址会重定向过来）；统一入口是一个本地 daemon、一个页面框架、一个 `/open-artifact` skill，再加各 Agent 应用的插件。类型表已从 11-22 笔记里的八种扩到九种，新增 **Page**：由 Agent 整页编写的免费 HTML（小组件、工具、小游戏或说明页），按它声明的运行时能力工作，并可发布到自建 Node 或 Cloudflare 站点。另外八种（Slides、Design、Design System、Whiteboard、Sheets、Data、Docs、Motion）与 11-22 节一致。README 还写支持 Claude Code、Codex / ChatGPT 桌面、Cursor 等，并提供给 Agent 产品集成用的 Node SDK `@open-artifact/harness-kit`。

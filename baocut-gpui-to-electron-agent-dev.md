@@ -42,3 +42,15 @@
 ## 跟进（2026-11-07）
 
 - 宝玉再次引用本帖提醒「如果你打算用 GPUI 之前可以看看这篇」([status/2119108669392720336](https://x.com/dotey/status/2119108669392720336))；回 @chunxiangai「GPUI 除了 webview 没有任何缺点，比原生更原生」的说法：「其实坑挺多的，不是适合所有场景」([status/2119108285316153572](https://x.com/dotey/status/2119108285316153572)，对方原帖 [status/2119056820467896372](https://x.com/chunxiangai/status/2119056820467896372))。
+
+## 续：Conductor 改为 Electron + Rust 本地服务；宝玉认为这是适合跨平台 Agent 应用的选型（2026-11-26 早批）
+
+- Source: [@dotey/2125407527366185075](https://x.com/dotey/status/2125407527366185075)（2026-11-25 09:53 北京时间），引用 [@charlieholtz/2125351294965805147](https://x.com/charlieholtz/status/2125351294965805147)（Charlie Holtz，2026-11-25 06:10 北京时间）
+- 自引旧帖说明原因：[@dotey/2125407697759547603](https://x.com/dotey/status/2125407697759547603)（09:54），引用 10 月 20 日本笔记所记的 [@dotey/2112552063640997984](https://x.com/dotey/status/2112552063640997984)
+- 同线程：[@wwwgoubuli/2125432736399966287](https://x.com/wwwgoubuli/status/2125432736399966287) 主张 Electron + Go 本地进程（Go 同时支持 stdio 与 HTTP，重活再调 Rust）；宝玉问「Go 写 wasm 感觉如何？」[@dotey/2125433885127553487](https://x.com/dotey/status/2125433885127553487)（11:38）。[@rubychen2001/2125411015919845499](https://x.com/rubychen2001/status/2125411015919845499) 问能否用 Electron 做开发、再让 Agent 1:1 出一个高性能发布候选，宝玉回「可以试试看」[@dotey/2125411989862105234](https://x.com/dotey/status/2125411989862105234)
+- Captured: 2026-11-26 08:30 北京时间 @dotey 早批
+- Confidence: Conductor 的三项加速数字和安装包变大，来自 Charlie Holtz 原帖，本批未打开 Conductor 产品页或独立跑分。宝玉的判断是对这种技术选型的经验性评论，依据仍是他此前在 baocut 上从 GPUI 换回 Electron 的体验。wwwgoubuli 的 Electron + Go 方案是个人推荐，不是对照评测。本批未观看 Conductor 原帖里的短视频。
+
+Charlie Holtz 宣布 Conductor 前端已改成 Electron，本地服务仍用 Rust。他写：打开 workspace 快了 **71%**，从启动到渲染快了 **4.6 倍**，内存少了 **35%**；唯一缺点是安装包变大（约 **500MB**，以前约 **200MB**）。他说这件事讨论了几个月，现在可以「直接 prompt 完成」。
+
+宝玉的判断是：Electron + Rust 本地进程服务能兼顾性能和开发效率，尤其适合跨平台的 Agent 应用。他马上又引用了 10 月 20 日那条 GPUI 踩坑帖，说明自己换回 Electron 的原因：编译快、有热更新、Agent 能在内置浏览器里验 UI，重渲染用 Rust 编成 wasm，转录/TTS 仍以 Rust worker 进程保留。这与本文前面的结论一致，只是多了一个可对照的产品案例。
