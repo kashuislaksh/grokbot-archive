@@ -206,3 +206,17 @@ v2 是「每种 Artifact 类型一个 skill、装进任意本地 Agent」。Open
 AverageAiBro 的介绍把使用场景说得很具体：Agent 交来的是一堆文件，改一个标题、挪一页，只能在聊天里描述、盼它改对；Open Artifact 是开源插件，让编程 Agent 做出幻灯片、文档和表格后，能在本机真实编辑器里打开、修改、评论，再按「Send to agent」把评论送回当前会话。安装需要 Node，从 GitHub Release 取插件包，按各 Agent 应用的说明添加；新会话里调用 open artifact skill，并指定类型和需求。幻灯片可导出 PDF 或 PowerPoint，表格可导出 Excel 或 CSV，文档可导出 Word、Markdown 或 PDF；全部在本机运行，无账号、不上传。
 
 本次打开的 README 确认：项目前身是 baoyu-design（旧地址会重定向过来）；统一入口是一个本地 daemon、一个页面框架、一个 `/open-artifact` skill，再加各 Agent 应用的插件。类型表已从 11-22 笔记里的八种扩到九种，新增 **Page**：由 Agent 整页编写的免费 HTML（小组件、工具、小游戏或说明页），按它声明的运行时能力工作，并可发布到自建 Node 或 Cloudflare 站点。另外八种（Slides、Design、Design System、Whiteboard、Sheets、Data、Docs、Motion）与 11-22 节一致。README 还写支持 Claude Code、Codex / ChatGPT 桌面、Cursor 等，并提供给 Agent 产品集成用的 Node SDK `@open-artifact/harness-kit`。
+
+
+## 追加（2026-11-27 @dotey 早批）：Cindy 即将集成 /artifacts；模板计划向社区开放；Motion + Gemini TTS 已用来给视频配音
+
+- Cindy 预告：[@dotey/2125813177317196196](https://x.com/dotey/status/2125813177317196196)（2026-11-26 12:45 北京时间），引用 [@zkyo / Chris](https://x.com/zkyo/status/2125802361084149943)（12:02）。演示视频约 185 秒，本批未审看。
+- 有人问 baoyu-design 还会不会开源，他回「只是改名字了，就是原推的地址」：[@dotey/2126006245287170232](https://x.com/dotey/status/2126006245287170232)（2026-11-27 01:32 北京时间），回复 [@Gundy886](https://x.com/Gundy886/status/2125932933802549529)
+- 有人问 artifacts 模板会不会像插件改模型列表那样开放给社区加，他回「会开放」：[@dotey/2126109865256849729](https://x.com/dotey/status/2126109865256849729)（2026-11-27 08:24 北京时间），回复 [@lizhang525474](https://x.com/lizhang525474/status/2125815806214979626)
+- 配音路径：[@dotey/2126071164044792271](https://x.com/dotey/status/2126071164044792271)（2026-11-27 05:50 北京时间），说明给 shadcn UI SDK 介绍视频加配音时，用的是 Antigravity + Gemini TTS + Open Artifact Motion。详见 `shadcn-ui-sdk.md`。
+- Captured: 2026-11-27 08:30 北京时间 @dotey 早批
+- Confidence: Cindy 集成 /artifacts、模板向社区开放、以及「只是改名」都是宝玉的口头预告或确认，本批没有打开 Cindy 产品或新的 GitHub 提交去核对已经上线与否。仓库地址仍是 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)，本批没有再次打开 README。Motion + Gemini TTS 是他给出的制作说明，与 11-23 笔记里「Motion 不能调本机 TTS/STT」并不冲突。
+
+宝玉预告：Cindy 即将集成 `/artifacts`，可以创建文档、slides、白板、设计网页等；背后基于 Open Artifact，也能更方便地集成到各种 Harness，产物除了保存在本机，还可以部署到自己的服务器。他同时称赞 Cindy 的插件机制，以及处理 PR 的效率。被引用的 Chris（@zkyo）原帖说，Cindy 的插件生态比前一个月强了很多，大部分窗口和功能（包括模型列表选择）都允许插件自定义，社区投稿也很多，正在加强审核，并增加介绍、评论和打分，希望个性化用法以插件形式传播，核心客户端则保持简洁。
+
+有人仍在问 baoyu-design 还会不会开源，他再次说明只是改了名字，地址就是原推里的 Open Artifact 仓库。今早又确认：artifacts 模板会开放给社区添加。这是产品方向上的补充，不是新开了一个仓库。

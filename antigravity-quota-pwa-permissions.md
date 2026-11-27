@@ -69,3 +69,29 @@ Varun 写：因为「upgrading models across tiers」，Antigravity 上所有人
 ## 关键词（11-24 补）
 
 Carbon, quota unification, Argon bucket, Hydrogen, Varun Mohan
+
+
+## 续：感恩节再次重置额度；ACP 必须跑在瘦客户端编辑器里，否则仍可能被封（2026-11-27 早批）
+
+- 额度重置：[@dotey/2125860969486139404](https://x.com/dotey/status/2125860969486139404)（2026-11-26 15:55 北京时间），引用 [@_mohansolo / Varun Mohan](https://x.com/_mohansolo/status/2125851902009311306)（15:19）
+- ACP 限制：[@dotey/2125813462714778088](https://x.com/dotey/status/2125813462714778088) 转发 [@yetone](https://x.com/yetone/status/2125806965096095780)（均 2026-11-26 12:46 / 12:20 北京时间）。配图已打开：https://x.com/yetone/status/2125806965096095780/photo/1
+- Captured: 2026-11-27 08:30 北京时间 @dotey 早批
+- Confidence: 感恩节重置以 Varun 原帖为准，这是 11-24 那次之后的又一次，帖中没有写新的模型档位或额度桶变化。ACP 允许/不允许的范围来自 yetone 所附 Gemini 答问截图，检索词是「antigravity ACP tos」；这不是本批打开的官方条款页。截图最后一项被搜索框挡住，原文未完整露出，不补写未看见的句子。
+
+### 感恩节重置
+
+Varun 写：Resetting Gemini quota for all Antigravity users for Thanksgiving；感谢用户，并说增长很快，团队在努力保证体验。宝玉转述为「Antigravity 又重置了」。
+
+### yetone 截图里的 ACP 使用范围（oauth-personal）
+
+yetone 的判断是：对 Antigravity 来说，不是用了 ACP 就万事大吉，必须满足你是一个 thin-client editor，不然照样封。截图标题为 “Permitted vs. Prohibited Usage (oauth-personal)”，可见部分如下：
+
+- Permitted：在受支持的瘦客户端编辑器里直接运行未修改的 agy acp（举例 Zed、JetBrains IDEs、Android Studio、Xcode），并由 Antigravity 管理凭证、系统提示和会话。
+- Not Permitted (Outer Agent Harnesses)：把 agy acp 嵌进会修改系统指令、接管工具定义，或用 oauth-personal 自动交互的第三方 Agent 框架（举例 OpenCode）。
+- Not Permitted (Credential Access & Quota Polling)：程序化读写本地 agy CLI 凭证……（此后文字被搜索框遮住，未完整可见）。
+
+他引用的前帖猜测 T3 这类多 Agent 编排走 ACP，所以用 Gemini 订阅不容易被封；yetone 这条是在收窄那个判断。
+
+## 关键词（11-27 补）
+
+Thanksgiving quota reset, ACP, thin-client editor, oauth-personal, OpenCode, yetone
