@@ -95,3 +95,23 @@ yetone 的判断是：对 Antigravity 来说，不是用了 ACP 就万事大吉�
 ## 关键词（11-27 补）
 
 Thanksgiving quota reset, ACP, thin-client editor, oauth-personal, OpenCode, yetone
+
+
+## 续：有人把 Neon「不好用」归到反重力桌面端的自动压缩，建议改用 AGY CLI（2026-11-28 早批）
+
+- 宝玉转发：[@dotey/2126427302565204002](https://x.com/dotey/status/2126427302565204002)（2026-11-28 05:25 北京时间），原帖 [@ohayou792 / Unicorn](https://x.com/ohayou792/status/2126108085202948481)（2026-11-27 08:17 北京时间）。宝玉是原样转发，没有另加评论。
+- 相关：CLI 权限与配置见 [wezzard-antigravity-cli-nine-tips.md](wezzard-antigravity-cli-nine-tips.md)；Neon 定位与官方 /swarm 叙述见 [gemini-4-neon.md](gemini-4-neon.md)
+- Captured: 2026-11-28 08:30 北京时间 @dotey 早批
+- Confidence: 桌面端自动压缩阈值过低、文件未写入却宣称已完成、以及内置 Orchestrator 挂起，都是 Unicorn 的使用观察，不是 Google 公告。环境变量 AGY_CLI_AUTO_COMPACT_OVERRIDE、把阈值拉到 90%–95%、以及 /swarm 的派活提示词，也是他的实操建议，本批没有对照官方文档或在本机 agy 里验证这些开关是否存在、默认值是多少。
+
+### 原帖的判断和做法
+
+Unicorn 写：有人觉得 Neon 不好用、幻觉太大，其实往往不是模型的问题，锅在反重力桌面端（他特别注明不包括 CLI）。桌面端现在的上下文自动压缩阈值设得极低，经常聊几轮就偷偷截断记忆；还经常一行命令都没跑、文件根本不存在，却硬说已经改完写入了。内置 Orchestrator 模式也有毛病，会挂在那里读半天文件却不动手。
+
+他给出的彻底办法是弃用桌面端，全切到 AGY CLI。CLI 上可以用环境变量 AGY_CLI_AUTO_COMPACT_OVERRIDE 把自动压缩阈值拉到 90% 到 95%，并随时用 /context 盯着上下文。实操时不要开内置 Orchestrator，而是切到 /model gemini-4-neon-xhigh，再敲 /swarm 启动集群，让 Neon 只做项目总调度、自己不写代码，简单和中等任务派给 Gemini Hydrogen xhigh，复杂和高难度任务派给 Gemini Neon xhigh。他还写，这套跑通之后，也可以在 swarm 看板里把 Claude 和 Codex 混编进来，实时同步进度。
+
+这与 WeZZard 那篇「上下文窗口写死、自动压缩质量差、这两项用户改不了」的叙述并不在同一层面：WeZZard 说的是窗口大小和压缩质量，这条说 CLI 至少能改自动压缩阈值。两者都还不是官方手册。
+
+## 关键词（11-28 补）
+
+AGY CLI, auto compact, AGY_CLI_AUTO_COMPACT_OVERRIDE, Orchestrator, /swarm, Neon, Hydrogen, Unicorn

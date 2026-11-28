@@ -5,6 +5,7 @@
 - 中英双语页 / 讲稿摘要：[官方 talk 页](https://ai.engineer/talks/y9Sg--RDtks-when-we-do-anything-do-we-still)（含幻灯与全文逐字稿，本次据此整理，未另看录像）；第三方摘要：[AIE Talks](https://aietalks.com/talks/when-we-can-do-anything-do-we-still-know-what-we-want)
 - YouTube：[When We Can Do Anything, Do We Still Know What We Want?](https://www.youtube.com/watch?v=y9Sg--RDtks)（未打开播放）
 - 相关：`addy-osmani-critical-thinking-agents.md`、`addy-osmani-coding-agents-made-you-manager.md`、`tulsee-doshi-pms-are-back.md`
+- 后续随笔：同一作者 2026-11-27 的长文 *the race is not inevitable*，宝玉 11-28 早批引用，见 [ryo-lu-the-race-is-not-inevitable.md](ryo-lu-the-race-is-not-inevitable.md)
 - Captured: 2026-11-09 17:00 SGT @dotey 晚批
 - Confidence: 论点来自官方 talk 页与演讲人介绍页；未观看 X / YouTube 录像本身
 

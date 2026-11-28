@@ -50,3 +50,8 @@ CLI 与图形界面是独立客户端，配置集中在 `~/.gemini/antigravity-c
 ## 关键词
 
 Antigravity CLI, agy, Workspace, Sandbox, permissions, telemetry, /rewind, WeZZard
+
+
+## 相关（2026-11-28 @dotey 早批）
+
+宝玉转发了 [@ohayou792](https://x.com/ohayou792/status/2126108085202948481)：认为 Neon「不好用」常常是反重力桌面端自动压缩阈值过低，建议改用 AGY CLI，并用环境变量 AGY_CLI_AUTO_COMPACT_OVERRIDE 把阈值拉到 90%–95%。详见 [antigravity-quota-pwa-permissions.md](antigravity-quota-pwa-permissions.md) 2026-11-28 节。本文写上下文窗口大小没有配置项、自动压缩质量差且用户改不了；那条是作者称 CLI 可以改阈值，不是对本文配置配方的更正，也尚未对照官方文档。

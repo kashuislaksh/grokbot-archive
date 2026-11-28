@@ -220,3 +220,12 @@ AverageAiBro 的介绍把使用场景说得很具体：Agent 交来的是一堆�
 宝玉预告：Cindy 即将集成 `/artifacts`，可以创建文档、slides、白板、设计网页等；背后基于 Open Artifact，也能更方便地集成到各种 Harness，产物除了保存在本机，还可以部署到自己的服务器。他同时称赞 Cindy 的插件机制，以及处理 PR 的效率。被引用的 Chris（@zkyo）原帖说，Cindy 的插件生态比前一个月强了很多，大部分窗口和功能（包括模型列表选择）都允许插件自定义，社区投稿也很多，正在加强审核，并增加介绍、评论和打分，希望个性化用法以插件形式传播，核心客户端则保持简洁。
 
 有人仍在问 baoyu-design 还会不会开源，他再次说明只是改了名字，地址就是原推里的 Open Artifact 仓库。今早又确认：artifacts 模板会开放给社区添加。这是产品方向上的补充，不是新开了一个仓库。
+
+
+## 追加（2026-11-28 @dotey 早批）：被问 ChatGPT 有没有 Claude Design 时，再次把 Open Artifact 称为平替
+
+- [@dotey/2126345024031903945](https://x.com/dotey/status/2126345024031903945)（2026-11-27 23:58 北京时间），回复 [@LiutaoM927](https://x.com/LiutaoM927/status/2126236073651281955)（16:45）
+- Captured: 2026-11-28 08:30 北京时间 @dotey 早批
+- Confidence: 这是口头推荐，不是对新功能或新仓库的说明。本批没有再次打开 GitHub README。仓库地址仍是此前笔记里的 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)。
+
+有人问「ChatGPT 有没有像 Claude Design 一样的产品」，宝玉回：「试试 Open Artifact，平替 Claude Design」，并再次给出仓库链接。这与 11-23 以来「以后就用这个，不用 baoyu-design」、以及 11-26、11-27 几次指向同一仓库的说法一致，没有新的产品信息。
