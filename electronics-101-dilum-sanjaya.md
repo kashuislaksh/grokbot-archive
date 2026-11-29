@@ -47,3 +47,8 @@ Dilum 11 月 5 日的原帖还写 48 节、13 种语言，演示视频也在那�
 ## 关键词
 
 Electronics 101, Dilum Sanjaya, 3D lessons, breadboard, 简体中文, Vercel, Opus 5.5, Fable 5.2
+
+## 相关（2026-11-29 @dotey 早批）
+
+同一作者 Dilum Sanjaya 的算法可视化站 Algo Lab（86 节、14 个单元、21 种语言，含简体中文和印地语）由宝玉另写长介绍，见 [algo-lab-dilum-sanjaya.md](algo-lab-dilum-sanjaya.md)。
+

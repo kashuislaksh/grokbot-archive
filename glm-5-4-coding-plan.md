@@ -20,3 +20,8 @@
 ## 关键词
 
 GLM-5.4, Z.ai, 智谱, GLM Coding Plan, vision, weekly quota
+
+## 相关（2026-11-29 @dotey 早批）
+
+关于官方文档里写的 Loop Transformer，David Louapre 的科普把 GLM-5.4「把已预训练的 GLM-5 基座改成 28 层跑两遍」和 Inkling 2 Mini 的从训练中引入循环做了对照，见 [looped-transformers-louapre-inkling-glm.md](looped-transformers-louapre-inkling-glm.md)。
+

@@ -54,3 +54,8 @@ Thinking Machines 于 11-20 开源 Inkling 2 Mini：26.4B 总参数、3.4B 激�
 
 - 4-bit 训练背景：[thinking-machines-end-to-end-4bit-training.md](thinking-machines-end-to-end-4bit-training.md)
 - 本批日报：[research-daily-2026-11-22.md](research-daily-2026-11-22.md)
+
+## 相关（2026-11-29 @dotey 早批）
+
+David Louapre 写了一篇循环 Transformer 科普，并把 Inkling 2 Mini（中间 12 层跑 3 遍）和 GLM-5.4（28 层跑 2 遍）放在一起对照，见 [looped-transformers-louapre-inkling-glm.md](looped-transformers-louapre-inkling-glm.md)。架构细节以该篇已打开的 Louapre 正文为准；文中转述的 TML-d24-varloop-research 基准分数，该批没有打开 model card 复核。
+

@@ -55,3 +55,13 @@ Antigravity CLI, agy, Workspace, Sandbox, permissions, telemetry, /rewind, WeZZa
 ## 相关（2026-11-28 @dotey 早批）
 
 宝玉转发了 [@ohayou792](https://x.com/ohayou792/status/2126108085202948481)：认为 Neon「不好用」常常是反重力桌面端自动压缩阈值过低，建议改用 AGY CLI，并用环境变量 AGY_CLI_AUTO_COMPACT_OVERRIDE 把阈值拉到 90%–95%。详见 [antigravity-quota-pwa-permissions.md](antigravity-quota-pwa-permissions.md) 2026-11-28 节。本文写上下文窗口大小没有配置项、自动压缩质量差且用户改不了；那条是作者称 CLI 可以改阈值，不是对本文配置配方的更正，也尚未对照官方文档。
+
+## 相关（2026-11-29 @dotey 早批）：在 Antigravity 的 HTML artifacts 里做图标
+
+- Source: 宝玉回复 [@dotey/2126831676869456352](https://x.com/dotey/status/2126831676869456352)（2026-11-29 08:12 北京时间），引用自己 2026-09-27 的 [@dotey/2104107699583463686](https://x.com/dotey/status/2104107699583463686)，并回复 [@realWeZZard/2126630109549674708](https://x.com/realWeZZard/status/2126630109549674708)（2026-11-28 10:51 UTC）
+- 本批未审看 WeZZard 帖下的演示视频。
+
+WeZZard 写他为新应用做的整套像素级图标，是直接在 Antigravity 的 HTML artifacts 里完成的，没有用 Figma 或 Sketch。重点不是退回到画笔、填充和叠阴影，而是缺什么控件就让 agent 当场做更高层的语义滑杆。他举的例子包括：用实时 WebGL shader 按斯涅尔定律和 RGB 色散做 liquid glass；用笔画粗细、张角、圆角这类几何滑杆，而不是拖立方贝塞尔手柄；用工业 CAD（Alias / Rhino）里的 G3 连续（曲率变化率）纯数学方程，并写这是 Figma 的 G2 圆角平滑做不到的。结论是：设计工具给你一套静态工具箱，HTML artifacts 则允许围着当前问题改写工具本身。
+
+宝玉回「+1」，并说自己以前用的是 JS + Canvas，不如这一套灵活，但够用。他 9 月那条旧帖写的是：Fable 画 App Icon 效果一般，ChatGPT 画出来又不是矢量；后来用 Opus 5.5 做视频得到启发，让模型用 JavaScript + Canvas 画图标，而不是 SVG（他写 SVG 效果不如 JS 画 Canvas），提示词里指定为 [baocut.app](https://baocut.com/) 做一枚体现视频编辑和 AI Agent 的彩色图标，再按方案迭代。旧帖配了多张效果图，本批未重新评图。
+
