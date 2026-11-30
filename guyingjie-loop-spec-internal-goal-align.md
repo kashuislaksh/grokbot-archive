@@ -39,3 +39,21 @@ Loop Engineering, spec, task, Goal alignment, guyingjie129, 工业聚, Agent
 他强调不要期待 Agent 一次弄对、一次全对，而是靠循环反馈，在多次推进和纠偏中，把结果收敛到没有明显问题的可接受形态。人在回路里感到痛苦，就是人自身成了瓶颈：最终常常是 **Human on the loop**，偶尔 in the loop，不时被 Agent 的低级错误笑到，但总可以纠偏。Loop Agent 则更端到端：用 24 小时不间断、n 倍算力，把中间误差从显著推到不显著、从核心区域推到边缘区域。
 
 认知分工：你的系统 1（省力、快速直觉判断）对 AI 有益，它指引 Agent 收敛的方向；你的系统 2 在技术细节 / 理论细节上比不上 LLM。系统 2 训练的意义，是通过过度学习把专业知识或审美压进系统 1，让它具备特定方面的快速反应。痛苦来自用自己慢启动的系统 2 去扛端到端交付的某个节点——生理限制就是瓶颈。做法是：用系统 2 为系统 1 设计可观测、可验收的材料作为任务目标；再把自己从端到端交付里摘出来，让 Loop Agent 接管；然后用系统 1 省力的反馈，调教 Loop 的迭代方向。他把这称为 HAI（Human-AI Interaction）的演进方式。
+
+## 续：Agent = Loop(Model, Harness, Context)，再叠一层就再加一个 Loop（2026-11-30 早批）
+
+- Source: 宝玉先转发后回复「很棒的观点」[@dotey/2127180210248265827](https://x.com/dotey/status/2127180210248265827)、[@dotey/2127180255819391244](https://x.com/dotey/status/2127180255819391244)（均为 2026-11-30 07:17 北京时间；回复配了一张公式截图）。原帖 [@guyingjie129/2127044201766625346](https://x.com/guyingjie129/status/2127044201766625346)（2026-11-29 22:17 北京时间），引用 [@huang_chao4969/2126904271925092353](https://x.com/huang_chao4969/status/2126904271925092353)（2026-11-29 13:01 北京时间）
+- Captured: 2026-11-30 08:30 北京时间 @dotey 早批
+- Confidence: 这是概念公式，不是可运行的规范。本批已读工业聚和 Chao Huang 的原帖全文。
+
+Chao Huang 先提出：做 Agent 越来越觉得 `Agent = Model × Harness × Context`，三者是乘法关系，任何一项拖后腿，另外两项再强也白搭。
+
+工业聚把它写成一层层的 Loop：
+
+- `Agent = Loop(Model, Harness, Context)`
+- `Super-Agent = Loop(Model, Harness, Context(Agents))`
+- `Super-Super-Agent (Personal Agent) = Loop(Model, Harness, Context(Super-Agents))`
+
+以此类推。复杂体系是在简单体系上发展来的，每多一个或一层 Agent，就多一个或一层 Loop。好的体系则是：多一层 Loop 不损害表现，甚至还能提升表现，这意味着 Context Management 不损害或少损害每个 Agent 所需的 Context。
+
+这与前文「人只守 Goal、把中间材料留给 Loop」是同一条线上的抽象：层次可以往上叠，但每一层都还是 Model、Harness 与 Context 的循环；真正要守住的是上下文管理不要把下层 Agent 需要的上下文弄丢。

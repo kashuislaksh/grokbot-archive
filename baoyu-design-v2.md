@@ -229,3 +229,15 @@ AverageAiBro 的介绍把使用场景说得很具体：Agent 交来的是一堆�
 - Confidence: 这是口头推荐，不是对新功能或新仓库的说明。本批没有再次打开 GitHub README。仓库地址仍是此前笔记里的 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)。
 
 有人问「ChatGPT 有没有像 Claude Design 一样的产品」，宝玉回：「试试 Open Artifact，平替 Claude Design」，并再次给出仓库链接。这与 11-23 以来「以后就用这个，不用 baoyu-design」、以及 11-26、11-27 几次指向同一仓库的说法一致，没有新的产品信息。
+
+## 追加（2026-11-30 @dotey 早批）：推荐试试 docs artifact；说明和 baoyu-design 的差别是重新实现并合并了 skills
+
+- Source: 宝玉回复忒修斯的船板 [@dotey/2126944597486219458](https://x.com/dotey/status/2126944597486219458)（2026-11-29 15:41 北京时间；附约 140 秒演示视频，本批未审看），以及后续 [@dotey/2126946152667066715](https://x.com/dotey/status/2126946152667066715)（15:47）、[@dotey/2127089096799682583](https://x.com/dotey/status/2127089096799682583)（2026-11-30 01:15 北京时间）
+- 被回复的原帖：[@Arcadia_Bao/2126931638957609300](https://x.com/Arcadia_Bao/status/2126931638957609300)（2026-11-29 14:49 北京时间）讨论「最适合 Agent 的 markdown 编辑器」；Stanley 追问与宝玉 design 的差别：[@Stanley83784547/2127079415016456226](https://x.com/Stanley83784547/status/2127079415016456226)
+- 本批再次打开了 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact) 的 [README](https://raw.githubusercontent.com/JimLiu/open-artifact/main/README.md)，确认仓库仍写 Formerly `baoyu-design`，统一入口是本地 daemon、一个页面框架、一个 `/open-artifact` skill，再加各 Agent 应用的插件；Docs 是九种类型之一，可导入 Markdown / Word / PDF，并支持建议修改、评论和按标签的版本历史
+- Captured: 2026-11-30 08:30 北京时间 @dotey 早批
+- Confidence: 推荐语和「重新从头实现、合并 skills」是宝玉原话。演示视频未审看。README 与 11-22 以来的记录一致，没有发现新的仓库地址。
+
+忒修斯的船板问：最适合 Agent 的 markdown 编辑器，首先是 agent 和编辑器合一，但接着就会碰到「编辑器在 Agent 里面，还是 Agent 在编辑器里面」。他举了 Claude Code、Codex 的内置编辑器，以及 hana、proma、newmax、Obsidian 的 Claudian 插件，还有李笑来的 vmark——以轻量 md 编辑器为主，侧栏拉起终端调用 Claude Code 和 pi 等 harness，两边实时通信。他试用后觉得 vmark 的长文性能、CJK 排版，以及用 MCP 做实时双向感知、共同编辑、在编辑器里快速拉 agent 改写，这几点很少有编辑器能同时做好。因为 vmark 开源，他想把它塞进 Antigravity，做成反向的 Amark：Obsidian + Claudian 是在编辑器平台上接 Agent；Antigravity + Vmark 则是在 Gemini Agent 平台上接文字编辑器。
+
+宝玉的建议不是再做一个 markdown 编辑器，而是「试试 docs artifact，我用下来还行，作为插件安装就行，无任何风险」，并给出 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)。他补充：如果是 agent 写为主、人评论为辅，交互还可以，可以从聊天窗口或文章里面选中加评论；如果人是主要写，不一定是最好的。Stanley 问这和宝玉 design 有什么区别，他回：「重新从头实现了一遍，把不同的 skills 合并了。」这与既有笔记里「baoyu-design 改名为 Open Artifact，并重做成统一 daemon + 单一 skill + 插件」的记录相符，是他本人对这次重构的一句话说明。

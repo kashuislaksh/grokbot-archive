@@ -65,3 +65,17 @@ WeZZard 写他为新应用做的整套像素级图标，是直接在 Antigravity
 
 宝玉回「+1」，并说自己以前用的是 JS + Canvas，不如这一套灵活，但够用。他 9 月那条旧帖写的是：Fable 画 App Icon 效果一般，ChatGPT 画出来又不是矢量；后来用 Opus 5.5 做视频得到启发，让模型用 JavaScript + Canvas 画图标，而不是 SVG（他写 SVG 效果不如 JS 画 Canvas），提示词里指定为 [baocut.app](https://baocut.com/) 做一枚体现视频编辑和 AI Agent 的彩色图标，再按方案迭代。旧帖配了多张效果图，本批未重新评图。
 
+
+## 相关（2026-11-30 @dotey 早批）：把 HTML 稿件转成 iOS / macOS 应用
+
+- Source: 宝玉回复 [@dotey/2126865422259757559](https://x.com/dotey/status/2126865422259757559)（2026-11-29 10:26 北京时间），回复 [@realWeZZard/2126861130446619049](https://x.com/realWeZZard/status/2126861130446619049)（2026-11-29 10:09 北京时间）
+- Captured: 2026-11-30 08:30 北京时间 @dotey 早批
+- Confidence: 这是实践经验交流，不是官方方案。本批没有复现转译流程，也没有核对 Fable 或其他模型的还原效果。
+
+WeZZard 写他目前用 loop 加 subagent，把 HTML 稿件转译到 iOS / macOS 应用。即便是 Gemini 4 Carbon 这种擅长多模态的旗舰模型，面对 4K 分辨率作业仍会出问题。他列了三条优化思路，并写了各自的坑：
+
+1. Divide and conquer：有接缝就肯定有问题；后续补丁会补接缝，但又会引入新问题。
+2. 从 2026 年 computer-use 的优化手段出发，把 UI 背后的语义抽出来再做比较。他特别劝人不要用 SwiftUI。正路是：在设计稿件时把语义注入进去，并在各端实现时做 instrumentation，只在 instrumentation 激活的时段里对截图做更高密度检查。
+3. 直接在所有要开发的目标客户端上进行设计，这样可以避免稿件与成品之间的对照。但这会回到前两条：如果先只做一端、以后再扩展，又要面对接缝和语义对齐；而且编译语言编译太慢，出门在外做快速 preview 对工程能力要求更高。
+
+宝玉回：这事他以前做过。三点是：不要用 SwiftUI（+1），改用 AppKit 或 UIKit；Fable 做得最好、还原度最高，其他模型都很难还原得好；有统一的设计系统会好一点。

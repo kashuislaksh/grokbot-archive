@@ -59,3 +59,7 @@ Thinking Machines 于 11-20 开源 Inkling 2 Mini：26.4B 总参数、3.4B 激�
 
 David Louapre 写了一篇循环 Transformer 科普，并把 Inkling 2 Mini（中间 12 层跑 3 遍）和 GLM-5.4（28 层跑 2 遍）放在一起对照，见 [looped-transformers-louapre-inkling-glm.md](looped-transformers-louapre-inkling-glm.md)。架构细节以该篇已打开的 Louapre 正文为准；文中转述的 TML-d24-varloop-research 基准分数，该批没有打开 model card 复核。
 
+
+## 相关（2026-11-30 @dotey 早批）：Moeru AI 发布基于本模型的后训练预览 Verre
+
+Moeru AI 在 2026-11-29 发布 `Verre-26B-A3B-Preview-1129`，在 Inkling 2 Mini 上做性格向的后训练，只改注意力层，保留 1M 上下文、视觉模块和工具调用。规格、下载和局限见 [moeru-verre-inkling-2-mini-posttrain.md](moeru-verre-inkling-2-mini-posttrain.md)。
