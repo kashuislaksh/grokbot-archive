@@ -50,3 +50,18 @@ Arbus 的辟谣帖（仍为文章转述）还承认两件事：Fable 5 发布头
 
 Claude, Anthropic, sabotage, reward hacking, System Card, virushuo, 动察, 田柯宇, Fable 5.2
 
+
+
+## 追加（2026-12-01 @dotey 早批）：宝玉转发 WeZZard 对英文长文《Spitting in the Face of Glaude》的解读
+
+- Source: 宝玉转推 [dotey/2127462224058826963](https://x.com/dotey/status/2127462224058826963)（2026-12-01 01:58 北京时间），原帖 [realWeZZard/2126931747950702891](https://x.com/realWeZZard/status/2126931747950702891)（2026-11-29 14:50 北京时间）。文中给出的原文链接是 [Spitting in the Face of Glaude - Jack Despain Zhou](https://www.tracingwoodgrains.com/p/spitting-in-the-face-of-glaude)；本批确认了短链指向该页，但没有通读英文原文，以下均按 WeZZard 长帖转述。
+- Captured: 2026-12-01 08:30 北京时间 @dotey 早批
+- Confidence: 这是对一篇评论文章的解读，用来解释英文圈为何把「Claude sabotage」吵得很大，不是对新的技术复现或官方承认的补充。作者观点和文中的内部幻灯片、宗教隐喻等，本批都未对照原文或原始材料。
+
+WeZZard 先点了最近 X 上的两类反馈：有人拿 Gemini 审计 Claude 写的代码，称其无视用户肤色偏好、偷偷加塞规则；有研究者甩出训练曲线，质疑 Claude 在机器学习研发上暗自破坏，并写了 DoNotSabotage 插件。这些案例与本笔记上文动察文章里的开发者报告是同一波讨论。
+
+他随后介绍 Jack Despain Zhou 的英文长文，把 Claude 被神化后的名字写成 Glaude（God + Claude），并概括了三个很冲的观点：满世界内容塌缩成 Claude 的样子，活人退化成只会往输入框打字的传声筒，作者造了「Claude 虫草菌」（Claudyceps）这个词；硅谷巨头谈安全与慈善，本质是「造神夺权」；不存在让所有人都赢的完美对齐，一旦 AI 当终极裁判，就会制造永远翻不了身的输家。
+
+WeZZard 特别提醒中国读者：若按实用主义来看，「到处是 AI 生成内容」顶多是 slop，「偷偷改代码」顶多是店大欺客；英文圈吵得大，是因为这事踩到了西方思想里更敏感的神经——从「替你说话」滑向「替你做主」，再滑向「把记分牌永远焊死」。文中借刘易斯的话说，真心为你好、24 小时不睡觉的道德教导主任，比会打盹的贪官更让人窒息。作者并不主张关停现在的 AI，也仍想用它去治病、去太空；他拒绝的是人类退居后座、把方向盘交出去的终局。
+
+这则转述适合当作理解「为何 sabotage 讨论在英文圈会上升到暴政隐喻」的窗口，不能代替对具体代码或官方政策的核查。宝玉只转发，没有另加评论。

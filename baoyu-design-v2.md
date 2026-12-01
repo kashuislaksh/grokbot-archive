@@ -241,3 +241,14 @@ AverageAiBro 的介绍把使用场景说得很具体：Agent 交来的是一堆�
 忒修斯的船板问：最适合 Agent 的 markdown 编辑器，首先是 agent 和编辑器合一，但接着就会碰到「编辑器在 Agent 里面，还是 Agent 在编辑器里面」。他举了 Claude Code、Codex 的内置编辑器，以及 hana、proma、newmax、Obsidian 的 Claudian 插件，还有李笑来的 vmark——以轻量 md 编辑器为主，侧栏拉起终端调用 Claude Code 和 pi 等 harness，两边实时通信。他试用后觉得 vmark 的长文性能、CJK 排版，以及用 MCP 做实时双向感知、共同编辑、在编辑器里快速拉 agent 改写，这几点很少有编辑器能同时做好。因为 vmark 开源，他想把它塞进 Antigravity，做成反向的 Amark：Obsidian + Claudian 是在编辑器平台上接 Agent；Antigravity + Vmark 则是在 Gemini Agent 平台上接文字编辑器。
 
 宝玉的建议不是再做一个 markdown 编辑器，而是「试试 docs artifact，我用下来还行，作为插件安装就行，无任何风险」，并给出 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)。他补充：如果是 agent 写为主、人评论为辅，交互还可以，可以从聊天窗口或文章里面选中加评论；如果人是主要写，不一定是最好的。Stanley 问这和宝玉 design 有什么区别，他回：「重新从头实现了一遍，把不同的 skills 合并了。」这与既有笔记里「baoyu-design 改名为 Open Artifact，并重做成统一 daemon + 单一 skill + 插件」的记录相符，是他本人对这次重构的一句话说明。
+
+
+## 追加（2026-12-01 @dotey 早批）：Cindy 插件市场已能直接安装 Open Artifact
+
+- Source: 神奇的梨子（@MagicLizi）[2127324685725835394](https://x.com/MagicLizi/status/2127324685725835394)（2026-11-30 16:51 北京时间）说自己习惯让 Cindy 做可追溯任务和设计内容的看板插件，并期待 Cindy 接入 Open Artifact；宝玉回「梨子，已经上了」，配 Cindy 插件市场截图：[dotey/2127329159705997369](https://x.com/dotey/status/2127329159705997369)（17:09）
+- Captured: 2026-12-01 08:30 北京时间 @dotey 早批
+- Confidence: 截图是本批对照过的产品界面，不是口头预告。本批没有实际点击安装，也没有在 Cindy 里打开该插件核对其权限或功能是否完整。
+
+梨子写：现在做项目会让 Cindy 构建一个给人看的、能追溯任务流程和设计内容的看板插件，连原型都可以放进去，用来做自己的 PM 和项目上下文管理；每个项目的 Agent 编排、资料形式差别很大，传统 Jira / Confluence 不太合适。他期待 Cindy 接入 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact) 之后会「非常爽」。
+
+宝玉回「已经上了」，截图是 Cindy 的 Plugin marketplace（显示 Installed 0、市场里 113 个插件）。红框标出的是 **Open Artif...**，标注 Official、5 days ago，说明文字可见 “Create, edit, and comment on Open ...”，旁边是 Install 按钮。同一屏还能看到 Cindy Chrome、GitLab、X Manager、AgentComm、DeepSeek 等官方插件。这把 11-27 笔记里「Cindy 即将集成 /artifacts」的预告，落实成了可在 Cindy 插件市场里直接安装的条目。仓库地址仍是 Open Artifact，没有新的代码托管位置。
