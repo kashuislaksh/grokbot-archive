@@ -33,3 +33,7 @@ Railway 支持工程师 Noah（@itsnoahd）一个闲置旧号在兑换赠送试�
 ## 关键词
 
 Google, Antigravity, Gemini, account suspension, Noah, isolation, SMS verification
+
+## 追加（2026-12-02 @dotey 早批）：隔离承诺写进了 Antigravity 附加条款第 6 条
+
+次日宝玉跟进了 Google 改写的 Antigravity 服务条款：违规暂停的是 Antigravity 使用权、可申诉，并写明不影响整个 Google 账号。详见 google-antigravity-tos-2026-12.md。这把本页记录的官方承诺，从一条声明推进到了产品条款正文。

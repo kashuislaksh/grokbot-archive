@@ -51,3 +51,10 @@
   - **Gemini TTS** 配音
   - **baocut CLI**（以及 baocut App 内置工具）做剪辑/成片
 - 与本文「explainer-video + Opus」同一条线：资料检索 → 强模型 + skill → TTS → baocut 出片。
+
+## 后续补充（2026-12-02 @dotey 早批）：工具仍是 BaoCut 或 Open Artifact，配音 Gemini TTS，模型 Neon 也能用
+
+- Source: 有人在四层编排讲解视频下请教制作流程 [luzhang92/2127732583840780779](https://x.com/luzhang92/status/2127732583840780779)；宝玉回 [dotey/2127818243327029532](https://x.com/dotey/status/2127818243327029532)（2026-12-02 01:32 北京时间，配截图）
+- Captured: 2026-12-02 08:30 北京时间 @dotey 早批
+
+他说这类 Explainer 视频主要用 [BaoCut](https://github.com/jimliu/baocut) 或 [Open Artifact](https://github.com/JimLiu/open-artifact/)，配音仍是 Gemini TTS。模型方面 Gemini Neon、Opus 5.5、Sonnet 5.5 都可以；相对而言 Opus 5.5 效果最好，Neon 更便宜。这是对 10 月那条「explainer-video + Opus + Gemini TTS + baocut CLI」工具链的更新：Open Artifact 成为并列选项，Neon 被明确写成可接受的低成本替代。
