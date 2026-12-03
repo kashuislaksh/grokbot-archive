@@ -31,3 +31,8 @@
 ## 相关（2026-10-30）
 
 关于「摘要式 compaction 是否该被按需检索取代」的对立方案与费用对比，见 `mainplane-context-retrieval-vs-compaction.md`（宝玉引用 Alezander9 / Mainplane）。
+## 追加 2026-12-03：1M 模型默认自动压缩上限改为 400k，要 1M 需主动设置
+
+- Source: 宝玉 [dotey/2127946475652968733](https://x.com/dotey/status/2127946475652968733)（2026-12-02 10:02 北京时间；引用 Claude Code 的 Lydia Hallie [lydiahallie/2127937350835806672](https://x.com/lydiahallie/status/2127937350835806672)，已读全文）。
+- Lydia 写：对大多数 1M 模型，Claude Code 正在把 400k auto-compact 作为默认推出，以改善长会话的用量；若仍要完整 1M 窗口，可运行 `/autocompact 1m`，或在 `/config` 里设置。宝玉的转述是：「默认上下文自动压缩的上限是 400k 了，主动设置才是 1M。」
+- 这和 2026-10-29 那条追加正好反过来：当时默认约 967K 才触发，宝玉把阈值提前到 300k 以节省额度；现在官方把默认提前到了 400k。若某类任务确实需要一次性塞进接近 1M 的上下文，需要主动改回去。

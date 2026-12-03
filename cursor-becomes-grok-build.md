@@ -39,3 +39,9 @@
 ## 关键词
 
 Cursor, Grok Build, SpaceX, Agents Window, TUI, @Build
+## 追加 2026-12-03：OpenAI 与 SpaceX 达成新协议，模型（含 Astra）回到 Grok Build
+
+- Source: 宝玉 [dotey/2128279475876164055](https://x.com/dotey/status/2128279475876164055)（2026-12-03 08:05 北京时间；引用 [OpenAI/2128275305320399293](https://x.com/OpenAI/status/2128275305320399293)，并链到约三个月前 OpenAI 宣布不再向 Cursor 提供模型的旧帖 [OpenAI/2093515564786540695](https://x.com/OpenAI/status/2093515564786540695)）。同日稍后他在回复 tison 时说，刚用了一会儿 6.2 Astra，速度很快，质量很不错 [dotey/2128264764870848604](https://x.com/dotey/status/2128264764870848604)。
+- OpenAI 原帖已读全文。其表述是：OpenAI 与 SpaceX 的团队达成新协议，使 OpenAI 的模型（包括 Astra）进入 @Build（原 Cursor）；并称双方在技术上取得了重要进展，以便继续把模型留在开发者日常使用的工具里。官方这条推文没有写协议条款、价格、哪些订阅档可用，也没有点名 Astra 以外的具体型号。
+- 宝玉的评论是：前不久 OpenAI 不让 Cursor 用他们家模型，现在又可以了，「毕竟现在 Cursor 改名 Grok Build 了」。这是他的讽刺性解释，不是 OpenAI 原文给出的原因。
+- 本批没有找到 Grok Build 官网的对应新闻稿；第三方报道里出现的「整个 GPT-6 家族 / Sol 6.2」等说法，没有在 OpenAI 这条官方帖里出现，本批不采信。

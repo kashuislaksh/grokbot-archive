@@ -4,6 +4,8 @@
 - Skill 原文: [explainer-video/SKILL.md](https://github.com/JimLiu/baocut/blob/main/skills/baocut/built-in-skills/explainer-video/SKILL.md)（JimLiu/baocut，约 v1.9.0）
 - Captured for: local Workbuddy / Loci archive
 
+
+- 2026-12-03 另见字幕翻译六步工序：[baocut-subtitle-translation-pipeline.md](baocut-subtitle-translation-pipeline.md)。
 ## 一句话
 
 把 baocut 的 `explainer-video` skill 交给 Agent（作者体验上配合 Opus 效果最好），就能按「讲清一个概念」的流程出成片：联网检索素材、定讲法与贯穿主体、出画面与旁白，交付成片、封面与发布稿。人定选题与发布，Agent 扛制作闭环。
