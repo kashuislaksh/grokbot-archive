@@ -252,3 +252,23 @@ AverageAiBro 的介绍把使用场景说得很具体：Agent 交来的是一堆�
 梨子写：现在做项目会让 Cindy 构建一个给人看的、能追溯任务流程和设计内容的看板插件，连原型都可以放进去，用来做自己的 PM 和项目上下文管理；每个项目的 Agent 编排、资料形式差别很大，传统 Jira / Confluence 不太合适。他期待 Cindy 接入 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact) 之后会「非常爽」。
 
 宝玉回「已经上了」，截图是 Cindy 的 Plugin marketplace（显示 Installed 0、市场里 113 个插件）。红框标出的是 **Open Artif...**，标注 Official、5 days ago，说明文字可见 “Create, edit, and comment on Open ...”，旁边是 Install 按钮。同一屏还能看到 Cindy Chrome、GitLab、X Manager、AgentComm、DeepSeek 等官方插件。这把 11-27 笔记里「Cindy 即将集成 /artifacts」的预告，落实成了可在 Cindy 插件市场里直接安装的条目。仓库地址仍是 Open Artifact，没有新的代码托管位置。
+
+## 追加（2026-12-04 @dotey 早批）：为 Orca 做了 Open Artifact 插件；表示不再需要再做一个 Harness
+
+- 发布：[dotey/2128349624515670442](https://x.com/dotey/status/2128349624515670442)（2026-12-03 12:44 北京时间；引用 Orca CEO [JinjingLiang/2128010112421990663](https://x.com/JinjingLiang/status/2128010112421990663)；附演示视频，本批未审看）。插件仓库：[JimLiu/open-artifact-orca](https://github.com/JimLiu/open-artifact-orca)；本体仍是 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)。
+- 安装纠正：[dotey/2128391215771000846](https://x.com/dotey/status/2128391215771000846)（15:29），回复 [@unintended0x/2128383370979869077](https://x.com/unintended0x/status/2128383370979869077)。对方截图显示「插件超过 Orca 的安装大小或文件数量限制」；宝玉说那是代码库地址，不是安装入口，正确命令是 `orca plugin install` 加上该仓库。
+- 产品定位：[dotey/2128356437118124367](https://x.com/dotey/status/2128356437118124367)（13:11），回复 [@LinearUncle/2128355595917135915](https://x.com/LinearUncle/status/2128355595917135915)。对方建议做独立客户端「出圈」，并觉得 artifacts 这个名字不如 design；宝玉回：还是专心做插件，已经不再需要更多一个 Harness，而所有的 Harness 都需要 Artifacts；改名是因为已经不只有 design，现在集成了比较多的 artifacts。
+- 相关转发：孙玉证（@sunyuzheng）提到中文圈在讨论 Orca，并看到了宝玉的插件；他推荐 9 月与 Orca CEO 梁金晶的访谈（[YouTube](https://youtu.be/LZlbXApG60E)），并披露自己投资了 Orca。宝玉转发：[dotey/2128629961997087120](https://x.com/dotey/status/2128629961997087120)（2026-12-04 07:18 北京时间）← [sunyuzheng/2128536833466532063](https://x.com/sunyuzheng/status/2128536833466532063)。访谈视频本批未观看。
+- 本批打开了插件仓库 [README](https://raw.githubusercontent.com/JimLiu/open-artifact-orca/main/README.md)（英文；另有中文版 README.zh-CN.md，本批未再读）。
+- Captured: 2026-12-04 08:30 北京时间 @dotey 早批
+- Confidence: 安装方式、权限和功能以本次打开的 README 为准。宝玉原帖本身几乎只有一句话和仓库链接，细节来自 README，不是本机安装后的复核。GitHub 页面抓到的 star 数不可靠，不以之为准。用户遇到的体积限制是否仍存在，本批没有在 Orca 里复现。
+
+宝玉为 Orca 写了 Open Artifact 插件，用来在 Orca 里更好地做设计、写文档。梁金晶同一周期的帖子是在讲自己如何用 Gemini Neon 扫代码、改 Orca UI，与这个插件不是同一件事，只是被放在同一条发布帖里引用。
+
+README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cursor、Copilot、Antigravity 等编程 Agent；这个插件把它们接到 Orca 里的 Open Artifact——幻灯片、设计、白板、文档和仪表盘在 Orca 自己的浏览器里以标签页打开；你在页面上发的评论，即使 Agent 已经闲着，也能被送到做出该产物的那个 Agent；侧栏会列出当前工作区的 artifacts。它不是又一个 Harness，而是挂在已有 Harness 上的 Artifacts 层。这与宝玉回 LinearUncle 的话一致。
+
+依赖：Orca 1.4.276 或更新，Node.js 22.18+，并且还要有 Open Artifact 本身——要么给所用的每个 Agent 安装对应的 Open Artifact 插件（提供 tools、skill 和运行时），要么对没有官方插件的 Agent 使用 `npm i -g @open-artifact/cli`。
+
+安装：在 Orca 的 Settings → Plugins 里添加 `JimLiu/open-artifact-orca` 并批准；或运行 `orca plugin install JimLiu/open-artifact-orca`，再按它打印出的指纹跑一次 `--approve`。这是 **full-access / trusted-worker** 插件：worker 在独立的 Node.js 进程里以当前用户权限运行，这样才能连上本机的 Open Artifact daemon。批准前 Orca 会列出权限：`agent:read`（看各终端里的 Agent 状态）、`workspace:read`（把工作区位置告诉 daemon）、`terminal:send`（在已结束的 Agent 终端里打入一行固定的唤醒句）、`notifications:show`（页面消息等了五分钟时提醒一次）、`settings:own`。
+
+页面评论的传递方式值得单独记：评论先进入该会话的 inbox，等 Agent 下一轮由它自己的 hooks 接手；若 Agent 已经结束（不是正在工作、不是在提问、不是在等许可），插件就在终端里打入设置里的 **Wake line**（默认是 `Open Artifact: new messages from an artifact page are waiting. Handle them.`）并回车。唤醒句不会带上页面原文；Agent 工作、提问或等待时不会打字。Claude Code 留给它自己的插件处理。SSH / WSL 上的远程 Agent 连不到这台电脑的 daemon，不参与。没有 Open Artifact 插件的 Agent（OpenCode、Gemini 等）需自行加 MCP 服务器 `open-artifact mcp --harness orca --session-env ORCA_PANE_KEY`，并只为这些 Agent 打开，且不要跨 Agent 共享同一个进程。
