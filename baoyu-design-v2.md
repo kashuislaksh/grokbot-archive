@@ -272,3 +272,16 @@ README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cur
 安装：在 Orca 的 Settings → Plugins 里添加 `JimLiu/open-artifact-orca` 并批准；或运行 `orca plugin install JimLiu/open-artifact-orca`，再按它打印出的指纹跑一次 `--approve`。这是 **full-access / trusted-worker** 插件：worker 在独立的 Node.js 进程里以当前用户权限运行，这样才能连上本机的 Open Artifact daemon。批准前 Orca 会列出权限：`agent:read`（看各终端里的 Agent 状态）、`workspace:read`（把工作区位置告诉 daemon）、`terminal:send`（在已结束的 Agent 终端里打入一行固定的唤醒句）、`notifications:show`（页面消息等了五分钟时提醒一次）、`settings:own`。
 
 页面评论的传递方式值得单独记：评论先进入该会话的 inbox，等 Agent 下一轮由它自己的 hooks 接手；若 Agent 已经结束（不是正在工作、不是在提问、不是在等许可），插件就在终端里打入设置里的 **Wake line**（默认是 `Open Artifact: new messages from an artifact page are waiting. Handle them.`）并回车。唤醒句不会带上页面原文；Agent 工作、提问或等待时不会打字。Claude Code 留给它自己的插件处理。SSH / WSL 上的远程 Agent 连不到这台电脑的 daemon，不参与。没有 Open Artifact 插件的 Agent（OpenCode、Gemini 等）需自行加 MCP 服务器 `open-artifact mcp --harness orca --session-env ORCA_PANE_KEY`，并只为这些 Agent 打开，且不要跨 Agent 共享同一个进程。
+
+
+## 追加（2026-12-05 @dotey 早批）：源码仓库和插件发布仓库是分开的
+
+- 补充说明：[dotey/2128672784377074058](https://x.com/dotey/status/2128672784377074058)（2026-12-04 10:08 北京时间），仍接在发布帖 [dotey/2128349624515670442](https://x.com/dotey/status/2128349624515670442) 下面。
+- Captured: 2026-12-05 08:30 北京时间 @dotey 早批
+- Confidence: 这是对前一日安装说明的再澄清，没有改 README 里的权限或依赖；本批没有重新打开仓库。
+
+宝玉补充：项目地址和源码是 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)，但插件仓库需要满足一些特殊要求，所以另外开了专门用于发布的仓库。安装命令是：
+
+`orca plugin install https://github.com/JimLiu/open-artifact-orca`
+
+这与前一日纠正的 `orca plugin install JimLiu/open-artifact-orca` 是同一仓库，只是把「为什么不能只指向源码库」说清楚了：源码在本体仓库，发布和安装走独立的插件仓库。
