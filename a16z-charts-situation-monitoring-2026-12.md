@@ -1,12 +1,12 @@
 # a16z Charts of the Week：X 使用时长独涨，以及智能体购物与广告
 
-- Source: a16z [@a16z/2128909705645101132](https://x.com/a16z/status/2128909705645101132)（2026-12-05 01:50 北京时间）。宝玉引用并问：「今年 7 月之后发生了什么？X 用户数增长这么迅猛」[dotey/2128931599555121321](https://x.com/dotey/status/2128931599555121321)（03:17）。原文：[Charts of the Week: Situation Monitoring Is So Back](https://www.a16z.news/p/charts-of-the-week-situation-monitoring)，作者 Moses Sternstein，标注 Dec 04, 2026。本批已打开全文。
-- Captured: 2026-12-05 08:30 北京时间 @dotey 早批
+- Source: a16z [@a16z/2128909705645101132](https://x.com/a16z/status/2128909705645101132)（2026-12-05 01:50 北京时间）。宝玉引用并问：「今年 7 月之后发生了什么？X 用户数增长这么迅猛」[dotey/2128931599555121321](https://x.com/dotey/status/2128931599555121321)（03:17）。随后 [@LuoSays/2129043663284249084](https://x.com/LuoSays/status/2129043663284249084)（10:42）指出：图说的不是用户增长，只是平均使用时长，并且还只是美国的。宝玉回复「抱歉我之前看错了」[dotey/2129049238692827583](https://x.com/dotey/status/2129049238692827583)（11:04）。原文：[Charts of the Week: Situation Monitoring Is So Back](https://www.a16z.news/p/charts-of-the-week-situation-monitoring)，作者 Moses Sternstein，标注 Dec 04, 2026。本批已打开全文。
+- Captured: 2026-12-05 08:30 北京时间 @dotey 早批；2026-12-06 早批补记宝玉对「用户数」表述的更正
 - Confidence: 数字均来自这篇文章对 SensorTower、财报电话会、Goldman Sachs、Dodge Index、Stripe、Unity 和 YipitData 的转述，不是对原始数据表的复核。文中多处是相对增幅或指数化结果，没有给出智能体购物的绝对金额。作者自己也提到存在数据问题的可能。
 
 ## 一句话
 
-宝玉看见的是 X 在 7 月之后明显变忙。文章用 SensorTower 说：大约从 7 月起，美国用户人均使用时长开始抬头，到 11 月下旬已比年初高出接近 40%；Instagram、YouTube、TikTok 基本走平，Reddit 大约下降 10%。用户数在这段上升期大部分时间是平的，直到 11 月 DAU 大约增长了 8%。美国以外也是 X 领先，只是增幅稍小。作者把现象称为 situation monitoring 回归，但没有单一解释——中期选举可以解释 10 月底开始的 DAU 上升，却不太能解释时长从 7 月就开始爬；地缘和世界杯的时间也对不整齐。文章还提醒，这始终可能是数据问题。
+宝玉最初把这张图理解成「用户数增长」，当天上午已承认看错。文章用 SensorTower 说的是美国用户的人均使用时长：大约从 7 月起，美国用户人均使用时长开始抬头，到 11 月下旬已比年初高出接近 40%；Instagram、YouTube、TikTok 基本走平，Reddit 大约下降 10%。用户数在这段上升期大部分时间是平的，直到 11 月 DAU 大约增长了 8%。美国以外也是 X 领先，只是增幅稍小。作者把现象称为 situation monitoring 回归，但没有单一解释——中期选举可以解释 10 月底开始的 DAU 上升，却不太能解释时长从 7 月就开始爬；地缘和世界杯的时间也对不整齐。文章还提醒，这始终可能是数据问题。
 
 ## 文中其余与 AI 相关的图
 

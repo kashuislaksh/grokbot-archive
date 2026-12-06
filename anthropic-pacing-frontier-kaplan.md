@@ -1,7 +1,8 @@
 # Anthropic Kaplan：用什么指标给前沿设限
 
 - Source: [Measuring model capabilities for pacing the frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)（Dec 4, 2026，已打开正文；署名 Jared Kaplan，Anthropic 联合创始人兼首席科学家）。
-- Captured: 2026-12-05 每日科研简报
+- 相关讨论：@dongxi_nlp 把两家预训练 loss 曲线放在一起读 [dongxi_nlp/2128946069069574405](https://x.com/dongxi_nlp/status/2128946069069574405)（2026-12-05 04:14 北京时间），宝玉转发 [dotey/2129135068425666996](https://x.com/dotey/status/2129135068425666996)（16:45）。
+- Captured: 2026-12-05 每日科研简报；2026-12-06 @dotey 早批补记上述对照阅读
 - Confidence: 论点、对照数字和建议均来自已打开的这篇官方文章。文中图表本身没有逐点读数，下列 AECI / loss 数字以正文表述为准。OpenAI 方面的原始文章本批未打开。
 
 ## 一句话
@@ -31,6 +32,10 @@ Pachocki 上月公布了回溯到 GPT-3.5 的 OpenAI 预训练 loss 趋势，并
 ## 限度
 
 这是一篇政策与度量讨论，不是新算法。AECI 是 Anthropic 内部版本，且 Claude 用的是最佳内部设置，OpenAI 数据来自公开设置，两条曲线不能当作对等比较。文中关于“更强预训练更对齐”和监控性的判断，作者自己写成初步、情境性的。图表未在本批中逐点读数。
+
+## 相关讨论
+
+@dongxi_nlp 的读法是：2024–25 年的 RL 时期，两家基座进展都放缓；OpenAI 的基座从 2023 到 2025 年几乎没动，Anthropic 则经历了 Sonnet 3.5、3.6、3.7 的平台期，而 3.7 是 Anthropic 第一个带扩展思考的模型。尽管如此，从 Claude 3 Opus 到 3.5 Sonnet，再到 Opus 4 和 Opus 4.5，Anthropic 的 loss 仍在下降，这与 Kaplan 仍看重预训练的观点一致。到了 2026 年，两家的预训练似乎都在恢复，而且拐点几乎同时出现；OpenAI 曲线显得更陡，主要是因为它此前停滞更久。这是看图的个人归纳，不是 Kaplan 或 OpenAI 的原文表述，图上的具体读数本批也没有复核。
 
 ## 相关归档
 

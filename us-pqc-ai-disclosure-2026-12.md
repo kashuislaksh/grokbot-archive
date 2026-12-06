@@ -1,9 +1,10 @@
 # 美政府与九家公司同日催促迁到后量子加密：AI 公司披露影响现有密码的发现
 
 - Source: 宝玉长帖 [dotey/2128360975019475091](https://x.com/dotey/status/2128360975019475091)（2026-12-03 13:29 北京时间；引用 NSA 网络账号 [NSACyber/2128214519084163363](https://x.com/NSACyber/status/2128214519084163363)）。官方文件： [CISA / NSA / 白宫国家网络总监办公室联合声明](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)（2026-12-02）、[NSA 新闻稿](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)（2026-12-02）、[九家公司联合声明（挂在 Anthropic 官网，日期写 Dec 2, 2026）](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)。对照阅读：[Filippo Valsorda 分析](https://words.filippo.io/nsa-advisory/)（2026-12-02）、Cloudflare CEO Matthew Prince 原帖 [eastdakota/2128329678633287903](https://x.com/eastdakota/status/2128329678633287903)（2026-12-03 11:25 北京时间）。
+- 2026-12-06 补充：宝玉长帖 [dotey/2129365734069329958](https://x.com/dotey/status/2129365734069329958)（2026-12-06 08:02 北京时间；引用的是 Anthropic 12-04 的 Kaplan 预训练 loss 帖，正文则是对 12-05 联合声明的整理）。文中列出的官网链接与既有笔记相同，本批未再通读声明原文；The Information、纽约时报、金融时报和白宫转发等媒体细节是宝玉转述，本批未打开这些报道。
 - 2026-12-05 补充（已打开正文）：[OpenAI 与 Anthropic 联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography/)、[Anthropic 同文](https://www.anthropic.com/news/joint-statement-cryptography)。声明中引用的 Shafi Goldwasser 文章：[In the age of AI and quantum computing, we need more cryptography, not less](https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/)（Fortune，2026-12-04 10:30 ET，已打开全文）。OpenAI 页还链到 [Anthropic 格子密码仓库](https://github.com/anthropics/formal-math/tree/main/lattices) 与 12-02 的政府声明，本批未再通读仓库。
 - 可与此前格子密码论文笔记 [anthropic-lattice-crypto-claude-cirg.md](anthropic-lattice-crypto-claude-cirg.md) 并读：那次结论是现行 ML-KEM / ML-DSA 仍远超可攻击范围；这次官方仍把这两项当作迁入目标。两家 12-05 声明也明确写，此次弱点与 Anthropic 近期格子密码论文无关。
-- Captured: 2026-12-04 08:30 北京时间 @dotey 早批；2026-12-06 每日科研简报补记 12-05 联合声明
+- Captured: 2026-12-04 08:30 北京时间 @dotey 早批；2026-12-06 每日科研简报补记 12-05 联合声明；2026-12-06 @dotey 早批再补其长帖整理
 - Confidence: 三份官方声明、Valsorda 全文和 Prince 主帖均已打开。12-05 两家官网声明和 Goldwasser 全文亦已打开。宝玉长帖是面向中文读者的整理，多数要点与原文相符；但他把联署写成「八家」，名单里没有 Meta。Anthropic 官网上的 12-02 声明明确是 Amazon、Anthropic、Apple、Cloudflare、Google、**Meta**、Microsoft、OpenAI 和 Oracle 九家。下面以官方文本为准。Valsorda 关于「256 位椭圆曲线可能已被削弱」的判断是他的个人解读，NSA 并未点名任何算法已被攻破；12-05 声明仍然没有点名算法。宝玉文中另引用的 Cloudflare「73% 流量已用后量子加密」、行政令 14412 的 2030 / 2031 截止日，以及 Prince 后续「假定任何用 RSA 或椭圆曲线的都算」等回复，12-04 那批没有打开对应原文，只记作宝玉或他转述的说法。
 
 ## 一句话
@@ -25,6 +26,21 @@ OpenAI 与 Anthropic 12-05 的声明几乎逐字相同，分别挂在 [OpenAI Ne
 Goldwasser 在 Fortune 的文章日期是 2026-12-04 10:30 ET，署名写明她是 Duality Technologies 联合创始人、MIT 数学教授，2012 年图灵奖得主；Fortune 也注明 Duality 销售同态加密产品，文中被点名。她根据「今天能看到的证据」认为，密码学的数学基础并没有崩塌，并把 AI 工具看成发现「攻破密码系统究竟需要什么」的机会。她复述了 12-02 政府口径（不构成立即、广泛的威胁），并区分私下披露与 Anthropic 11-30 公开的格子密码研究：文中写，对某些结构化格子提出的新量子攻击，要以天文尺度的量子能力和计算资源才能威胁今天已部署的系统；该研究没有改进对主流格子密码的已知经典攻击，也不削弱基于无结构格子的系统。在披露政策上，她欢迎实验室、国家安全机构和密码学界更紧密的协调，但把「谨慎披露」和「减慢科学发现本身」分开，并写：「我们也不能假定数学发现可以被限制在国界之内，或少数几家 AI 实验室之内。减慢正当研究，并不会阻止潜在对手独立做出类似发现。」她同时主张加快迁到后量子密码，并认为 AI 辅助的数学发现也可能在量子计算进步之外挑战现有假设，因此需要算法多样性、纵深防御和密码敏捷性。后半部分有对同态加密、机密计算和 Duality / OpenFHE 产品的论述，那是作者立场和公司背景，不是对 12-05 声明的新事实。
 
 12-05 声明仍然没有点名算法、具体弱点或发现日期。Valsorda 关于 256 位椭圆曲线可能被削弱的推断，并未被这两家证实或否认。
+
+
+## 2026-12-06 补充：宝玉长帖里多出来的时间线与媒体转述
+
+宝玉 08:02 的长帖把声明要点写成三条：弱点在底层数学公式里、不是新造漏洞，不影响后量子标准，对公众没有现实威胁；算法、方法和发现日期均未公布；两家把自身系统换成后量子加密的期限从「几年后」提前到 2027 年上半年。这些与已打开的官网声明一致。
+
+他按日期排列的经过是：12 月 2 日 NSA 发通知、称收到「前沿 AI 公司」的非公开通报但未点名；12 月 3 日市场陷入恐慌，他写比特币单日跌幅超 10%、跌至两年多低点（本批未核验行情）；12 月 5 日两家出面认领，并称已向美国政府报告、与官方商讨公开范围与时机；其后白宫账号转发国家情报总监 Jay Clayton 的表态，称双方做了「前所未有的协调」。白宫转发和 Clayton 原话本批未打开。
+
+关于发现过程，他转述：11 月 30 日 The Information 报道，OpenAI 首席研究官要求研究员停止用公司模型攻克密码学难题；12 月 3 日《纽约时报》援引知情人称，NSA 前几周要求两家暂停密码学研究，后续工作交给一个与 NSA 配合的小团队。这些是对匿名来源报道的转述，官方声明里没有写到这一层。
+
+关于「哪把锁」，他再次强调声明没有点名，并转述《金融时报》称 RSA-2048 没有被攻破；Valsorda 用排除法推断问题出在 256 位椭圆曲线，涉及多数网站加密、Signal、SSH，比特币钱包签名算法是其近亲。这与既有笔记里「Valsorda 的个人推断尚未被官方证实或否认」一致，仍不能当成已证实的破译。
+
+迁移时间表方面，他对比：美国政府今年 6 月给联邦核心系统定的期限是 2030 到 2031 年底；12 月 3 日 Cloudflare 把整体迁移从 2029 年提前到 2027 年；OpenAI 与 Anthropic 定在 2027 年上半年。他还区分「防偷听」的密钥交换（可被 harvest-now-decrypt-later）和「盖公章」的证书与签名：过去业内认为换公章不用急，但若短期内有人能伪造身份，全网换证书需要好几年，时间更紧。Cloudflare「73% 真人连接已用后量子加密」仍是他的转述，12-04 那批没有打开对应原文，本批也没有补开。
+
+普通人仍是保持系统自动更新；企业按 NSA 六步盘点 RSA 与椭圆曲线、升级 TLS 1.3 并开启新旧叠加的后量子密钥交换。这些建议与既有笔记中的公开口径相符。
 
 ## 三份文件分别说了什么
 
