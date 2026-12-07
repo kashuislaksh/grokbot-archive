@@ -285,3 +285,21 @@ README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cur
 `orca plugin install https://github.com/JimLiu/open-artifact-orca`
 
 这与前一日纠正的 `orca plugin install JimLiu/open-artifact-orca` 是同一仓库，只是把「为什么不能只指向源码库」说清楚了：源码在本体仓库，发布和安装走独立的插件仓库。
+
+## 追加（2026-12-07 @dotey 早批）：仓库迁到 openartifactsai/open-artifacts，并有独立官网与分享站
+
+- Source: 宝玉公布 12 词讲解视频的原始 Artifact [dotey/2129495230948982939](https://x.com/dotey/status/2129495230948982939)（2026-12-06 16:36 北京时间），随后说明「用的 Open Artifacts 插件」并给出新仓库 [dotey/2129504610926604723](https://x.com/dotey/status/2129504610926604723)（17:13）；随即转发向阳乔木（@vista8）[dotey/2129505450123010247](https://x.com/dotey/status/2129505450123010247) ← [vista8/2129504832700764238](https://x.com/vista8/status/2129504832700764238)
+- 新仓：[openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts)。官网：[open-artifacts.ai](https://open-artifacts.ai/)。分享站示例：[openartifacts.net/a/96z6tc95bpkq4x6fset7](https://openartifacts.net/a/96z6tc95bpkq4x6fset7)
+- 本批打开了官网正文，以及仓库 [README](https://raw.githubusercontent.com/openartifactsai/open-artifacts/main/README.md) 与 [README.zh-CN.md](https://raw.githubusercontent.com/openartifactsai/open-artifacts/main/README.zh-CN.md)。访问此前笔记里的 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact) 和 [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design)，最终都落到新组织下的这个仓库。
+- Captured: 2026-12-07 08:30 北京时间 @dotey 早批
+- Confidence: 更名、跳转、类型表、安装入口和自托管方式以本批打开的官网与 README 为准。宝玉原帖本身只给出了 Artifact 链接、一句「用的 Open Artifacts 插件」和仓库地址。向阳乔木提到的 newmax、Cindy 接入是他的转述，本批没有打开这两个产品做复核。GitHub 页面抓到的 star 数不可靠，不以之为准。12 词影片本身仍未审看。
+
+这是继 11-18 从 baoyu-design 改名为 Open Artifact（当时仓库在 [JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)）之后，又一次组织与命名上的迁移：项目现在叫 **Open Artifacts**（复数），源码在 GitHub 组织 `openartifactsai` 下，并有了独立官网和用于公开分享作品的 `openartifacts.net`。README 仍写 **Formerly `baoyu-design`**，并说明旧的 baoyu-design 地址会跳转到这里。从 Open Artifact 0.22 及更早版本迁过来时，旧插件名是 `open-artifact`；文档给出的切换命令是 `open-artifacts agents migrate <app>`，或先卸旧插件再按新方式安装。
+
+统一入口的说法也跟着改了措辞：一个本地 daemon、一个页面框架、一个 `/open-artifacts` skill，再为每个 Agent 应用各配一个插件。流程不变——Agent 写出普通文件夹，本机编辑器打开，评论可「Send to agent」回到会话——但对外发布和产品集成更完整：可自托管到办公室网络、Docker Compose + Caddy 的自有服务器，或 Cloudflare Workers + D1 + Durable Objects，并用 `open-artifacts remote add work https://artifacts.example.com` 添加远程。命令行入口是 `npm install -g @openartifactsai/cli`，可用 `open-artifacts agents list` / `open-artifacts agents install claude-code` 给本机已有的 Agent 装插件。给 Agent 产品集成的 Node SDK 现为 [`@openartifactsai/harness-kit`](https://github.com/openartifactsai/open-artifacts/tree/main/packages/harness-kit)；非 JavaScript 应用走 stdio 桥 `open-artifacts harness --stdio`。DeepSeek Harness 的包名改为 `dsh-open-artifacts`。安装仍要求 **Node.js 22.18+**。
+
+九种类型与 11-26 以来的记录一致：Slides、Design、Design System、Whiteboard、Sheets、Data、Docs、Motion、Page。README 列出的插件安装入口覆盖 Claude Code、Codex / ChatGPT 桌面、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、Orca、网页版 ChatGPT、DeepSeek Harness、Pi、OMP、Hermes Agent；官网还写「任何能跑命令的 Agent」可用 skill 和 CLI，并可用开放的 Harness API 做进自己的 Agent 产品。
+
+宝玉这次把自己 12 月 4 日那期「说得出，才要得到：12 个词」讲解视频的原始 Motion 作品公开在分享站上，并明确说用的是 Open Artifacts 插件。分享页标题就是这句，类型为 Motion，页面记录更新于 2026-12-06 12:05 北京时间，viewer 0.24.0。讲解内容的笔记在 [dotey-twelve-experience-terms-for-ai.md](dotey-twelve-experience-terms-for-ai.md)；影片本身本批仍未审看。
+
+向阳乔木在该帖下补充：做 harness 的人可以集成 Open Artifacts，并称 yangyi 的 newmax 和「黄老板的 cindy」都已接入，同时给出官网 [open-artifacts.ai](https://open-artifacts.ai/)。Cindy 插件市场可安装 Open Artifact，已记在 12-01 节；newmax 的接入是这条新信息，本批没有打开 newmax 核实。

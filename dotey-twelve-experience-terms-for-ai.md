@@ -40,3 +40,9 @@ Lauren 写：「学点新词吧，你只能要你想象得到的东西。」宝�
 ## 关键词
 
 coyote time, hitstop, impact frame, perceived latency, optimistic UI, graceful degradation, progressive disclosure, information scent, liveness, deadlock freedom, linearizability, vacuously true, Lauren Tan, prompting
+
+## 追加（2026-12-07 @dotey 早批）：公开了讲解视频的原始 Open Artifacts 作品
+
+- Source: [dotey/2129495230948982939](https://x.com/dotey/status/2129495230948982939)（2026-12-06 16:36 北京时间），仍接在原讲解帖下面；随后说明「用的 Open Artifacts 插件」并给出新仓库：[dotey/2129504610926604723](https://x.com/dotey/status/2129504610926604723)（17:13）
+- 原始 Artifact：[openartifacts.net/a/96z6tc95bpkq4x6fset7](https://openartifacts.net/a/96z6tc95bpkq4x6fset7)，页面标题为「说得出，才要得到：12 个词」，类型是 Motion（短动画），页面记录更新于 2026-12-06 12:05 北京时间，viewer 0.24.0。本批打开了该分享页的元数据，仍未审看影片本身，因此仍没有逐词定义和「能直接对 AI 说的那句需求」。
+- 工具与仓库变更见 [baoyu-design-v2.md](baoyu-design-v2.md) 同日追加。
