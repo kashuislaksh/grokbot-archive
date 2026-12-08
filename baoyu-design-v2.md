@@ -303,3 +303,45 @@ README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cur
 宝玉这次把自己 12 月 4 日那期「说得出，才要得到：12 个词」讲解视频的原始 Motion 作品公开在分享站上，并明确说用的是 Open Artifacts 插件。分享页标题就是这句，类型为 Motion，页面记录更新于 2026-12-06 12:05 北京时间，viewer 0.24.0。讲解内容的笔记在 [dotey-twelve-experience-terms-for-ai.md](dotey-twelve-experience-terms-for-ai.md)；影片本身本批仍未审看。
 
 向阳乔木在该帖下补充：做 harness 的人可以集成 Open Artifacts，并称 yangyi 的 newmax 和「黄老板的 cindy」都已接入，同时给出官网 [open-artifacts.ai](https://open-artifacts.ai/)。Cindy 插件市场可安装 Open Artifact，已记在 12-01 节；newmax 的接入是这条新信息，本批没有打开 newmax 核实。
+
+## 追加（2026-12-08 @dotey 早批）：Artifacts 的定位——MCP / Skill / Artifacts 三分法，以及「Send to agent」的同步机制
+
+- Source: 宝玉长帖 [dotey/2129962742786277793](https://x.com/dotey/status/2129962742786277793)（2026-12-07 23:34 北京时间，附视频，引用 @hiheimu [hiheimu/2129920597895348266](https://x.com/hiheimu/status/2129920597895348266)）；同线程英文回复「Send to agent」同步机制 [dotey/2129967416394277212](https://x.com/dotey/status/2129967416394277212)（23:52）；回复 @wenh26577028「agy 就是 Antigravity，支持的」[dotey/2130100158637781161](https://x.com/dotey/status/2130100158637781161)（2026-12-08 08:40）
+- 被引用的 @hiheimu 帖（20:46）：觉得这个开源项目「是 aiagent 下一阶段必争之地」，核心是所见即所得，并期待把 AI 给的 PRD、流程做成适合人阅读的可视化界面，再在上面拖拽增删改。
+- 仓库链接：[openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts)。本批打开了 [plugins/README.md](https://raw.githubusercontent.com/openartifactsai/open-artifacts/main/plugins/README.md) 核对各家 Agent 收到评论的时机。
+- Captured: 2026-12-08 08:30 北京时间 @dotey 早批
+- Confidence: 四个卖点与结尾口号是宝玉原帖原话的整理；同步机制来自宝玉的英文回复，并与仓库 plugins/README 的各插件表格对照，二者一致。视频本身未审看。抓取时定位帖约 260 赞、366 收藏、40 回复、约 2.7 万曝光。
+
+### 三分法
+
+宝玉把 Agent 基础设施分成三层：
+
+- **MCP** 解决了工具调用的统一标准。
+- **Skill** 解决了 LLM 专业领域技能不足的问题。
+- **Artifacts** 要解决的是**所见即所得编辑**，以及 **Agent 和人一起协作**的问题。
+
+### 四个理由
+
+1. **所见即所得。** Skill 很好，但结果除非另起浏览器页面，否则看不到。例如让 Agent 做视频，希望马上看到做成什么样，而不是等半小时以上看到成品、想调整时已经烧了很多 Token。
+2. **Agent 和人更好协作。** 让 Agent 写文章后要修改，最佳交互不是截图或写一堆提示词，而是像 Word 批注一样写几句评论让 Agent 去改；Agent 可以给建议，修改记录在 History 里可查。团队场景：设计师做好设计稿，同事在稿上评论批注，最后设计师让 Agent 按批注统一修改。
+3. **Agent 友好的作品。** 传统软件都是为人设计的，加了 MCP 也不一定顺手：让 Agent 直接操作 PowerPoint 多半不好看，因为那不是它熟悉的格式；HTML 训练充分，能做漂亮，结果也容易交给其他 Agent 读取修改。Figma 很专业，但 AI 把有效注意力花在「怎么操作」上，就难做出好看页面；剪映同理，不如 Agent 自己写脚本剪视频高效。
+4. **本地优先。** Claude Artifacts 做得最好，但数据都在它的云端，无法本地做版本管理，账号一被封就都没了。Artifacts 作品应是本地资产。
+
+结尾：「这就是 Open Artifacts 在做的事情。**你可能不需要再多一个 Agent Harness 了，但每个 Harness 都需要 Artifacts。**」
+
+### 「Send to agent」怎么同步
+
+有人问 how does the send to agent sync work，宝玉用英文回复：
+
+1. **不是每个 Agent 的支持方式都一样**，取决于宿主暴露的 hooks/API：
+   - **即时 / 可唤醒闲置会话**：Claude Code、Codex（含 ChatGPT Desktop）、Antigravity、ZCode、DeepSeek Harness（DSH）、Pi、OMP、Hermes Agent，以及在 Orca 终端里跑的 Agent。
+   - **基于 hook（不唤醒闲置会话）**：Cursor、GitHub Copilot、Grok Build、Devin——消息在会话开始、工具调用之后或回合结束时注入。
+   - **通用 MCP / Skill 型 Agent（如 ChatGPT 网页版）**：没有推送，评论随下一次工具返回带上，或通过 `ArtifactComments { action: "wait" }` 获取。
+2. **核心流程：本地 Inbox → 批量取出。** 点「Send to agent」（或在评论里 @agent）后，由本地 daemon 路由：
+   - **1.5 秒合并窗口**：同一 Artifact 的连续评论/请求合并成一个 payload。
+   - **实时推送或 JSONL Inbox**：完整 Harness 适配器（DSH、Pi、OMP、Hermes）实时收到；其余追加到按会话划分的本地队列 `inbox/<session>.jsonl`。
+   - **批量读取**：hooks 或下一次工具调用一次性取出整个队列（`Inbox.take()`）。
+
+仓库 [plugins/README.md](https://github.com/openartifactsai/open-artifacts/blob/main/plugins/README.md) 的表格与此一致：Cursor 在会话开始、每次工具调用后、回合结束以 follow-up 收到评论；Grok Build 在工具调用后与回合结束收到，闲置会话要等下一轮；Antigravity 的闲置会话可用 `agentapi send-message` 启动；DSH、Pi、OMP 标为 full adapter（L3），闲置时直接开新回合。
+
+另有读者问「agy 目前不支持吗」，宝玉回：「agy 就是 Antigravity，支持的。」
