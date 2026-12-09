@@ -40,6 +40,26 @@ Opus 5.5 发布后，Agent 剪视频已接近「Claude Code 刚发布时」那�
 - 建议：**不要重造专业 NLE 时间线**；做好初剪并方便交接给现有专业软件。
 - 分歧：Alex 纯聊天完成；Sabba 认为视频跨时间与空间坐标，需要更复杂 UI。品牌一致性/可重复性仍未解决。
 
+
+## 追加（2026-12-09 @dotey 早批）：让 Agent 通过 Timeline 剪辑视频是一条歪路
+
+- Source: 宝玉 [dotey/2130458764897828934](https://x.com/dotey/status/2130458764897828934)（2026-12-09 08:25 北京时间）引用 [@binghe 介绍 WeftCut](https://x.com/binghe/status/2130287743326638383)（2026-12-08 21:05）；宝玉在同串下自回复 [dotey/2130459081110638697](https://x.com/dotey/status/2130459081110638697)（08:26），只附了自己 2026-11-11 的旧帖 [dotey/2120254102097526953](https://x.com/dotey/status/2120254102097526953)
+- 仓库（本批已读 README）：[WeftCut/WeftCut](https://github.com/WeftCut/WeftCut)
+- Captured: 2026-12-09 08:30 北京时间 @dotey 早批
+
+宝玉的判断：让 Agent 通过 Timeline 剪辑视频是一条歪路，是人操作视频剪辑软件的惯性思维；**Agent 用代码和命令行直接剪辑视频才是正道**。人也**不需要用 Timeline 编辑器去审查编辑结果，视频播放器加标记工具就足够了**。
+
+这与本笔记 10-28 记录的立场一致：BaoCut 把时间线编辑器退居二线，默认只要简单预览播放，能标记让 Agent 知道改哪即可。
+
+他自回复引用的 11-11 旧帖讲的是如何尽早让人评估视频结果，在做 BaoCut 时的三级确认：
+1. **脚本（可选）**：先写 Script 确认是否满足要求，但文本脚本不直观、需要人有耐心；可改成生成可视化的 HTML 分镜草稿。
+2. **HTML 版本视频或类似可视化内容**：现在 Opus 5.5 做的视频基本是 HTML + JS，网页就能预览，不必截屏录制成视频才能确认。BaoCut 定义了一套类似 hyperframe 的格式、兼容 HTML，视频生成好一部分就能用播放器预览，不用等全部完成和漫长的截屏录制。
+3. **最终视频**：前面都确认完，才导出最终视频。
+
+被引用的 @binghe 帖介绍 **WeftCut**：开源剪辑器，支持 macOS、Windows、Linux；通过本地 MCP 服务把放置、裁剪、分割、加字幕、混音、保存检查点这些真实剪辑动作交给 AI，改动直接落在你正在看的时间线上，播放中也能实时生效；语音和视觉引擎按需下载，AI 能力全部来自外部 Agent。README 补充：每一步编辑进入撤销历史，Agent 工作会话开始时有检查点可一键恢复；有 Timeline diff（标出新增、删除、修改的片段，可逐处播放后 Approve all / Revert all）；"Tacks" 可在一段时间上钉便签，Agent 在需要人决定的地方留 Tack；"Motif" 是用 HTML/CSS/SVG/WebGL 写的动画叠层，让编程 Agent 直接写动态图形。项目仍在 v1.0.0 前开发中。
+
+对照：WeftCut 的卖点正是"把整条时间线开放给 AI"，宝玉认为方向错了；但 WeftCut 的 Tacks 和 diff 审查，与宝玉说的"播放器加标记工具"在"人只做标记和确认"这一点上有相通之处。
+
 ## 关键词
 
-Opus 5.5, Agent 剪辑, BaoCut, Skill 训练, VEED, Codex 无编辑器, ASR TTS
+Opus 5.5, Agent 剪辑, BaoCut, Skill 训练, VEED, Codex 无编辑器, ASR TTS, WeftCut, Timeline 歪路, HTML 预览分级确认
