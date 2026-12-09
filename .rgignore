@@ -1,0 +1,5 @@
+!.agents/
+.agents/transcripts/
+.agents/scratch/
+.agents/logs/crawls/
+clippings/*.srt
