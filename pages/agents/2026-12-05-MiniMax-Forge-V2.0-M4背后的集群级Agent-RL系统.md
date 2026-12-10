@@ -2,7 +2,7 @@
 
 - Source: [Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4](https://www.minimax.io/blog/forge-v2)（2026-12-04，已打开正文；研究博客列表亦标注 2026-12-04）。
 - Captured: 2026-12-05 每日科研简报
-- Confidence: 架构、吞吐和算法数字均来自已打开的这篇官方博文。本批没有打开配套代码仓库，也没有复现实验。M4 模型卡与评测见既有笔记 [2026-12-04-Also-seen-Vercel-AI-Gateway更新写M4已上架.md](2026-12-04-Also-seen-Vercel-AI-Gateway更新写M4已上架.md)。
+- Confidence: 架构、吞吐和算法数字均来自已打开的这篇官方博文。本批没有打开配套代码仓库，也没有复现实验。M4 模型卡与评测见既有笔记 [2026-12-04-MiniMax-M4算力约束下的智能前沿.md](2026-12-04-MiniMax-M4算力约束下的智能前沿.md)。
 
 ## 一句话
 
@@ -42,9 +42,9 @@ AFlow 通过兼容 OpenAI / Anthropic 的 Inference Gateway 接入外部 harness
 
 ## 限度
 
-数字全部来自 MiniMax 自家生产负载和内部基准（AutomationBench、DeepSWE v1.1、ProgramBench、Coding RL 等），本批未独立复核。M4 的对外评测数字以 [2026-12-04-Also-seen-Vercel-AI-Gateway更新写M4已上架.md](2026-12-04-Also-seen-Vercel-AI-Gateway更新写M4已上架.md) 为准。AFlow 支持的第三方 harness 名称是博文自述，不代表这些产品官方参与了训练。
+数字全部来自 MiniMax 自家生产负载和内部基准（AutomationBench、DeepSWE v1.1、ProgramBench、Coding RL 等），本批未独立复核。M4 的对外评测数字以 [2026-12-04-MiniMax-M4算力约束下的智能前沿.md](2026-12-04-MiniMax-M4算力约束下的智能前沿.md) 为准。AFlow 支持的第三方 harness 名称是博文自述，不代表这些产品官方参与了训练。
 
 ## 相关归档
 
-- M4 模型发布：[2026-12-04-Also-seen-Vercel-AI-Gateway更新写M4已上架.md](2026-12-04-Also-seen-Vercel-AI-Gateway更新写M4已上架.md)
+- M4 模型发布：[2026-12-04-MiniMax-M4算力约束下的智能前沿.md](2026-12-04-MiniMax-M4算力约束下的智能前沿.md)
 - 当日汇总：[research-daily-2026-12-05.md](../../briefs/daily/2026-12-05-research.md)

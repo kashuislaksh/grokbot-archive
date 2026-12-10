@@ -4,7 +4,7 @@
 - 中文长帖：[@dotey](https://x.com/dotey/status/2118010240587239540)（2026-11-04 23:59 北京时间 / 15:59 UTC）
 - 跟帖（早知 Codex 用 Pierre）：[@dotey](https://x.com/dotey/status/2118011083797807403) → 引 [2026-05 帖](https://x.com/dotey/status/2051864435858276833)
 - 官方 X：[@OpenAINewsroom](https://x.com/OpenAINewsroom/status/2117999237745049883)
-- 相关已有笔记：`2026-11-03-AI写代码太快，Git扛不住：OpenAI-Pando-vs.md`（Pando）
+- 相关已有笔记：`2026-11-03-AI写代码太快，Git扛不住：OpenAI-Pando-vs-Anthropic-Scion.md`（Pando）
 - Captured: 2026-11-05 09:00 SGT @dotey 批次
 
 ## 一句话
@@ -19,7 +19,7 @@ OpenAI 宣布将收购 Pierre Computer Company（金额未披露）。Codex App 
 - **宝玉早知**：2026-05 分析 Codex 源码时已指出 TreeView / Diff View 来自 `pierrecomputer/pierre`。
 
 ## 与 Pando 的关系
-Pando 是 OpenAI **内部** agent-scale 源控后端（仍走 Git 协议）；Pierre 补的是面向 Codex 用户侧的**导航 / 审阅 / 存储 API** 与开源组件。详见 `2026-11-03-AI写代码太快，Git扛不住：OpenAI-Pando-vs.md`，此处不重复 Pando 规模数字。
+Pando 是 OpenAI **内部** agent-scale 源控后端（仍走 Git 协议）；Pierre 补的是面向 Codex 用户侧的**导航 / 审阅 / 存储 API** 与开源组件。详见 `2026-11-03-AI写代码太快，Git扛不住：OpenAI-Pando-vs-Anthropic-Scion.md`，此处不重复 Pando 规模数字。
 
 ## 为何值得记
 「Agent 产能」瓶颈从训练/推理延伸到**审查与源控 UX**：收购 Pierre = 把审代码工具链并入 Codex 产品面，而不仅是内部工程。

@@ -3,7 +3,7 @@
 - 中文长帖：[@dotey](https://x.com/dotey/status/2117484277277286623)（约 2026-11-03 13:09 北京时间 / 05:09 UTC）
 - 引用：[@OpenAIDevs](https://x.com/OpenAIDevs/status/2117408792346509663)（2026-11-03 00:09 UTC）
 - OpenAI 原文：[Scaling Git at OpenAI](https://openai.com/index/scaling-git-at-openai/)（2026-11-02）→ 全文 `clippings/2026-11-03-AI写代码太快，Git扛不住：OpenAI-Pando-vs-全文剪藏.article.md`
-- Anthropic 原文：[Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control)（2026-10-13）→ 全文 `clippings/2026-11-03-AI写代码太快，Git扛不住：OpenAI-Pando-vs.article.md`
+- Anthropic 原文：[Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control)（2026-10-13）→ 全文 `clippings/2026-11-03-Anthropic重新设计源代码管理Scion.article.md`
 - Captured: 2026-11-03 17:00 SGT @dotey 批次
 
 ## 一句话
