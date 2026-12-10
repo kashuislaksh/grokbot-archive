@@ -20,10 +20,11 @@
 
 ### AI & Agent
 
-- 实践清单：[pages/agent-usage-practice-checklist.md](pages/agent-usage-practice-checklist.md)
+- 专题/论文/剪藏文件名：`YYYY-MM-DD-<中文slug>.md`（`pages/quant-research-overview.md` 与 `briefs/` 简报除外）
+- 实践清单：[pages/2026-10-28-Agent使用实践清单.md](pages/2026-10-28-Agent使用实践清单.md)
 - 每日科研简报：[briefs/daily/](briefs/daily/)（`*-research.md`）
 - 社区/X 批次简报：[briefs/daily/](briefs/daily/)（`*-feed.md`）
-- 工程与工具链专题：[pages/agents/](pages/agents/)
+- 工程与工具链专题：[pages/agents/](pages/agents/)（`YYYY-MM-DD-<中文slug>.md`）
 
 最近科研简报：
 
@@ -39,7 +40,7 @@
 
 ### 原始长文与逐字稿
 
-- [clippings/](clippings/)（`*.article.md`、`*.blog.md`、字幕与清理稿）
+- [clippings/](clippings/)（`YYYY-MM-DD-<中文slug>.article.md` / `.blog.md` / `.note.md`，以及同日同名字幕与清理稿）
 
 ## 当前雷达关注方向
 

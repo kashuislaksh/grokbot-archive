@@ -6,9 +6,9 @@
 
 - 社区/X 批次简报：`briefs/daily/YYYY-MM-DD-feed.md`
 - 每日科研简报：`briefs/daily/YYYY-MM-DD-research.md`
-- 工程/产品专题卡：`pages/agents/<slug>.md`（跨界综合可平铺 `pages/<slug>.md`）
-- 论文卡：`pages/literature/<slug>.md`
-- 长文原文备份：`clippings/<slug>.article.md`（或既有后缀）
+- 工程/产品专题卡：`pages/agents/YYYY-MM-DD-<中文slug>.md`（跨界综合可平铺 `pages/YYYY-MM-DD-<中文slug>.md`）
+- 论文卡：`pages/literature/YYYY-MM-DD-<中文slug>.md`
+- 长文原文备份：`clippings/YYYY-MM-DD-<中文slug>.article.md`（或 `.note.md` / `.blog.md` 等既有后缀）
 - URL 审计账本：`.agents/logs/crawls/YYYY-MM-DD-feed.md` / `YYYY-MM-DD-research.md`
 - 跑批前：工作树干净时 `git pull --rebase`；阅读根 `README.md` 中的 AI 侧雷达说明
 

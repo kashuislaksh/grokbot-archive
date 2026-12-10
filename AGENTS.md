@@ -27,7 +27,7 @@
 1. **跑批前**：工作树干净时 `git pull --rebase`；阅读根 `README.md` 与 `pages/quant-research-overview.md` 的当前范围。
 2. **Inline & Spill**：跨文件用「一句结论 + 标准 Markdown 相对链接」；禁止 Obsidian `![[...]]`。
 3. **新卡片头**：`Source`、`Captured`、`Evidence`（如 `abstract-only` / `fulltext-verified` / `x-thread`）写在正文头，不把唯一来源只留在 crawl 账本。
-4. **写入路径**：feed → `briefs/daily/YYYY-MM-DD-feed.md`；research → `briefs/daily/YYYY-MM-DD-research.md`；quant 周报 → `briefs/weekly/YYYY-MM-DD-quant.md`；论文卡 → `pages/literature/`；工程专题 → `pages/agents/`；长文 → `clippings/`；PDF → `assets/literature/`；URL 账本 → `.agents/logs/crawls/YYYY-MM-DD-<stream>.md`。
+4. **写入路径**：feed → `briefs/daily/YYYY-MM-DD-feed.md`；research → `briefs/daily/YYYY-MM-DD-research.md`；quant 周报 → `briefs/weekly/YYYY-MM-DD-quant.md`；论文卡 → `pages/literature/YYYY-MM-DD-<中文slug>.md`；工程专题 → `pages/agents/YYYY-MM-DD-<中文slug>.md`（跨界综合可 `pages/YYYY-MM-DD-<中文slug>.md`）；长文 → `clippings/YYYY-MM-DD-<中文slug>.article.md`（或 `.note.md` / `.blog.md` 等既有角色后缀）；PDF → `assets/literature/`（PDF 文件名仍用 `<id>-<slug>.pdf`，不强制中文）；URL 账本 → `.agents/logs/crawls/YYYY-MM-DD-<stream>.md`。卡片/长文文件名的日期取入库日（`Captured` / `Date` / git 首次加入，北京时间），slug 用中文短名；避免 `()（）《》[]` 等字符，以免 Markdown 链接被截断。
 5. **日志纪律**：`.agents/logs/` 根层只记规则变更、源失效、摘要回查纠错；日常成功跑批不写空洞总结。
 
 ## 并发

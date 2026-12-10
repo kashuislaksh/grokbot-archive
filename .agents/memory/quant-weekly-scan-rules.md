@@ -5,8 +5,8 @@
 ## 写入路径（Canon）
 
 - 周报：`briefs/weekly/YYYY-MM-DD-quant.md`（日期为该周北京时间周一批次日）
-- 单篇论文卡：`pages/literature/<id>-<slug>.md`
-- 开放获取 PDF：`assets/literature/<id>-<slug>.pdf`
+- 单篇论文卡：`pages/literature/YYYY-MM-DD-<中文slug>.md`
+- 开放获取 PDF：`assets/literature/<id>-<slug>.pdf`（PDF 不改中文日期名）
 - 论文卡内本地 PDF 链接：`../../assets/literature/<id>-<slug>.pdf`
 - 本轮 URL / 覆盖账本：`.agents/logs/crawls/YYYY-MM-DD-quant.md`
 - 跑批前先 `git pull --rebase`（工作树干净时），并阅读根 `README.md` 与 `pages/quant-research-overview.md` 的 A/B/C/D 范围

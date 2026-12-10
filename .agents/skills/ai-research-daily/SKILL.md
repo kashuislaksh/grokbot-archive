@@ -19,8 +19,8 @@ Daily research brief covering LLM / SFT / RL / Tool-use / Agent news by nature (
 ## Write paths
 
 - Brief: `briefs/daily/YYYY-MM-DD-research.md`
-- Paper cards: `pages/literature/<slug>.md`
-- Engineering / product synthesis: `pages/agents/<slug>.md`
+- Paper cards: `pages/literature/YYYY-MM-DD-<中文slug>.md`
+- Engineering / product synthesis: `pages/agents/YYYY-MM-DD-<中文slug>.md`
 - URL ledger: `.agents/logs/crawls/YYYY-MM-DD-research.md`
 
 ## Method

@@ -97,7 +97,7 @@ ls -la /cursor/stores/store-f1e0b15b-4443-408f-aaa9-86522fd2ee8a/x-watch/
 
 ## 与实践清单的关系
 
-仓库内容恢复后，日常跑 Agent 仍对照 `pages/agent-usage-practice-checklist.md`（粒度、并行窗、AGENTS.md 清 worktree 等）。本文件只负责「机器换新后仓还在不在」。
+仓库内容恢复后，日常跑 Agent 仍对照 `pages/2026-10-28-Agent使用实践清单.md`（粒度、并行窗、AGENTS.md 清 worktree 等）。本文件只负责「机器换新后仓还在不在」。
 
 ## 关键词
 

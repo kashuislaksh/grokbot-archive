@@ -19,8 +19,8 @@ Scheduled morning/evening community or `@dotey` style batches, or ad-hoc X monit
 ## Write paths
 
 - Brief: `briefs/daily/YYYY-MM-DD-feed.md`（同日追加同一文件，不另开共享总表）
-- Topic card: `pages/agents/<slug>.md` or cross-cutting `pages/<slug>.md`
-- Full text backup: `clippings/<slug>.article.md`
+- Topic card: `pages/agents/YYYY-MM-DD-<中文slug>.md` or cross-cutting `pages/YYYY-MM-DD-<中文slug>.md`
+- Full text backup: `clippings/YYYY-MM-DD-<中文slug>.article.md`
 - URL ledger: `.agents/logs/crawls/YYYY-MM-DD-feed.md`
 
 ## Method (public)

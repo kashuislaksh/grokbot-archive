@@ -19,8 +19,8 @@ Weekly Beijing-time Monday-oriented batch for directions A–D (realized vol, HA
 ## Write paths
 
 - Weekly: `briefs/weekly/YYYY-MM-DD-quant.md`
-- Cards: `pages/literature/<id>-<slug>.md`
-- PDFs: `assets/literature/<id>-<slug>.pdf`
+- Cards: `pages/literature/YYYY-MM-DD-<中文slug>.md`
+- PDFs: `assets/literature/<id>-<slug>.pdf`（PDF 文件名保持 id-slug，不改中文日期名）
 - Card local PDF link: `../../assets/literature/<id>-<slug>.pdf`
 - Ledger: `.agents/logs/crawls/YYYY-MM-DD-quant.md`
 
