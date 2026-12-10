@@ -42,6 +42,20 @@ Goldwasser 在 Fortune 的文章日期是 2026-12-04 10:30 ET，署名写明她�
 
 普通人仍是保持系统自动更新；企业按 NSA 六步盘点 RSA 与椭圆曲线、升级 TLS 1.3 并开启新旧叠加的后量子密钥交换。这些建议与既有笔记中的公开口径相符。
 
+## 2026-12-10 补充：Anthropic 使用政策禁止用 Claude 研究破解常用密码（12-08 起）
+
+- Source: 宝玉长帖 [dotey/2130516947401953601](https://x.com/dotey/status/2130516947401953601)（2026-12-09 12:16 北京时间）引用 [Sam McCandlish](https://x.com/Sam_McCandlish/status/2130348692603597277)
+- 官方更新（本批已读）：[Updates to our Usage Policy and cyber safeguards for cryptanalysis](https://claude.com/changelog/cyber-safeguards-cryptanalysis)（Dec 8, 2026）
+- 帖内链接（本批未打开）：[Anthropic 使用政策](https://www.anthropic.com/legal/aup)、[12-05 联合声明](https://www.anthropic.com/news/joint-statement-cryptography)、[网络安全验证计划](https://support.claude.com/en/articles/14604842)
+
+这是 12-05 联合声明里"会给模型加防护"那句承诺的落地。官方原文：从 12 月 8 日起，使用政策禁止用 Claude **开发新的或改进的方法去破解现实中广泛使用的密码**，或去解决这些密码赖以安全的数学问题。扩展后的防护已在 **Opus 5.5、Fable 5.2、Mythos 5.2** 上线，预计影响 Opus 上**不到 0.006%** 的会话。
+
+- **被覆盖的研究**：攻击今天的标准算法、攻击替代它们的后量子算法、攻击安全通信协议的设计。宝玉补充：使用政策原文还写明已淘汰的老算法也算在内，并指出按这个范围，像 Anthropic 自己 11-30 公布的那类后量子格密码攻击研究，外部用户再拿 Claude 做就在禁止之列（这是宝玉的推断）。
+- **不受限的防御性工作**：给 App 加加密、在密码代码里找 bug、替换老旧加密组合、修弱随机种子、按当前最佳实践更新代码；与密码无关的量子算法也不受限。
+- **可能被误拦**：官方承认，防护可能拦截并不违规的工作，包括设计新密码，以及与之重叠的数学研究（如数论、计算复杂性理论）。误拦可在 Claude Code 里用 `/feedback` 反馈。
+- **适用范围**：对所有客户生效，包括"网络安全验证计划"（Cyber Verification Program）里的客户；受影响的请求很快会单独显示在"cryptanalysis"类别下。
+- 宝玉补充的时间线：11-30 Anthropic 公布四篇格密码论文；同日 The Information 报道 OpenAI 首席研究官 Mark Chen 让研究员别再用公司模型攻密码学难题；12-02 NSA 等三部门称收到前沿 AI 公司的私下披露；12-05 两家联合声明；12-08 Anthropic 改政策、上线拦截。Sonnet 5.5 和 Haiku 是否上了这套拦截官方没说；OpenAI 使用政策页（11-20 生效版）目前没有类似条款（宝玉核对，本批未复核）。
+
 ## 三份文件分别说了什么
 
 CISA 挂出的联合声明面向公众，口气最缓。它把前沿模型称作特朗普政府语境下的「超级智能」（SI），称这些模型已能解决一些长期未解的数学难题，对密码系统有「实际影响」；但「与这些科技公司协商后的当前评估是：近期 SI 进展并不构成对现有密码学的立即、广泛威胁」。声明追溯到 6 月签署的第 14412 号行政令《保护国家免受高级密码攻击》，并说随着 SI 能力推进，政府又进一步提速。
