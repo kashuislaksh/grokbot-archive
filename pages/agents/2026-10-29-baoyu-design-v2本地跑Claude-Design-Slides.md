@@ -345,3 +345,10 @@ README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cur
 仓库 [plugins/README.md](https://github.com/openartifactsai/open-artifacts/blob/main/plugins/README.md) 的表格与此一致：Cursor 在会话开始、每次工具调用后、回合结束以 follow-up 收到评论；Grok Build 在工具调用后与回合结束收到，闲置会话要等下一轮；Antigravity 的闲置会话可用 `agentapi send-message` 启动；DSH、Pi、OMP 标为 full adapter（L3），闲置时直接开新回合。
 
 另有读者问「agy 目前不支持吗」，宝玉回：「agy 就是 Antigravity，支持的。」
+
+## 追加（2026-12-13 @dotey 批次）：openartifactsai 组织恢复公开
+
+- 2026-12-12 10:07 北京时间，宝玉用英文公开请求 GitHub 支持：组织 openartifactsai 突然被标记并从公开视野隐藏，他确信仓库干净、属于自动误判；3 天前提交的申诉（#5127303）一直没有回复，请求加急人工审核。[帖](https://x.com/dotey/status/2131571723480809589)
+- 12-12 23:48，宝玉在该帖下回复：「Thank you guys, the organization has been reinstated.」[帖](https://x.com/dotey/status/2131778279522615432)
+- 12-13 00:12，宝玉在 12-10 的原帖下回复：「已经恢复了，感谢大家支持」，附 [openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts)。[帖](https://x.com/dotey/status/2131784182820966627)
+- 本批访问该仓库页面返回 HTTP 200。此前隐藏经过见 [2026-12-11 feed](../../briefs/daily/2026-12-11-feed.md) 与 [2026-12-12 feed](../../briefs/daily/2026-12-12-feed.md)。
