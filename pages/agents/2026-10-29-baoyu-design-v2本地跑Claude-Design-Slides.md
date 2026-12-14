@@ -352,3 +352,12 @@ README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cur
 - 12-12 23:48，宝玉在该帖下回复：「Thank you guys, the organization has been reinstated.」[帖](https://x.com/dotey/status/2131778279522615432)
 - 12-13 00:12，宝玉在 12-10 的原帖下回复：「已经恢复了，感谢大家支持」，附 [openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts)。[帖](https://x.com/dotey/status/2131784182820966627)
 - 本批访问该仓库页面返回 HTTP 200。此前隐藏经过见 [2026-12-11 feed](../../briefs/daily/2026-12-11-feed.md) 与 [2026-12-12 feed](../../briefs/daily/2026-12-12-feed.md)。
+
+## 追加（2026-12-14 @dotey 批次）：多屏原型按屏拆分，Design Skill 指引已优化
+
+- 读者 @yatudou14 反馈：从 baoyu-design 迁移到 Open Artifacts 后，其他 dc 都变成薄层，所有页面堆在 main.dc 里（约 1100 行），不便设计和维护。[提问](https://x.com/yatudou14/status/2131604728878698779)（2026-12-12 12:19 北京时间）
+- 宝玉回复（[dotey/2131978777701789758](https://x.com/dotey/status/2131978777701789758)，12-13 13:05）：问题确实存在，是 Design 的 Skill 指引不够，不是用户用错。原指引只说「跨屏共享状态的流程写在一个画板里」，没教怎么拆，于是页面全堆进 Main，其他 dc 成了反过来引用 Main 的薄层。
+- 宝玉给出的结构：每屏一个 dc 文件；Main 只管共享状态和页面切换，用 dc-import 引入各屏；数据通过属性（props）往下传，操作通过回调往回传。以电商原型为例：Main.dc.html 负责页面切换和购物车等共享数据，Home、Detail、Cart 各自放本页设计和交互；详情页点「加入购物车」时由回调让 Main 更新购物车，切到购物车页就能看到。每屏可在画布上单独展示和修改，用模拟数据预览；测完整流程从 Main 点 Play。
+- 宝玉给出的重构提示词：「把 Main.dc 按屏拆开。每屏的界面搬到它自己的 dc 文件里，沿用现有文件名。Main 只保留共享状态和页面切换，用 dc-import 引入各屏，数据走属性，操作走回调。流程内的跳转用回调，不要用链接。每屏没有传入数据时用示例数据，能单独显示。」并说「我会优化 Design。」
+- 读者后来回复「『按屏拆开』，提示词和描述用对拆开了，之前一直没拆出来」[帖](https://x.com/yatudou14/status/2132018669928722634)（12-13 15:43）；宝玉回复「已经针对性优化了，后续应该会更好支持」[帖](https://x.com/dotey/status/2132196989165359485)（12-14 03:32），附提交 [fcf3c0b](https://github.com/openartifactsai/open-artifacts/commit/fcf3c0b13fb1424ae03c8efdadc0f286adcaafef)。
+- 本批读了该提交：作者 Jim Liu 宝玉，2026-12-13 13:49 北京时间，标题「Merge editable multi-screen Design prototypes and component import compatibility」。artifact-types/design/SKILL.md 新增规则：一个屏幕或两三个小步骤放一个文件；静态屏幕各占一个画板；需要共享状态时先读 reference/prototypes.md，「Main owns state and imports each screen's file」，屏幕不要反过来 import Main；写文件顺序为先 Main、再各屏、再共享部件；检查后要修「只 import Main 的屏幕」。新增的 reference/prototypes.md 按需求分四种结构（单文件、静态对比、无数据的点击跳转、跨屏传递选择/购物车/草稿），并规定流程内跳转用回调、缺失数据用示例、回调加 ?.() 保护、canvas.json 只在 Main 上设 is_interactive: true 等。
