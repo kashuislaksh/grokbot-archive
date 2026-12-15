@@ -361,3 +361,8 @@ README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cur
 - 宝玉给出的重构提示词：「把 Main.dc 按屏拆开。每屏的界面搬到它自己的 dc 文件里，沿用现有文件名。Main 只保留共享状态和页面切换，用 dc-import 引入各屏，数据走属性，操作走回调。流程内的跳转用回调，不要用链接。每屏没有传入数据时用示例数据，能单独显示。」并说「我会优化 Design。」
 - 读者后来回复「『按屏拆开』，提示词和描述用对拆开了，之前一直没拆出来」[帖](https://x.com/yatudou14/status/2132018669928722634)（12-13 15:43）；宝玉回复「已经针对性优化了，后续应该会更好支持」[帖](https://x.com/dotey/status/2132196989165359485)（12-14 03:32），附提交 [fcf3c0b](https://github.com/openartifactsai/open-artifacts/commit/fcf3c0b13fb1424ae03c8efdadc0f286adcaafef)。
 - 本批读了该提交：作者 Jim Liu 宝玉，2026-12-13 13:49 北京时间，标题「Merge editable multi-screen Design prototypes and component import compatibility」。artifact-types/design/SKILL.md 新增规则：一个屏幕或两三个小步骤放一个文件；静态屏幕各占一个画板；需要共享状态时先读 reference/prototypes.md，「Main owns state and imports each screen's file」，屏幕不要反过来 import Main；写文件顺序为先 Main、再各屏、再共享部件；检查后要修「只 import Main 的屏幕」。新增的 reference/prototypes.md 按需求分四种结构（单文件、静态对比、无数据的点击跳转、跨屏传递选择/购物车/草稿），并规定流程内跳转用回调、缺失数据用示例、回调加 ?.() 保护、canvas.json 只在 Main 上设 is_interactive: true 等。
+
+## 追加（2026-12-15 @dotey 批次）：评论加上标注功能
+
+- 宝玉 [dotey/2132536226469015818](https://x.com/dotey/status/2132536226469015818)（2026-12-15 02:00 北京时间）：「为 Open Artifacts 的评论加上了标注功能。现在在写评论的时候，可以方便的用铅笔涂画、画框、加编号、写文字、画箭头，最终发送评论的时候可以连截图一起发送。」附 32 秒演示视频（未看），链接 [openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts)，并引用自己 12-07 讲 Artifacts 要解决所见即所得编辑与人机协作的帖子 [dotey/2129962742786277793](https://x.com/dotey/status/2129962742786277793)。
+- 意义：人对 Agent 产出提修改意见时，可以直接在画面上圈出位置、编号，连同截图交给 Agent，减少用文字描述位置的歧义。本批没有查看仓库提交。
