@@ -48,3 +48,12 @@ DeepSeek 同日发布的电脑操作要装客户端，后台模拟点击，走 A
 
 - 折千纸鹤：Skydive 根据用户进度控制教学视频。宝玉：「杀鸡用牛刀的感觉」[帖](https://x.com/dotey/status/2132577002725020126)，引用 [@案例帖](https://x.com/i/status/2132561445179314680)。
 - 残障人士：OpenAI 发布 @TheSteveWay 第一次试用 Skydive 的视频，他说如果身体开始衰退时就有这个工具，不会经历那么多精神上的痛苦和自我贬低。宝玉：「一个 Skydive 特别好的案例，帮助残障人士操作电脑，AI 就是应该更多的帮助人类。」[帖](https://x.com/dotey/status/2132608578628268226)
+
+## 追加（2026-12-16 @dotey 批次）：案例与定位讨论
+
+- 实时标注辩论：宝玉转发一个 Skydive 案例，在总统辩论上实时叠加事实核查、谎言计数和肢体语言分析，称「一个很好的 ChatGPT Skydive 案例」。原帖作者称演示运行流畅、实时，并认为以后的辩论转播都会这样。[宝玉帖](https://x.com/dotey/status/2132650005441999242)（12-15 09:32 北京时间）← [原帖](https://x.com/AlexFinn/status/2132624959583461882)
+- 成本玩笑：宝玉：「新的土豪标准：不用订阅账号只走 API，24 小时开着 ChatGPT skydive 操作 Mac Studio Ultra+ Claude Code + Fable」。[帖](https://x.com/dotey/status/2132680137712054351)（11:32）
+- 背后团队：宝玉转发并在回复中链接 @yetone 的说法：Sky 团队核心成员以前在 Apple 做快捷指令 Shortcuts，所以 OpenAI 收购后真正 all in Computer Use。宝玉回复 @newS0ulnewS0ul：「苹果确实拉跨，有意思的是背后的团队就和 Shortcuts 有关系」。这是社区说法，本批未核实。[转发](https://x.com/dotey/status/2132864508746137967)（23:45）· [回复](https://x.com/dotey/status/2132874973886783921)（12-16 00:26）
+- 定位：@lifesinger 认为 Skydive 还是在卷效率，令人失望。宝玉回应：「我不觉得 Skydive 是为了卷效率，目标更像是 AI 助理。最终形态的 AI 助理不会是聊天机器人形式的，也不需要在电脑面前操作，最自然的就是配合便携设备随时随地语音视频指挥。但很多任务还是需要有电脑，所以 computer use 绕不过去，Skydive 就像是一个中间成果，可以通过语音视频在电脑面前指挥电脑。但这应该不是最终形态，过度产物。」有人问出门电脑睡眠怎么办，宝玉答「云端电脑」。[帖](https://x.com/dotey/status/2132872613022044549)（12-16 00:17）· [回复](https://x.com/dotey/status/2132875188861886548)（00:27）
+- 具身：@suwakopro 认为关键不是效率而是实时，实时音视频理解加操作鼠标键盘「其实不就是机器人吗」，是为具身做的前置技术。宝玉：「对，具身是个巨大的应用场景，看起来 Skydive 效果很好」。另有人猜 Skydive 是为 OpenAI 个人 AI 设备「Donut」热身，宝玉回「OpenAI 甜甜圈 😂」。[回复](https://x.com/dotey/status/2132969573750391052)（06:42）· [回复](https://x.com/dotey/status/2132913790631182791)（03:00）
+- 仿制品：宝玉转发 @hidecloud 批评发布 12 小时内冒出十来个「OpenSkydive」仓库，只是把语音转文字、截图和悬浮球拼起来，模仿了界面却与原生实时音视频流的技术方向相反。宝玉回复：「这很像 OpenAI 刚推出实时语音的时候，一堆开源项目用 ASR + TTS 拼接模仿」。[转发](https://x.com/dotey/status/2132869418736554101)（12-16 00:04）· [回复](https://x.com/dotey/status/2132876482439479373)（00:32）
