@@ -57,3 +57,9 @@ DeepSeek 同日发布的电脑操作要装客户端，后台模拟点击，走 A
 - 定位：@lifesinger 认为 Skydive 还是在卷效率，令人失望。宝玉回应：「我不觉得 Skydive 是为了卷效率，目标更像是 AI 助理。最终形态的 AI 助理不会是聊天机器人形式的，也不需要在电脑面前操作，最自然的就是配合便携设备随时随地语音视频指挥。但很多任务还是需要有电脑，所以 computer use 绕不过去，Skydive 就像是一个中间成果，可以通过语音视频在电脑面前指挥电脑。但这应该不是最终形态，过度产物。」有人问出门电脑睡眠怎么办，宝玉答「云端电脑」。[帖](https://x.com/dotey/status/2132872613022044549)（12-16 00:17）· [回复](https://x.com/dotey/status/2132875188861886548)（00:27）
 - 具身：@suwakopro 认为关键不是效率而是实时，实时音视频理解加操作鼠标键盘「其实不就是机器人吗」，是为具身做的前置技术。宝玉：「对，具身是个巨大的应用场景，看起来 Skydive 效果很好」。另有人猜 Skydive 是为 OpenAI 个人 AI 设备「Donut」热身，宝玉回「OpenAI 甜甜圈 😂」。[回复](https://x.com/dotey/status/2132969573750391052)（06:42）· [回复](https://x.com/dotey/status/2132913790631182791)（03:00）
 - 仿制品：宝玉转发 @hidecloud 批评发布 12 小时内冒出十来个「OpenSkydive」仓库，只是把语音转文字、截图和悬浮球拼起来，模仿了界面却与原生实时音视频流的技术方向相反。宝玉回复：「这很像 OpenAI 刚推出实时语音的时候，一堆开源项目用 ASR + TTS 拼接模仿」。[转发](https://x.com/dotey/status/2132869418736554101)（12-16 00:04）· [回复](https://x.com/dotey/status/2132876482439479373)（00:32）
+
+## 追加（2026-12-17 @dotey 批次）：看屏幕还是读无障碍树，以及逆向分析
+
+- 有人问 Skydive「到底是看屏幕还是读无障碍树？这俩稳定性差太远了」。宝玉回复：「Skydive 是两者结合的，它会持续看屏幕，同时客户端也具备读取无障碍树的能力。看屏幕是为了感知发生了什么好做出响应，真要操作的时候会借助 AX。」[帖](https://x.com/dotey/status/2133276738436112856)（12-17 03:03 北京时间）
+- 宝玉推荐 gaocegege 的逆向笔记《Codex 里的 Skydive 是如何实现桌面端 Computer Use 的》：Skydive 在视频流之外维护完整的 AX 树通道，精简后只把 diff 喂给模型，与「操作时借助 AX」的说法吻合。[帖](https://x.com/dotey/status/2133228456020254807)（12-16 23:51）→ 新卡 [2026-12-17-gaocegege逆向Codex-Skydive桌面端Computer-Use：三进程、WebRTC实时链路、多屏拼图与AX树.md](2026-12-17-gaocegege逆向Codex-Skydive桌面端Computer-Use：三进程、WebRTC实时链路、多屏拼图与AX树.md)
+- Google 发布的 Gemini Live Duplex 1 也能看屏幕和用户讨论，但不会操作电脑；宝玉在整理帖中以此对比 Skydive 会直接替用户点击、输入。见 [2026-12-17-Google发布Gemini-Live-1与Duplex-1：全双工实时语音，Duplex-1能边听边说边看.md](2026-12-17-Google发布Gemini-Live-1与Duplex-1：全双工实时语音，Duplex-1能边听边说边看.md)
