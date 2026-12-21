@@ -36,3 +36,15 @@ Anthropic 以 Apache 2.0 开源研究预览版编程语言 **Rattle**（类 Rust
 - **澄清社区传言**："增量编译 <100ms、比 Rust debug 快 10 倍"与"后端媲美 LLVM O3"在 README 中均为设计目标（aims for）或仅以 zlib/光追两例佐证，尚无系统编译速度实测。
 - **未证明的信任基（TCB）**：① 源码到 MIR 的前端编译目前受信任；② 新写的 AnTT 内核尚未逐行审计且与 musl 静态链接；③ x86/Linux 模型与真实硬件/内核的一致性仅靠测试对照（README 坦承故意改错部分模型规则，许多示例仍能跑通）；④ 不覆盖运行时间、内存占用与时序侧信道攻击。
 - **构建门槛**：仅支持 x86-64 Linux，需从源码自举数小时，跑全套测试需 **32 GB 内存与 100 GB 硬盘**。
+
+## 2026-12-21 补充：@blackanger《Rattle 初探（上）》
+
+- 宝玉转发了 [@blackanger 的 X Article](https://x.com/blackanger/status/2134330384112554252)（[宝玉转发](https://x.com/dotey/status/2134585949267042714)，2026-12-20 17:45 北京时间）。全文见 [clippings/2026-12-21-blackanger：Rattle初探——人类不再逐行看代码，Anthropic为何重造Rust（上）.article.md](../../clippings/2026-12-21-blackanger：Rattle初探——人类不再逐行看代码，Anthropic为何重造Rust（上）.article.md)。
+- 出发点：Anthropic 11 月 25 日文章称 Claude 写的 Rust 版 Messages API 通过约 98% 测试，但用线上真实请求对比，只有约四分之一的输入新旧版本结果一致。作者由此问：如果人不逐行读 Agent 写的代码，凭什么判断改动可以上线（「黑灯软件工厂」）。
+- 核心视角：引联合开发者 Ben Driscoll 在 Hacker News 的话「Rattle is a target language for AnTT code, and the agent is a compiler」。人写的是 AnTT 形式化规格（契约），Agent 自选算法、数据结构与内存布局，但要连同实现交出满足契约的证明。作者强调：生成可以有概率性，检查依据要独立于生成者。
+- 防偷改题目：引 THREAT_MODEL.md，Agent 可能通过给调用方加前提（如输入不能为空）来绕开难证的情况；因此契约改动要人亲自看，且 specs/ 不能依赖 proofs/，证明里不能留洞、不能私自引入公理。
+- 为何沿用 Rust：借用与生命周期信息能让验证器自动解决一部分分离逻辑证明义务；借用检查器参考 Polonius，内存语义与程序逻辑参考 MiniRust、RustBelt，中间表示沿用 Rust MIR。但 Rattle 自行划定兼容范围，即使加 #![dialect(Rust)] 也只是 Rattle 的 Rust 方言。
+- 证明链路：普通 Rattle 中下标越界、整数溢出、浮点 NaN 等都要在编译时证明；AnTT 基于立方类型论，证明项由小内核复查，可并行、可缓存。MIR 一层证明契约，再由后端 IsCompiledFrom 定理把保证带到 x86/Linux 可执行文件：可执行文件的每次公平运行都要能对应到 MIR 的一次公平运行；quick、baseline、optimizing 三个代码生成器都须满足。借用检查器不在可信基里。
+- 例子：zlib 解压三种实现共用一份规格，在未参与调参的 42 个公开文件上，项目报告初步解压速度约为 libdeflate 的 1.5 倍，但只在 Zen 5 上调过，缺 streaming 与预设字典。
+- 文章标注「未完」，下篇预告讨论编译速度、形式化验证过的解析器为何仍有问题、黑灯软件工厂里人还需要看什么。
+
