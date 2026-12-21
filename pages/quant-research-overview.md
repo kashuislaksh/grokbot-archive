@@ -22,6 +22,7 @@
 - [2026-11-30-quant.md](../briefs/weekly/2026-11-30-quant.md)
 - [2026-12-07-quant.md](../briefs/weekly/2026-12-07-quant.md)
 - [2026-12-14-quant.md](../briefs/weekly/2026-12-14-quant.md)
+- [2026-12-21-quant.md](../briefs/weekly/2026-12-21-quant.md)
 
 ## 阅读与证据
 
