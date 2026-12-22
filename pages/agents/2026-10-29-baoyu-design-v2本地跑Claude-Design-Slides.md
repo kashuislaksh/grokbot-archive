@@ -366,3 +366,13 @@ README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cur
 
 - 宝玉 [dotey/2132536226469015818](https://x.com/dotey/status/2132536226469015818)（2026-12-15 02:00 北京时间）：「为 Open Artifacts 的评论加上了标注功能。现在在写评论的时候，可以方便的用铅笔涂画、画框、加编号、写文字、画箭头，最终发送评论的时候可以连截图一起发送。」附 32 秒演示视频（未看），链接 [openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts)，并引用自己 12-07 讲 Artifacts 要解决所见即所得编辑与人机协作的帖子 [dotey/2129962742786277793](https://x.com/dotey/status/2129962742786277793)。
 - 意义：人对 Agent 产出提修改意见时，可以直接在画面上圈出位置、编号，连同截图交给 Agent，减少用文字描述位置的歧义。本批没有查看仓库提交。
+
+
+## 追加（2026-12-22 @dotey 批次）：作为 Claude Artifacts 的开源替代被推荐
+
+- @jasonzhou1993 说 Artifacts 是他无法从 Claude 换到 Codex 的关键原因之一：Codex 不能有效访问或修改 artifact，并惊讶 OpenAI 仍没有 artifacts 功能（[帖](https://x.com/jasonzhou1993/status/2134826893325316234)）。宝玉在其下回复「试试开源的 Artifacts」（[回复](https://x.com/dotey/status/2134870023843836063)，2026-12-21 12:34 北京时间）。
+- 宝玉随后发帖：「开源版的 Artifacts，可以应用于任何 Agent Harness 和模型」，附仓库 [openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts)（[帖](https://x.com/dotey/status/2134870554838733004)，12:36）。
+- 读者 @oai404iao 提出两点：为什么硬编码写死必须用 localhost 监听（不想额外独立部署服务）；相关插件甚至注入 developer message，不允许 agent 帮忙做一些操作，知道是为了安全，但能否让用户自己选择，「连 codex 都有 full access」（[提问](https://x.com/oai404iao/status/2134885822818299989)）。宝玉回：「你说的有道理，等我优化完善下。」（[回复](https://x.com/dotey/status/2134897280431935920)，14:22）
+- 有人问公司想去 Claude 化，但非开发者用户习惯了 Claude artifacts，有什么第三方通用替代能让他们快速做出好看的文档、数据可视化和幻灯片（[提问](https://x.com/abettertake/status/2135117706063978769)）。宝玉用英文回复：「Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and export slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion.」（[回复](https://x.com/dotey/status/2135151507800780880)，2026-12-22 07:12）
+- 本批读了仓库 README：项目前身为 baoyu-design，旧地址重定向；定位是开放、与 Agent 无关的格式——一个本地守护进程、一个页面框架、一个 /open-artifacts skill，以及各 Agent 应用的插件。Agent 写出一个普通文件夹，本地页面用真实编辑器打开，可修改、评论并导出（PDF/PPTX/PNG/HTML），「Send to agent」把评论送回 Agent 会话。全部在本机运行，无需账号、不上传、不绑定模型或厂商。
+- 同日宝玉发布的 Lex Fridman 对谈中文实录末尾注明整理工具为 Open Artifacts。
