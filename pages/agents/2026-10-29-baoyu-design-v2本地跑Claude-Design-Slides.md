@@ -376,3 +376,7 @@ README 把关系写得很清楚：Orca 在终端里跑 Claude Code、Codex、Cur
 - 有人问公司想去 Claude 化，但非开发者用户习惯了 Claude artifacts，有什么第三方通用替代能让他们快速做出好看的文档、数据可视化和幻灯片（[提问](https://x.com/abettertake/status/2135117706063978769)）。宝玉用英文回复：「Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and export slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion.」（[回复](https://x.com/dotey/status/2135151507800780880)，2026-12-22 07:12）
 - 本批读了仓库 README：项目前身为 baoyu-design，旧地址重定向；定位是开放、与 Agent 无关的格式——一个本地守护进程、一个页面框架、一个 /open-artifacts skill，以及各 Agent 应用的插件。Agent 写出一个普通文件夹，本地页面用真实编辑器打开，可修改、评论并导出（PDF/PPTX/PNG/HTML），「Send to agent」把评论送回 Agent 会话。全部在本机运行，无需账号、不上传、不绑定模型或厂商。
 - 同日宝玉发布的 Lex Fridman 对谈中文实录末尾注明整理工具为 Open Artifacts。
+
+## 2026-12-23 社区迁移案例补充
+
+- `@jimnox` 分享已在一个项目里把全部 Figma 设计稿迁移到 **Open Artifacts**（[原帖](https://x.com/jimnox/status/2135250388760789060)，宝玉转发 [原帖](https://x.com/dotey/status/2135250863241547814)）：除图片外几乎全部为纯文本文件，对 Git 极度友好，并绕开了目前 Figma 与 Agent 互操作“说起来成熟但实际一言难尽”的痛点。
