@@ -26,3 +26,9 @@ OpenAI 推出 Voyager 合作计划，让企业和研究机构提前使用新兴�
 - **200 实例 73 小时纯手工填权重造出 1 亿参数语言模型（权重空间编程）**：`@ValsAI` 披露（[原帖](https://x.com/ValsAI/status/2135061568677097765)，`@noahatwhere` 转述 [原帖](https://x.com/noahatwhere/status/2135176156274147737)，宝玉转发 [原帖](https://x.com/dotey/status/2135205944933941559)）：200 个 GPT-Ada 实例历时 73 小时，在**无训练、无梯度、甚至未安装 PyTorch** 的情况下，纯手工设计并填入每一个权重数值，构建出一个 100M 参数语言模型。
   - **关键指标（披露方口径）**：enwik8 字节级困惑度 **2.91（1.54 bits/byte）**，超过 gzip、PPMd 及 2013 年固定权重 LSTM；Agent 还将语言电路接入数学求解器，在 **GSM8K 取得 28.4%**、**HumanEval 取得 39%**。
   - **意义**：回应了 2023 年 Google DeepMind 研究者“我们可能永远无法编译完整语言模型”的论断，展示了“权重空间编程（Weight-space programming）”的早期实证。
+
+## 官方新演示补充（2026-12-24）：Animating worlds
+
+- Source: [OpenAI: Animating worlds](https://openai.com/index/animating-worlds/) · [@OpenAI 预告视频](https://x.com/OpenAI/status/2135793003688288338) · [@dotey 转发](https://x.com/dotey/status/2135841881376313488)
+- Evidence: official-blog / x-thread
+- 要点：OpenAI 进一步展示艺术家与 Voyager 模型 **GPT-Ada** 协作制作**完全可编辑的 3D 动画世界**（含 *The Manta Express* 场景与音频时间轴演示）。与传统端到端像素视频生成不同，该演示依托模型在**编程与工具调用**上的突破，让模型直接搭建并驱动整个 3D 世界，同时保留艺术家对每一处细节的精确可控性——从场景布光、角色微笑时机到贴合物理动作规律的音效时间轴均可提示词试错并手工精调。宝玉评价“这效果真酷，让我想起了当年 Sora 刚出的时候”。
