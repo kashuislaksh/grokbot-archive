@@ -40,3 +40,8 @@ Claude Code 创建者 Boris Cherny 系统复盘了自己在 2026 年底的全新
 - 完整中文译文：[clippings/2026-12-24-宝玉译：Boris-Cherny如今如何使用Claude-Code.article.md](../../clippings/2026-12-24-宝玉译：Boris-Cherny如今如何使用Claude-Code.article.md)
 - Auto Mode 默认化：[Auto mode is now the default in Claude Code](https://claude.com/resources/articles/auto-mode-default-in-claude-code)
 - Anthropic 代码审查实践：[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/) · [Claude Code Review](https://claude.com/product/code-review)
+
+## 2026-12-25 补充：宝玉摘录第 11 条“15 秒架构讲解视频”提示词
+
+- 宝玉单独转发点赞第 11 条（[@dotey](https://x.com/dotey/status/2135993548679827766) / [@bcherny 原帖](https://x.com/bcherny/status/2135821803000156538)），称自己也常用 AI 做视频解释代码库或概念，但 Boris 的提示词更精简：
+  > `Make an explanatory video with audio narration explaining how the architecture of this repo works. Aim for 15 seconds or so.`
