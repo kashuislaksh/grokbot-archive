@@ -49,3 +49,9 @@
 - 复现结果要带可量化的现象（阻塞时长、总耗时、CPU 采样占比），修复后再用同一指标对比（22 秒 → 4.08 秒）。
 - 模型给出多个方案时，可以要求组合，而不是二选一。
 - 修完一个类型的问题后，横向检查同类模块，并用回归测试固定下来。
+
+## 2026-12-26 补充：Cloudflare Workers 单 Worker 架构与 Magpie 定位差异
+
+- Source: https://x.com/dotey/status/2136421321659523536 、https://x.com/dotey/status/2136375516005368045 、https://github.com/openartifactsai/open-artifacts/blob/main/docs/hosting-cloudflare.md
+- **自托管部署架构**：开源实时 Artifact 平台（支持白板、文档、PPT、表格、仪表盘），可部署到用户自己的 Cloudflare Worker 以完全掌控安全与成本——核心技术栈为 **1 Worker + D1 + SQLite Durable Objects + Hibernating WebSockets**，支持实时人人协作（human↔human）与人机协作（human↔agent）。
+- **与 Magpie 的定位区别**：宝玉在回复中指出，Magpie 更偏 Agent 生成的“网页 Artifacts”（即做出来的网页），而 Open Artifacts 内置了结构化的 **Artifact Types**（如 `docs`、`design`、`slides` 等）。
