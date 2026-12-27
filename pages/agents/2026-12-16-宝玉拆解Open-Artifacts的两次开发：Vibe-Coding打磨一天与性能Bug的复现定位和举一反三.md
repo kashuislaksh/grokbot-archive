@@ -55,3 +55,17 @@
 - Source: https://x.com/dotey/status/2136421321659523536 、https://x.com/dotey/status/2136375516005368045 、https://github.com/openartifactsai/open-artifacts/blob/main/docs/hosting-cloudflare.md
 - **自托管部署架构**：开源实时 Artifact 平台（支持白板、文档、PPT、表格、仪表盘），可部署到用户自己的 Cloudflare Worker 以完全掌控安全与成本——核心技术栈为 **1 Worker + D1 + SQLite Durable Objects + Hibernating WebSockets**，支持实时人人协作（human↔human）与人机协作（human↔agent）。
 - **与 Magpie 的定位区别**：宝玉在回复中指出，Magpie 更偏 Agent 生成的“网页 Artifacts”（即做出来的网页），而 Open Artifacts 内置了结构化的 **Artifact Types**（如 `docs`、`design`、`slides` 等）。
+
+
+## 2026-12-27 补充：MCP 默认不需要长连接，33.5 万 GB-s 不是正常月耗
+
+- Source: 宝玉回复 [dotey/2136709153947074962](https://x.com/dotey/status/2136709153947074962)（2026-12-26 14:22 北京时间），回应 [MarkWaveAI/2136706695011430792](https://x.com/MarkWaveAI/status/2136706695011430792)（14:12）
+- @MarkWaveAI 列了自建前容易忽略的门槛：免费版单次只有 10ms CPU，打开或导入文档常超限，实际基本得上 **$5/月** Workers Paid；还要单独备一个空闲域名绑整个区。并称 MCP 长连 `events/stream` 会让 hub 一直保活，月耗约 **33.5 万 GB-s**。
+- 宝玉说前面两条没错，最后一条不准确：MCP 默认不需要长连接。33.5 万 GB-s 不是正常月耗，而是有一条事件流全月不断时的数字。
+- `events/stream` 默认关闭。它是 Beta 功能，站点运营者设置了 `OA_MCP_EVENTS`，并且客户端支持 MCP 新修订版（2026-07-28）的 Events 扩展时才会用到。普通远程 MCP 是一次调用一次请求，评论会随下一次工具调用带回来。
+- 平时的连接不会让 hub 一直醒着。电脑和打开的标签页用的是可休眠的 WebSocket，空闲约 **10 秒**后 hub 离开内存，不再按时长计费，有变化时才醒约 10 秒。
+- 会让 hub 一直醒着的情况：
+  1. 开启了事件推送，并且有客户端一直挂着 `events/stream`。
+  2. 有旧版电脑端或没刷新的旧标签页还在用旧的事件流，一台就够。
+  3. 所在网络不支持 WebSocket，退回到了事件流。
+- 旁注：[@austin_sore](https://x.com/austin_sore/status/2136814019860431321)（2026-12-26 21:18）按每次唤醒约 10 秒估算，若每天有 100 次互不重叠的唤醒，30 天合计约 8.3 小时，再乘实际计费内存，就能和全月不断流的用量对比。这是评论者的算法，宝玉未回复确认。
