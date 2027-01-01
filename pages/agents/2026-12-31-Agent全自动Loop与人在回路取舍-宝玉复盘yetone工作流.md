@@ -30,3 +30,14 @@
 
 - **适合全自动 Loop 的场景**：边界清晰、可机械验证、只需审计结果的任务（例如同日 `@dotey` 分享的 Codex `/loop` 每日只读监控 Cloudflare 费用）。
 - **需要 Human-in-the-loop 的场景**：核心产品架构演进、需要持续保持代码理解与产品直觉的仓库，防止「高吞吐 PR 合并」稀释维护者对系统边界的掌控。
+## 2027-01-01 延伸：第三种范式——按 Project 的 Orchestrator Agent（@howie_serious 与 @dotey 讨论）
+
+- **来源**：`@howie_serious` [2138436615391596982](https://x.com/howie_serious/status/2138436615391596982)、`@dotey` 追问 [2138437071111114894](https://x.com/dotey/status/2138437071111114894)、`@howie_serious` 方案回复 [2138659248603283469](https://x.com/howie_serious/status/2138659248603283469)、`@dotey` 总结 [2138690512638906455](https://x.com/dotey/status/2138690512638906455)。
+- **人机协作三种范式对比**：
+  1. **范式 1（按 Issue / Human-in-the-loop）**：人同时对接多个 Agent 会话，人是协作中心；把控强但容易精力透支（burnout）。
+  2. **范式 2（全自动 Loop / Human-out-of-the-loop）**：往全自动狂奔、「大撒把」；易丧失系统理解与决策记忆。
+  3. **范式 3（按 Project / Orchestrator Agent）**：把工作单位从 Issue 提升到 Project，协作中心转移给编排 Agent——**Plan & Design 阶段完全 Human-in-the-loop**（人亲手敲定重要细节、产出项目文档与 `project-milestones-issues` 拆解），**Build-Test-Deploy 阶段交给 Orchestrator**，人只与编排主会话交互。
+- **落地方式与体感**：
+  - `@howie_serious` 采用极简本地方案：在 Claude App 里用 Fable 或 Opus 作为主对话（负责项目管理、Issue 分派与验收），由子对话负责具体执行；从范式 1 切到范式 3 后，原需一周的项目一天即可完成，且明显消除 burnout、重回专注与心流，同时不丧失对复杂系统的理解。
+  - **代价**：Token 消耗明显上升，每周额度轻松烧完。
+  - `@dotey` 概括该形态：「类似于一个 bot 的会话，一直聊，让它自己分配和归档子会话」。
